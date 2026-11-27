@@ -1,6 +1,6 @@
 # The tables of the write-up, vintage 202608
 
-Every figure in the README, the two notes, the companion page and the dashboard comes from a table in this folder. Each notebook downloads French's files at run time and writes its tables to `outputs/`. The copies here are the ones the write-up cites, computed on the files French built from the CRSP database of August 2026, the vintage 202608.
+Every figure in the README, the note, the companion page and the dashboard comes from a table in this folder, except those of notebook 02, which come from rerunning it. Each notebook downloads French's files at run time and writes its tables to `outputs/`. The copies here are the ones the write-up cites, computed on the files French built from the CRSP database of August 2026, the vintage 202608.
 
 Two records sit beside the tables, `provenance_french.json`, i.e., the download date, the SHA-256 hash and the vintage of each of French's files, and `provenance_solver.json`, i.e., the name and version of the solver.
 
@@ -70,7 +70,7 @@ The Notebook column gives the numbers of this repository. Files written before t
 
 | File | Notebook | What it holds |
 |---|---|---|
-| `structured_models_paths` | 09 | The realised tracking error on months and on days, the mean forecast, the turnover and the holdings of 26 paths under the mandate: the two structured models given back 0, 0.25, 0.5, 0.75 and all of the residual covariance between industries, and the four daily estimators on 3, 6, 12 and 36 months of daily returns |
+| `structured_models_paths` | 09 | The realised tracking error on months and on days, the mean forecast, the turnover and the holdings of 26 paths under the mandate: the two structured models with none, a quarter, a half, three quarters and all of the residual covariance between industries added back, and the four daily estimators on 3, 6, 12 and 36 months of daily returns |
 | `structured_models_paired_tests` | 09 | The paired tests of those paths on days and on months, with Holm's correction within each part and each frequency |
 | `structured_models_shrinkage` | 09 | Shrinkage's intensity over the months on each window, with the number of days the window holds |
 
@@ -78,11 +78,11 @@ The Notebook column gives the numbers of this repository. Files written before t
 
 | File | Notebook | What it holds |
 |---|---|---|
-| `minimum_variance_tests` | 10 | The minimum-variance portfolios of RiskMetrics, shrinkage, the two structured models and the monthly sample covariance, each against the daily sample covariance's, unconstrained and long-only, on months and on days: the two volatilities, the difference, its standard error and 95 per cent interval, the smallest difference the test would detect, the p-value and Holm's correction within each of the four families |
+| `minimum_variance_tests` | 10 | The minimum-variance portfolios of RiskMetrics, shrinkage, the two structured models and the monthly sample covariance, each against the daily sample covariance's, unconstrained and long-only, on months and on days: the two volatilities, the difference, its standard error and 95 per cent interval, the smallest difference the test would detect, the p-value and Holm's correction across the five estimates of each portfolio and frequency |
 | `minimum_variance_net_returns` | 10 | The twelve portfolios' turnover, gross excess return and volatility, and the cost, the net excess return and the net Sharpe ratio at 50 and 100 basis points; RiskMetrics' two rows are new, the other ten repeat `minimum_variance_costs` |
 | `minimum_variance_reconciliation` | 10 | Each portfolio's daily series compounded to months against its monthly total return, with the largest monthly gap |
 | `minimum_variance_monthly_returns`, `minimum_variance_daily_returns` | 10 | The twelve portfolios' monthly excess returns and daily total returns |
-| `minimum_variance_variance_ratio` | 10 | Added after the results were known: each portfolio's volatility on months and on days, their variance ratio and the autocorrelation of its daily returns |
+| `minimum_variance_variance_ratio` | 10 | Each portfolio's volatility on monthly and on daily total returns, its variance on months over its variance on days, and the correlation of its daily returns from one day to the next |
 
 ## The factor objective
 

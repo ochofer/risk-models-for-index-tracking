@@ -1,36 +1,33 @@
-# Optimal versus naive diversification: a replication, and the choice of covariance estimator under a tracking-error mandate
+# Which risk model for an index mandate? Covariance estimators and tracking error on 49 US industries
 
 This repository was split from [optimal-vs-naive-diversification](https://github.com/ochofer/optimal-vs-naive-diversification) at commit ddbb75c on 26 November 2026. The history before that commit is shared by both repositories.
 
-The study has three parts. Each asks its own question, and one problem links them: an optimiser takes its estimated inputs as true, so their errors shape the portfolio.
+An index fund needs no return forecast, only an estimate of how the assets' returns move together, its covariance matrix. This study asks whether the choice of covariance estimator matters when a long-only portfolio must track its benchmark under a mandate, the question Dom, Howard, Jansen and Lohre (2025) ask of minimum-variance portfolios. It runs on Ken French's 49 US industry portfolios from July 1979 to August 2026, measures the tracking error each estimator realises on months and on days, judges the same estimators on minimum-variance portfolios as that paper does, and then spends a budget of tracking error on four factors, as an enhanced index fund does.
 
-- **The replication.** DeMiguel, Garlappi and Uppal (2009) find that none of the optimised portfolios they test is consistently better than the naive 1/N rule out of sample, because the error in the estimated inputs costs more than optimising gains. The study replicates their comparison on Ken French's data and runs it on the 261 months since their sample.
-- **The mandate.** An index fund needs no return forecast, only a covariance estimate. The study asks whether the choice of covariance estimator still matters when a long-only portfolio must track its benchmark under a mandate, the question Dom, Howard, Jansen and Lohre (2025) ask of minimum-variance portfolios.
-- **The factor objective.** Under the same mandate, the study spends a budget of tracking error on four factors, as an enhanced index fund does, and measures the exposure obtained and what it contributed to the return.
-
-The results are on the [dashboard](https://www.carlohofer.com/optimal-vs-naive-diversification/dashboard/B-P_dashboard.html) and in two notes, [the replication and the mandate](note/B-P_note_2026-10.pdf) and [the factor objective](note/B-P_note_moduleA_2026-11.pdf). The project page is [carlohofer.com/projects/optimal-vs-naive-diversification](https://www.carlohofer.com/projects/optimal-vs-naive-diversification/).
+The results are on the [dashboard](https://www.carlohofer.com/risk-models-for-index-tracking/dashboard/) and in the [note](note/risk-models-for-index-tracking_note_2026-11.pdf). The project page is [carlohofer.com/projects/risk-models-for-index-tracking](https://www.carlohofer.com/projects/risk-models-for-index-tracking/).
 
 ## Findings
 
-- **The replication.** On the paper's sample, July 1963 to November 2004, 29 of the 30 out-of-sample Sharpe ratios tested are within 0.03 of the published values, 26 of 27 with the value-weighted market, one series in all four datasets, counted once, and all 30 turnover figures are within 25 per cent. The one miss, minimum variance on the FF-4-factor dataset, points to a revision of French's size and book-to-market portfolios. In the 261 months since the paper's sample, to August 2026, no optimising rule's Sharpe ratio exceeds 1/N's by a margin that is statistically significant at the 5 per cent level on the two-sided Jobson-Korkie test, on any of the four datasets.
-- **The mandate.** On French's 49 industries from July 1979 to August 2026, an optimiser holds the long-only portfolio with the smallest forecast tracking error under a mandate: each industry outside the tilt within 2 percentage points of its benchmark weight, one-way turnover of at most 2 per cent a month, Coal, Oil and Utilities at no more than half their benchmark weight, tobacco and weapons excluded, and a beta of one. The four estimators built from three years of daily returns realise 84.7 to 93.4 basis points a year of tracking error. The factor and principal-component models realise 7 to 9 basis points more than the sample covariance and shrinkage, each difference statistically significant at the 5 per cent level on a paired test with blocks of twelve months, after Holm's correction across nine comparisons. On daily returns the two structured models realise 3.4 and 4.1 basis points a year more than the sample covariance and the monthly covariance 12.7 more, and the data rule out a gain from RiskMetrics as large as the one Dom, Howard, Jansen and Lohre report. Every estimator's forecast underestimates the realised tracking error, the realised active return being 22 to 61 per cent more volatile than forecast. The tilt is associated with an active return of +2 to +7 basis points a year, which is not statistically significant at the 5 per cent level, and the data rule out a cost of more than about 21 basis points a year.
-- **The factor objective.** With a budget of 100 basis points a year of forecast tracking error spent on value, profitability, investment and momentum, the optimiser obtains 0.109 to 0.140 of combined exposure, 74 to 85 per cent of it in profitability and investment, at a realised tracking error 19 to 50 per cent above the budget. The targeted factors contributed +26.7 to +35.5 basis points a year, statistically significant at the 5 per cent level on four of the five estimators on a Newey-West standard error, and the six factors together +37 to +47. The residual, i.e., the part of the active return the factors do not explain, was −31 to −37, so no path's active return is statistically significant at that level.
+- **The mandate.** On French's 49 industries from July 1979 to August 2026, an optimiser holds the long-only portfolio with the smallest forecast tracking error under a mandate: each industry outside the tilt within 2 percentage points of its benchmark weight, one-way turnover of at most 2 per cent a month, Coal, Oil and Utilities at no more than half their benchmark weight, tobacco and weapons excluded, and a beta of one. The four estimators built from three years of daily returns realise 84.7 to 93.4 basis points a year of tracking error. On months the factor and principal-component models realise 7 to 9 basis points a year more than the sample covariance and than shrinkage. Each of these four differences is statistically significant at the 5 per cent level on a paired test with blocks of twelve months, after Holm's correction across nine comparisons: the six other estimates against the sample covariance, the two structured models against shrinkage, and the two structured models against each other. On daily returns the two structured models realise 3.4 and 4.1 basis points a year more than the sample covariance, and the monthly covariance 12.7 more. The data rule out a gain from RiskMetrics as large as the one Dom, Howard, Jansen and Lohre report. Every estimator's forecast underestimates the realised tracking error: the realised active return is 22 to 61 per cent more volatile than forecast. The tilt is associated with an active return of +2 to +7 basis points a year, which is not statistically significant at the 5 per cent level. The data rule out a cost of the tilt of more than about 21 basis points a year.
+- **Why the structured models lose.** Both structured models set the covariance between the residuals of different industries, i.e., the parts of their returns the models do not explain, to zero. With half of that covariance added back, they realise 74.41 and 74.37 basis points a year on daily returns, against 78.60 and 77.87 without it and the sample covariance's 74.46. When every estimator sees only three months of daily returns, about 63 days, both realise less tracking error on days than the sample covariance on the same three months. Both differences are statistically significant at the 5 per cent level after Holm's correction.
+- **The minimum-variance portfolios.** Dom, Howard, Jansen and Lohre judge estimators by the volatility of the minimum-variance portfolio built from each. Judged that way, the two structured models realise 0.95 to 1.58 percentage points a year more than the sample covariance when weights may be negative, on months and on days, each difference statistically significant at the 5 per cent level after Holm's correction. Long-only, none of the five differences from the sample covariance is statistically significant at that level on months. On days RiskMetrics realises 0.20 percentage points a year less and the monthly covariance 1.28 more, both statistically significant.
+- **The factor objective.** With a budget of 100 basis points a year of forecast tracking error spent on value, profitability, investment and momentum, the optimiser obtains 0.109 to 0.140 of combined exposure in beta units. Profitability and investment carry 74 to 85 per cent of it. The realised tracking error is 19 to 50 per cent above the budget. The targeted factors contributed +26.7 to +35.5 basis points a year, statistically significant at the 5 per cent level on a Newey-West standard error on four of the five estimators. The six factors together contributed +37 to +47. The residual, i.e., the part of the active return the factors do not explain, was −31 to −37, and no path's active return is statistically significant at that level.
 
-## The notes, the dashboard and the companion page
+## The note, the dashboard and the companion page
 
-Each note is a PDF with its HTML source beside it in `note/`. `B-P_note_2026-10.pdf` gives the replication and the mandate in full, and `B-P_note_moduleA_2026-11.pdf` the factor objective. The dashboard, `dashboard/B-P_dashboard.html`, shows the results in five views, *Summary*, *Replication*, *Tracking error*, *Factor exposure* and *Method and terms*. The last lists the committed table each exhibit is drawn from. The companion page, `companion/industry_tilts_factor_exposures.html`, explains how holding some industries below their benchmark weight creates exposures to the common factors.
+The note is a PDF with its HTML source beside it in `note/`. The dashboard, `dashboard/index.html`, shows the results in five views, *Summary*, *Tracking error*, *Minimum variance*, *Factor exposure* and *Method and terms*. The last lists the committed table each exhibit is drawn from. The companion page, `companion/industry_tilts_factor_exposures.html`, explains how holding some industries below their benchmark weight creates exposures to the common factors.
 
 ## How to run
 
 Each notebook runs from a blank Google Colab runtime: upload it and run all cells. It writes the code it needs into `src/bp/` and downloads French's files when it runs, so nothing from his library is stored here. From a checkout, run `pip install -r requirements.txt`, then `python3 -m pytest tests`, then the notebooks in order. `build_notebooks.py` writes the notebooks from their text and the modules in `src/bp/`, and they are committed without outputs.
 
-Each notebook writes its tables to `outputs/`, with a record of each file's download date, hash and CRSP vintage. The tables the notes and the dashboard cite are committed in `results/202608/`, computed on the files French built from the CRSP database of August 2026. The figures of notebooks 04, 05 and 06 of optimal-vs-naive-diversification and of this study's notebook 02 are not in committed tables and come from rerunning those notebooks. To rebuild the dashboard, run `cp results/202608/* outputs/` and then `python3 dashboard/build_dashboard.py` from the repository root. The build stops unless each table matches its committed copy. French revises his files, so a run on a later vintage reproduces the comparisons and not every digit.
+Each notebook writes its tables to `outputs/`, with a record of each file's download date, hash and CRSP vintage. The tables the note and the dashboard cite are committed in `results/202608/`, computed on the files French built from the CRSP database of August 2026. The figures of notebook 02 are not in committed tables and come from rerunning it. To rebuild the dashboard, run `cp results/202608/* outputs/` and then `python3 dashboard/build_dashboard.py` from the repository root. The build stops unless each table matches its committed copy. French revises his files, so a run on a later vintage reproduces the comparisons and not every digit.
 
 `checks/crsp_direct_test.py` checks the benchmark against the CRSP monthly stock file, where that file is held under a WRDS subscription. Only its aggregate results are committed, and no notebook depends on it.
 
-## What is fixed in advance
+## Settings
 
-The bands of the replication, the sample boundaries and every setting of the mandate and the factor objective are in `src/bp/constants.py`, each with its source, and the paper's published figures are in `src/bp/dgu_published.py`. Each notebook opens with the expectations it tests, written before its code ran, and marks the comparisons added after the results were known.
+The sample boundaries and every setting of the mandate, the minimum-variance comparison and the factor objective are in `src/bp/constants.py`, each with its source. The notebooks mark the comparisons added after the results were known.
 
 ## The notebooks
 
@@ -54,7 +51,7 @@ One idea per notebook, run in order: the mandate and its tests in 01 to 09, the 
 
 ## Notebook numbers before the split
 
-The history before commit ddbb75c numbers the notebooks as optimal-vs-naive-diversification numbers them, and files written before the split name notebooks by those numbers. The map from those numbers to the ones above:
+The history before commit ddbb75c numbers the notebooks as optimal-vs-naive-diversification numbers them, and files written before the split name notebooks by those numbers. In that history the mandate is called the extension, and the factor objective version 2, module A. The map from those numbers to the ones above:
 
 | Before the split | Here |
 |---|---|
@@ -75,28 +72,29 @@ Notebooks 01 to 07 before the split, the replication of DeMiguel, Garlappi and U
 
 ## Terms
 
-- **1/N**: the rule that holds every asset at the same weight and rebalances to it each month.
-- **Sharpe ratio**: the mean monthly excess return divided by its standard deviation.
-- **Band**: the distance from a published figure within which a replicated figure counts as a match, its width fixed before the code ran.
-- **Tracking error**: the standard deviation of the monthly difference between the portfolio's return and the benchmark's, times the square root of 12. It is forecast before the month and realised after it.
+- **Covariance matrix**: the table of the variances and covariances of the 49 industries' returns, 1,225 different numbers.
+- **Covariance estimator**: a method for estimating it from a window of past returns. The study compares the sample covariance, Ledoit-Wolf shrinkage, RiskMetrics, a six-factor model, a principal-component model and the sample covariance of 120 monthly returns.
+- **Structured model**: the six-factor model or the principal-component model, which describe the covariance by six or five common sources of movement plus each industry's own variance, and set the covariance between the industries' residuals to zero.
+- **Tracking error**: the standard deviation of the difference between the portfolio's return and the benchmark's, per year: times the square root of 12 on months, of 252 on days. It is forecast before the month and realised after it.
 - **Active return**: the portfolio's return minus the benchmark's.
 - **Mandate**: the rules the portfolio obeys, set out under Findings.
 - **Tilt**: holding Coal, Oil and Utilities at no more than half their benchmark weight.
 - **Bias statistic**: the standard deviation of the realised active return divided by its forecast, 1 for an accurate forecast and above 1 when the forecast is too low.
-- **Residual**: the part of the active return the six factors do not explain.
+- **Minimum-variance portfolio**: the fully invested portfolio with the lowest variance under a covariance matrix, unconstrained when weights may be negative and long-only when they may not.
+- **Residual**: the part of a return a model does not explain, in the factor objective the part of the active return the six factors do not explain.
 
-Each note opens with the full list of the terms it uses.
+The note opens with the full list of the terms it uses.
 
 ## Layout
 
 ```
 build_notebooks.py      writes notebooks/ from their text and the modules in src/bp/
-src/bp/                 the code: French's files, the datasets, the nine rules, the backtest, the simulations,
-                        the benchmark, the covariance estimators, the optimiser, the evaluation,
-                        the attribution, the paired test and the daily returns
+src/bp/                 the code: French's files, the benchmark, the covariance estimators, the optimiser,
+                        the evaluation, the attribution, the paired test and the daily returns, with the
+                        rules and the simulated market the covariance tests use
 notebooks/              one idea per notebook, run in order, committed without outputs
-results/202608/         the tables the notes and the dashboard cite, with the record of French's files and the solver
-note/                   the two notes, as PDF and HTML
+results/202608/         the tables the note and the dashboard cite, with the record of French's files and the solver
+note/                   the note, as PDF and HTML
 dashboard/              the dashboard, its template, its build script and its static figures
 companion/              the companion page, its template and its build script
 checks/                 the direct test against CRSP with its aggregate results, and a pilot of the daily test on made-up data
