@@ -1,4 +1,4 @@
-"""The optimiser of the extension: the portfolio that tracks the benchmark most closely under a set of constraints (notebook 04).
+"""The optimiser of this study: the portfolio that tracks the benchmark most closely under a set of constraints (notebook 04).
 
 For a month with benchmark weights b and a monthly covariance matrix Sigma, the
 optimiser finds the weights w that minimise the forecast tracking error, the
@@ -298,7 +298,7 @@ def masks(columns, tilt=C.TILT_INDUSTRIES, exclude=()) -> tuple[np.ndarray, np.n
 
 
 # ---------------------------------------------------------------------------
-# Version 2, module A: the factor objective under the mandate (notebook 11)
+# The factor objective under the mandate (notebook 11)
 # ---------------------------------------------------------------------------
 # A second problem beside the first, which stays as it is. For a month with
 # benchmark weights b, a monthly covariance Sigma, the industries' betas B to

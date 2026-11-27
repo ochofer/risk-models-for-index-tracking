@@ -1,5 +1,5 @@
 """Tests of the rolling evaluation on a made-up market with a known covariance and a benchmark that drifts; from
-18 October 2026 also of the two descriptive figures, the block-bootstrap band and the factor path of module A."""
+18 October 2026 also of the two descriptive figures, the block-bootstrap band and the factor path of the factor objective."""
 from __future__ import annotations
 
 import pathlib

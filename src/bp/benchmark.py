@@ -1,4 +1,4 @@
-"""The benchmark of the extension: the cap-weighted combination of French's 49 industry portfolios.
+"""The benchmark of this study: the cap-weighted combination of French's 49 industry portfolios.
 
 Each industry portfolio's value-weighted return for a month is the return of the
 firms in the industry, each counted in proportion to its market equity at the

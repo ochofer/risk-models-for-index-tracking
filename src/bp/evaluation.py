@@ -1,4 +1,4 @@
-"""The rolling evaluation of the extension (notebook 05): one portfolio path per specification, month by month.
+"""The rolling evaluation of the mandate (notebook 05): one portfolio path per specification, month by month.
 
 A path is one variant (a covariance estimator, or the robust portfolio built from all of them) under one
 constraint set. It starts as the index. In every evaluation month the covariance is estimated on the data before
@@ -9,8 +9,8 @@ tracking error, forecast tracking error and its calibration, active return gross
 turnover and relaxed-cap months, holdings.
 
 Added 18 October 2026 (constants.EVAL_ADDITIONS_DATE): two descriptive figures of a path, the worst cumulative fall
-of the active return and the share of positive months, and a block-bootstrap band on the bias statistic. Version 2,
-module A (notebook 12): the factor path, which each month maximises the targeted exposure under the mandate and a
+of the active return and the share of positive months, and a block-bootstrap band on the bias statistic. The factor
+objective (notebook 12): the factor path, which each month maximises the targeted exposure under the mandate and a
 budget on the forecast tracking error, and its measures.
 """
 from __future__ import annotations
@@ -222,12 +222,12 @@ def bias_statistic_split(active: np.ndarray, forecast_te: np.ndarray, second: np
 
 
 # ---------------------------------------------------------------------------
-# Version 2, module A: the factor path (notebook 12)
+# The factor objective: the factor path (notebook 12)
 # ---------------------------------------------------------------------------
 
 def run_factor_path(months, Sigmas, betas: dict, weights: pd.DataFrame, returns: pd.DataFrame, constraints: tuple, s: np.ndarray,
                     budget_annual: float, tilt_mask: np.ndarray, exclude_mask: np.ndarray | None, keep_weights: bool = False) -> pd.DataFrame:
-    """One path of the factor objective, run as `run_path` runs a path of version 1: in every month the optimiser
+    """One path of the factor objective, run as `run_path` runs a path of the mandate: in every month the optimiser
     maximises s' B' (w - b) under the constraints and the budget, with the drifted previous weights as the turnover
     reference, `Sigmas[month]` the month's covariance (a list for the robust variant) and `betas[month]` its N by K
     betas, both estimated before the month. The month in which the budget cannot be met takes the
@@ -272,8 +272,8 @@ def run_factor_path(months, Sigmas, betas: dict, weights: pd.DataFrame, returns:
 
 
 def summarise_factor(path: pd.DataFrame, budget_annual: float, targeted: tuple = C.FO_TARGET_FACTORS) -> dict:
-    """The measures of one factor path: version 1's measures (realised and forecast tracking error, the bias
-    statistic, active return gross and net of costs, turnover, the cap) and module A's (realised over budget, the
+    """The measures of one factor path: the mandate's measures (realised and forecast tracking error, the bias
+    statistic, active return gross and net of costs, turnover, the cap) and the factor objective's (realised over budget, the
     months the budget was not met and the months it binds, the mean active exposure to each targeted factor and
     their sum, the exposure bought per basis point of realised tracking error, the mean absolute gap)."""
     out = summarise(path)
