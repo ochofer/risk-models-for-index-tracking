@@ -49,27 +49,6 @@ One idea per notebook, run in order: the mandate and its tests in 01 to 09, the 
 | 12 `factor_objective_evaluation` | Runs the nineteen paths of the factor objective month by month and judges six of its seven expectations |
 | 13 `factor_objective_attribution` | Splits the factor objective's active return into factor contributions and a residual, and judges the seventh expectation |
 
-## Notebook numbers before the split
-
-The history before commit ddbb75c numbers the notebooks as optimal-vs-naive-diversification numbers them, and files written before the split name notebooks by those numbers. In that history the mandate is called the extension, and the factor objective version 2, module A. The map from those numbers to the ones above:
-
-| Before the split | Here |
-|---|---|
-| 08 `cap_weight_check` | 01 |
-| 09 `principal_components` | 02 |
-| 10 `covariance_estimators` | 03 |
-| 11 `optimiser` | 04 |
-| 12 `rolling_evaluation` | 05 |
-| 13 `factor_attribution` | 06 |
-| 14 `factor_objective` | 11 |
-| 15 `factor_objective_evaluation` | 12 |
-| 16 `factor_objective_attribution` | 13 |
-| 17 `paired_tests` | 07 |
-| 18 `daily_tracking_error` | 08 |
-| 19 `structured_models` | 09 |
-
-Notebooks 01 to 07 before the split, the replication of DeMiguel, Garlappi and Uppal (2009), remain in optimal-vs-naive-diversification.
-
 ## Terms
 
 - **Covariance matrix**: the table of the variances and covariances of the 49 industries' returns, 1,225 different numbers.

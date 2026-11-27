@@ -14,6 +14,29 @@ specification settled by the paper's own text or a number tuned to the results.
 DGU throughout means DeMiguel, Garlappi and Uppal (2009), "Optimal Versus
 Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?",
 Review of Financial Studies 22(5), 1915-1953. Page numbers are the journal's.
+
+Notebook numbers before the split. This repository was split from
+optimal-vs-naive-diversification at commit ddbb75c on 26 November 2026. The
+history before that commit and the dated records below number the notebooks
+as optimal-vs-naive-diversification numbers them, call the mandate the
+extension, and call the factor objective version 2, module A. The map from
+those numbers to this repository's:
+
+    08 cap_weight_check             01
+    09 principal_components         02
+    10 covariance_estimators        03
+    11 optimiser                    04
+    12 rolling_evaluation           05
+    13 factor_attribution           06
+    14 factor_objective             11
+    15 factor_objective_evaluation  12
+    16 factor_objective_attribution 13
+    17 paired_tests                 07
+    18 daily_tracking_error         08
+    19 structured_models            09
+
+Notebooks 01 to 07 before the split, the replication of DeMiguel, Garlappi and
+Uppal (2009), remain in optimal-vs-naive-diversification.
 """
 
 # ---------------------------------------------------------------------------
