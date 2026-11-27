@@ -4,21 +4,9 @@ Every figure in the README, the two notes, the companion page and the dashboard 
 
 Two records sit beside the tables, `provenance_french.json`, i.e., the download date, the SHA-256 hash and the vintage of each of French's files, and `provenance_solver.json`, i.e., the name and version of the solver.
 
-French revises past returns, so a later vintage will not reproduce every digit. His library no longer serves the 10-industry and 25-portfolio files at vintage 202608. With those two files at vintage 202609, notebook 03 reproduces its tables byte for byte and notebook 07 reproduces every verdict of `extended_sample_vs_1N`, with its numbers within 2e-4.
+French revises past returns, so a later vintage will not reproduce every digit.
 
 Each file name ends in `_202608.csv`, left out below.
-
-## The replication
-
-| File | Notebook | What it holds |
-|---|---|---|
-| `replication_sharpe` | 03 | Each rule's Sharpe ratio on each dataset over the paper's period, beside the published value, with its verdict |
-| `replication_turnover` | 03 | Each rule's turnover relative to 1/N, beside the published value, with its verdict |
-| `replication_ceq` | 03 | Each rule's certainty-equivalent return, beside the published value, with its verdict |
-| `replication_ranking` | 03 | The three best rules on each dataset, replicated and published |
-| `replication_vs_1N` | 03 | Each rule against 1/N over the paper's period: the two Sharpe ratios, their difference, the two-sided Jobson-Korkie p-value, the one-sided value and the published one |
-| `extended_sample_sharpe`, `extended_sample_turnover`, `extended_sample_ceq` | 07 | The same three measures in the paper's period and in the 261 months since |
-| `extended_sample_vs_1N` | 07 | Each rule against 1/N in the 261 months since the paper, with the p-value and whether the rule beats 1/N at the 5 per cent level |
 
 ## The benchmark and the covariance estimators
 
