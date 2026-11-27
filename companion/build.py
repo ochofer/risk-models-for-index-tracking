@@ -1,7 +1,7 @@
 """Builds the companion page, companion/industry_tilts_factor_exposures.html, from the output
-files that notebooks 13 and 11 write to outputs/ and from page_template.html.
+files that notebooks 06 and 04 write to outputs/ and from page_template.html.
 
-Usage, from the repository root, after notebooks 11 and 13 have run:  python3 companion/build.py
+Usage, from the repository root, after notebooks 04 and 06 have run:  python3 companion/build.py
 
 Every number in the page's prose is computed here from the output files, or from the design
 parameters in src/bp/constants.py, and substituted into the template, so that the text, the tables
@@ -36,21 +36,21 @@ def need(pattern, notebook):
     return hits[0]
 
 
-provenance = json.load(open(need("provenance_french.json", "13")))
+provenance = json.load(open(need("provenance_french.json", "06")))
 vintages = {m.group(1) for rec in provenance for m in [re.search(r"using the (\d{6}) CRSP", rec.get("vintage_line", ""))] if m}
 if len(vintages) != 1:
     sys.exit(f"companion/build.py: expected one CRSP vintage in outputs/provenance_french.json, found {sorted(vintages)}")
 VINTAGE = vintages.pop()
 
-bm = pd.read_csv(need(f"attribution_betas_mean_{VINTAGE}.csv", "13"), index_col=0)
-betas_last_file = need(f"attribution_betas_????-??_{VINTAGE}.csv", "13")
+bm = pd.read_csv(need(f"attribution_betas_mean_{VINTAGE}.csv", "06"), index_col=0)
+betas_last_file = need(f"attribution_betas_????-??_{VINTAGE}.csv", "06")
 ba = pd.read_csv(betas_last_file, index_col=0)
-w = pd.read_csv(need(f"attribution_benchmark_weights_{VINTAGE}.csv", "13"), index_col=0)
-fm_file = need(f"factor_means_*_{VINTAGE}.csv", "13")
+w = pd.read_csv(need(f"attribution_benchmark_weights_{VINTAGE}.csv", "06"), index_col=0)
+fm_file = need(f"factor_means_*_{VINTAGE}.csv", "06")
 fm = pd.read_csv(fm_file, index_col=0)
-summ = pd.read_csv(need(f"attribution_summary_{VINTAGE}.csv", "13"))
-mcost = pd.read_csv(need(f"attribution_mandate_cost_{VINTAGE}.csv", "13")).set_index("variant")
-opt = pd.read_csv(need(f"optimiser_report_{VINTAGE}.csv", "11"))
+summ = pd.read_csv(need(f"attribution_summary_{VINTAGE}.csv", "06"))
+mcost = pd.read_csv(need(f"attribution_mandate_cost_{VINTAGE}.csv", "06")).set_index("variant")
+opt = pd.read_csv(need(f"optimiser_report_{VINTAGE}.csv", "04"))
 F = list(bm.columns)
 assert F == ["Mkt-RF", "SMB", "HML", "RMW", "CMA", "Mom"]
 assert list(bm.index) == list(ba.index) == list(w.index) and len(bm) == 49
@@ -88,7 +88,7 @@ assert set(TILT) <= set(bm.index) and set(EXCL) <= set(bm.index)
 assert TILT == ["Coal", "Oil", "Util"] and EXCL == ["Smoke", "Guns"], "the template names these industries in its prose"
 
 # The study's sales in its first evaluation month: the active weights of the sample covariance's
-# portfolio under the tilt alone (notebook 11's first design, its set C3), from the optimiser's report.
+# portfolio under the tilt alone (notebook 04's first design, its set C3), from the optimiser's report.
 FIRST_MONTH = sorted(opt["month"].unique())[0]
 row0 = opt[(opt["month"] == FIRST_MONTH) & (opt["estimator"] == "sample") & (opt["data"] == "daily_3y") & (opt["set"] == "C3")]
 assert len(row0) == 1, "one row for the sample covariance's tilt-only portfolio in the first month"

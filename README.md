@@ -1,5 +1,7 @@
 # Optimal versus naive diversification: a replication, and the choice of covariance estimator under a tracking-error mandate
 
+This repository was split from [optimal-vs-naive-diversification](https://github.com/ochofer/optimal-vs-naive-diversification) at commit ddbb75c on 26 November 2026. The history before that commit is shared by both repositories.
+
 The study has three parts. Each asks its own question, and one problem links them: an optimiser takes its estimated inputs as true, so their errors shape the portfolio.
 
 - **The replication.** DeMiguel, Garlappi and Uppal (2009) find that none of the optimised portfolios they test is consistently better than the naive 1/N rule out of sample, because the error in the estimated inputs costs more than optimising gains. The study replicates their comparison on Ken French's data and runs it on the 261 months since their sample.
@@ -22,7 +24,7 @@ Each note is a PDF with its HTML source beside it in `note/`. `B-P_note_2026-10.
 
 Each notebook runs from a blank Google Colab runtime: upload it and run all cells. It writes the code it needs into `src/bp/` and downloads French's files when it runs, so nothing from his library is stored here. From a checkout, run `pip install -r requirements.txt`, then `python3 -m pytest tests`, then the notebooks in order. `build_notebooks.py` writes the notebooks from their text and the modules in `src/bp/`, and they are committed without outputs.
 
-Each notebook writes its tables to `outputs/`, with a record of each file's download date, hash and CRSP vintage. The tables the notes and the dashboard cite are committed in `results/202608/`, computed on the files French built from the CRSP database of August 2026. The figures of notebooks 04, 05, 06 and 09 are not in committed tables and come from rerunning those notebooks. To rebuild the dashboard, run `cp results/202608/* outputs/` and then `python3 dashboard/build_dashboard.py` from the repository root. The build stops unless each table matches its committed copy. French revises his files, so a run on a later vintage reproduces the comparisons and not every digit.
+Each notebook writes its tables to `outputs/`, with a record of each file's download date, hash and CRSP vintage. The tables the notes and the dashboard cite are committed in `results/202608/`, computed on the files French built from the CRSP database of August 2026. The figures of notebooks 04, 05 and 06 of optimal-vs-naive-diversification and of this study's notebook 02 are not in committed tables and come from rerunning those notebooks. To rebuild the dashboard, run `cp results/202608/* outputs/` and then `python3 dashboard/build_dashboard.py` from the repository root. The build stops unless each table matches its committed copy. French revises his files, so a run on a later vintage reproduces the comparisons and not every digit.
 
 `checks/crsp_direct_test.py` checks the benchmark against the CRSP monthly stock file, where that file is held under a WRDS subscription. Only its aggregate results are committed, and no notebook depends on it.
 
@@ -32,29 +34,43 @@ The bands of the replication, the sample boundaries and every setting of the man
 
 ## The notebooks
 
-One idea per notebook, run in order: the replication in 01 to 07, the mandate in 08 to 13 and 17 to 19, and the factor objective in 14 to 16.
+One idea per notebook, run in order: the mandate and its tests in 01 to 09, and the factor objective in 11 to 13.
 
 | Notebook | What it does |
 |---|---|
-| 01 `french_loader` | Loads French's six monthly files, records their vintage, and checks the counts the paper's Table 2 implies |
-| 02 `1N_vs_mean_variance` | Runs 1/N and sample mean-variance through the rolling evaluation, beside the paper's Tables 3 to 5 |
-| 03 `shrinkage_and_constraints` | Adds Bayes-Stein, minimum variance and the constrained rules, and compares all nine with the paper: 29 of 30 Sharpe ratios, 26 of 27 with the value-weighted market, one series in all four datasets, counted once, and 30 of 30 turnover figures within their bands |
-| 04 `critical_window_and_simulation` | Reproduces the paper's Proposition 1 (all 13 values) and its simulation (77 of 81 cells within 0.03) |
-| 05 `fat_tails` | Reruns the simulation with fat-tailed returns: the estimated rules lose at most 0.002 in Sharpe ratio |
-| 06 `volatility_clustering` | Reruns the simulation with volatility that clusters over time: the comparison with 1/N does not change |
-| 07 `extended_sample` | Runs the nine rules on every month to August 2026 and compares the 261 months since the paper with its period |
-| 08 `cap_weight_check` | Builds the benchmark from the 49 industries' cap weights and checks that it tracks French's market return within 47 basis points a year |
-| 09 `principal_components` | Finds the principal components of the 49 industries and shows that the first is the market, with a correlation of 0.956 with the benchmark |
-| 10 `covariance_estimators` | Compares the four estimators on monthly and daily data, by their forecasts and by their minimum-variance portfolios |
-| 11 `optimiser` | Builds the constrained tracking-error optimiser and checks it against known answers and an independent solver |
-| 12 `rolling_evaluation` | Runs every estimator month by month, 1979 to 2026: realised tracking error, forecast bias, active return and trading |
-| 13 `factor_attribution` | Splits each month's active return into the contributions of six factors and a residual |
-| 14 `factor_objective` | Sets up the factor objective: the largest exposure to four factors within a budget of forecast tracking error |
-| 15 `factor_objective_evaluation` | Runs the nineteen paths of the factor objective month by month and judges six of its seven expectations |
-| 16 `factor_objective_attribution` | Splits the factor objective's active return into factor contributions and a residual, and judges the seventh expectation |
-| 17 `paired_tests` | Compares the realised tracking errors of two paths with the paired variance test of Ledoit and Wolf (2011) |
-| 18 `daily_tracking_error` | Measures every path's tracking error on daily returns and repeats the paired tests on them |
-| 19 `structured_models` | Gives the two structured models back the residual covariance between industries, and runs the four daily estimators on shorter windows |
+| 01 `cap_weight_check` | Builds the benchmark from the 49 industries' cap weights and checks that it tracks French's market return within 47 basis points a year |
+| 02 `principal_components` | Finds the principal components of the 49 industries and shows that the first is the market, with a correlation of 0.956 with the benchmark |
+| 03 `covariance_estimators` | Compares the four estimators on monthly and daily data, by their forecasts and by their minimum-variance portfolios |
+| 04 `optimiser` | Builds the constrained tracking-error optimiser and checks it against known answers and an independent solver |
+| 05 `rolling_evaluation` | Runs every estimator month by month, 1979 to 2026: realised tracking error, forecast bias, active return and trading |
+| 06 `factor_attribution` | Splits each month's active return into the contributions of six factors and a residual |
+| 07 `paired_tests` | Compares the realised tracking errors of two paths with the paired variance test of Ledoit and Wolf (2011) |
+| 08 `daily_tracking_error` | Measures every path's tracking error on daily returns and repeats the paired tests on them |
+| 09 `structured_models` | Gives the two structured models back the residual covariance between industries, and runs the four daily estimators on shorter windows |
+| 11 `factor_objective` | Sets up the factor objective: the largest exposure to four factors within a budget of forecast tracking error |
+| 12 `factor_objective_evaluation` | Runs the nineteen paths of the factor objective month by month and judges six of its seven expectations |
+| 13 `factor_objective_attribution` | Splits the factor objective's active return into factor contributions and a residual, and judges the seventh expectation |
+
+## Notebook numbers before the split
+
+The history before commit ddbb75c numbers the notebooks as optimal-vs-naive-diversification numbers them, and files written before the split name notebooks by those numbers. The map from those numbers to the ones above:
+
+| Before the split | Here |
+|---|---|
+| 08 `cap_weight_check` | 01 |
+| 09 `principal_components` | 02 |
+| 10 `covariance_estimators` | 03 |
+| 11 `optimiser` | 04 |
+| 12 `rolling_evaluation` | 05 |
+| 13 `factor_attribution` | 06 |
+| 14 `factor_objective` | 11 |
+| 15 `factor_objective_evaluation` | 12 |
+| 16 `factor_objective_attribution` | 13 |
+| 17 `paired_tests` | 07 |
+| 18 `daily_tracking_error` | 08 |
+| 19 `structured_models` | 09 |
+
+Notebooks 01 to 07 before the split, the replication of DeMiguel, Garlappi and Uppal (2009), remain in optimal-vs-naive-diversification.
 
 ## Terms
 

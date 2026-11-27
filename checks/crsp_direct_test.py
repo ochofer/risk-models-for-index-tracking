@@ -1,6 +1,6 @@
-"""Run the direct test of notebook 08's explanation on the CRSP monthly stock file.
+"""Run the direct test of notebook 01's explanation on the CRSP monthly stock file.
 
-Notebook 08 explains the gap between French's market return and the cap-weighted
+Notebook 01 explains the gap between French's market return and the cap-weighted
 combination of his 49 industries by the formation rule: industries are formed
 once a year at the end of June, so a firm that lists after June is in the market
 and in no industry until the next July. This script tests that on firm-level
@@ -84,7 +84,7 @@ def compare(wrds_dir: pathlib.Path, cache: pathlib.Path, french_cache: str) -> d
     common = common[common >= start]
     uni, observed, market = uni.loc[common], observed.loc[common], market.loc[common]
     results: dict = {
-        "test": "notebook 08, direct test of the explanation of the gap on firm-level data",
+        "test": "notebook 01, direct test of the explanation of the gap on firm-level data",
         "run_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "firm_level_source": "CRSP monthly stock file and names file, Center for Research in Security Prices, LLC, "
                              f"accessed via WRDS under Queen Mary University of London's subscription on {manifest_date(wrds_dir)}; "

@@ -1,4 +1,4 @@
-"""Principal components of a panel of excess returns (notebook 09).
+"""Principal components of a panel of excess returns (notebook 02).
 
 A covariance matrix of N assets holds N(N+1)/2 numbers. Its principal components
 are the combinations of assets that account for most of the shared movement,

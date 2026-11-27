@@ -159,7 +159,7 @@ def test_the_constants_name_the_comparisons_and_the_settings():
     assert C.EVAL_BIAS_SPLIT_MONTH == "2000-01" and C.EVAL_BIAS_SPLIT_SET == "C3"
 
 
-# Batch means, added on 24 November 2026 after the results of notebooks 17 and 18 were known.
+# Batch means, added on 24 November 2026 after the results of notebooks 07 and 08 were known.
 
 def test_student_t_matches_tabulated_values():
     # values from a reference implementation of Student's t, to the digits shown

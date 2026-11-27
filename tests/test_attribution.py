@@ -86,7 +86,7 @@ def test_by_period_averages_each_group():
     assert list(table.index) == ["first year", "second year"]
 
 
-# The Newey-West standard error, added on 24 November 2026 after the results of notebooks 13 and 16 were known.
+# The Newey-West standard error, added on 24 November 2026 after the results of notebooks 06 and 13 were known.
 
 def test_newey_west_by_hand():
     x = np.array([0.01, -0.02, 0.03, 0.00, -0.01, 0.02, 0.01, -0.03])

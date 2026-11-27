@@ -337,7 +337,7 @@ dl.terms dd { margin: 0; }
 <h3>(b) The exclusions</h3>
 <p class="setup">Smoke &minus;{{w_smoke}} pts and Guns &minus;{{w_guns}} pts, their average weights, with the {{b_rest}} pts spread pro rata over the other {{b_nrest}} industries.</p>
 <div class="tw"><div class="tblwrap"><table class="tbl" id="tbl-b"></table></div></div>
-<p class="take">Tobacco behaves like profitable firms that invest little, so excluding it leaves the portfolio short profitability ({{b_e4_RMW}}) and investment ({{b_e4_CMA}}), {{b_c_each}} bp a year each. The market part ({{b_e4_Mkt-RF}}) is what the study's beta-neutrality rule removes. The five other factors sum to {{b_c5}} bp a year. Across the study's seven paths the cost is {{excl_lo}} to {{excl_hi}} bp, from the same calculation made month by month in notebook 13 with each month's weights and betas. This page uses the averages over the months, so its figure differs in the last digit.</p>
+<p class="take">Tobacco behaves like profitable firms that invest little, so excluding it leaves the portfolio short profitability ({{b_e4_RMW}}) and investment ({{b_e4_CMA}}), {{b_c_each}} bp a year each. The market part ({{b_e4_Mkt-RF}}) is what the study's beta-neutrality rule removes. The five other factors sum to {{b_c5}} bp a year. Across the study's seven paths the cost is {{excl_lo}} to {{excl_hi}} bp, from the same calculation made month by month in notebook 06 with each month's weights and betas. This page uses the averages over the months, so its figure differs in the last digit.</p>
 <button type="button" class="act no-print loadcase" data-case="b">Open in the calculator</button>
 </article>
 
@@ -392,8 +392,8 @@ dl.terms dd { margin: 0; }
 
 <section id="data">
 <h2>Data</h2>
-<p class="small">Returns: Kenneth R. French Data Library, <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html</a>, 49 industry portfolios, Fama-French five factors and momentum, daily and monthly, built from the CRSP files of {{vintage_text}}, vintage {{vintage}}. Betas, benchmark weights, factor returns and the study's results: notebook 13 of <a href="https://github.com/ochofer/optimal-vs-naive-diversification">github.com/ochofer/optimal-vs-naive-diversification</a>. Factors: Fama and French (2015), Journal of Financial Economics 116(1), 1-22, and Carhart (1997), Journal of Finance 52(1), 57-82. Industry names follow French's 49-industry definitions.</p>
-<p class="small">Built by <code>companion/build.py</code> from the output files of notebook 13 (betas, benchmark weights, factor returns, the attribution summary and the mandate's cost) and notebook 11 (the optimiser's report), vintage {{vintage}}, on {{build_date}}, and the page is rebuilt whenever those notebooks are rerun.</p>
+<p class="small">Returns: Kenneth R. French Data Library, <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html</a>, 49 industry portfolios, Fama-French five factors and momentum, daily and monthly, built from the CRSP files of {{vintage_text}}, vintage {{vintage}}. Betas, benchmark weights, factor returns and the study's results: notebook 06 of <a href="https://github.com/ochofer/optimal-vs-naive-diversification">github.com/ochofer/optimal-vs-naive-diversification</a>. Factors: Fama and French (2015), Journal of Financial Economics 116(1), 1-22, and Carhart (1997), Journal of Finance 52(1), 57-82. Industry names follow French's 49-industry definitions.</p>
+<p class="small">Built by <code>companion/build.py</code> from the output files of notebook 06 (betas, benchmark weights, factor returns, the attribution summary and the mandate's cost) and notebook 04 (the optimiser's report), vintage {{vintage}}, on {{build_date}}, and the page is rebuilt whenever those notebooks are rerun.</p>
 </section>
 
 </main>

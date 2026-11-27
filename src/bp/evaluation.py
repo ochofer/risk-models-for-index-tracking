@@ -1,4 +1,4 @@
-"""The rolling evaluation of the extension (notebook 12): one portfolio path per specification, month by month.
+"""The rolling evaluation of the extension (notebook 05): one portfolio path per specification, month by month.
 
 A path is one variant (a covariance estimator, or the robust portfolio built from all of them) under one
 constraint set. It starts as the index. In every evaluation month the covariance is estimated on the data before
@@ -10,7 +10,7 @@ turnover and relaxed-cap months, holdings.
 
 Added 18 October 2026 (constants.EVAL_ADDITIONS_DATE): two descriptive figures of a path, the worst cumulative fall
 of the active return and the share of positive months, and a block-bootstrap band on the bias statistic. Version 2,
-module A (notebook 15): the factor path, which each month maximises the targeted exposure under the mandate and a
+module A (notebook 12): the factor path, which each month maximises the targeted exposure under the mandate and a
 budget on the forecast tracking error, and its measures.
 """
 from __future__ import annotations
@@ -222,7 +222,7 @@ def bias_statistic_split(active: np.ndarray, forecast_te: np.ndarray, second: np
 
 
 # ---------------------------------------------------------------------------
-# Version 2, module A: the factor path (notebook 15)
+# Version 2, module A: the factor path (notebook 12)
 # ---------------------------------------------------------------------------
 
 def run_factor_path(months, Sigmas, betas: dict, weights: pd.DataFrame, returns: pd.DataFrame, constraints: tuple, s: np.ndarray,

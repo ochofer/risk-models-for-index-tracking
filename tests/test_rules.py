@@ -56,7 +56,7 @@ def test_in_sample_sharpe_equals_tangency_sharpe():
 
 
 # ---------------------------------------------------------------------------
-# Bayes-Stein and the constrained rules (notebook 03)
+# Bayes-Stein and the constrained rules (notebook 03 of optimal-vs-naive-diversification)
 # ---------------------------------------------------------------------------
 
 from scipy.optimize import minimize  # noqa: E402
@@ -182,7 +182,7 @@ def test_bayes_stein_phi_form_and_limit():
 
 
 # ---------------------------------------------------------------------------
-# Moment-based rules (notebook 04)
+# Moment-based rules (notebook 04 of optimal-vs-naive-diversification)
 # ---------------------------------------------------------------------------
 
 def test_moment_rules_equal_window_rules():

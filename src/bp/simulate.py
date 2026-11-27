@@ -16,14 +16,14 @@ can be held as a benchmark ("mv (true)" in Table 6). With alpha = 0 in a
 one-factor model the tangency portfolio is the factor itself, so its Sharpe
 ratio is the factor's, 0.08 / 0.16 a year, about 0.144 a month.
 
-Fat tails (notebook 05). With dof set, every shock is multiplied by one
+Fat tails (notebook 05 of optimal-vs-naive-diversification). With dof set, every shock is multiplied by one
 scale factor per month, sqrt((dof - 2) / W) with W chi-squared on dof degrees
 of freedom, which turns the normal shocks into multivariate Student-t shocks
 with the same mean and covariance: E[(dof - 2) / W] = 1. The normal shocks
 are the same draws as the normal market's, so the two markets are paired
 month by month and differ only in the tails.
 
-Volatility clustering (notebook 06). With garch=True, each shock series (the
+Volatility clustering (notebook 06 of optimal-vs-naive-diversification). With garch=True, each shock series (the
 factor's and every asset's own) is multiplied by its own GARCH(1,1) scale,
 s_t = sqrt(h_t) with h_t = omega + alpha (s_{t-1} z_{t-1})^2 + beta h_{t-1}
 on the standardised shock z, and omega = 1 - alpha - beta so that the

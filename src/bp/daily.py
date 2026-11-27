@@ -17,7 +17,7 @@ Compounded over a month, the daily returns of such a portfolio equal the
 weights times the industries' compounded returns, sum_i w_i (prod_d (1 + r_id)
 minus 1), which is the check tests/test_daily.py runs on a made-up month. That
 compounded monthly return is what gate D1 reconciles with the committed
-monthly active return, which notebook 12 computed on French's monthly
+monthly active return, which notebook 05 computed on French's monthly
 industry returns: French's monthly returns need not equal his daily returns
 compounded, and the gate measures the gap before any daily figure is read.
 

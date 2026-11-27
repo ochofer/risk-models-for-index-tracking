@@ -1,9 +1,9 @@
-"""Factor attribution of a path's active return (notebook 13).
+"""Factor attribution of a path's active return (notebook 06).
 
 For each month t of a path: the active weights a_t = w_t - b_t (portfolio minus
 benchmark, one number per industry); the industries' betas B_t to the factors
 (49 by K), estimated on the data before t by the same regression as the factor
-covariance estimator of notebook 10; the active exposures x_t = B_t' a_t, K
+covariance estimator of notebook 03; the active exposures x_t = B_t' a_t, K
 numbers that say how much more or less of each factor the portfolio holds than
 the benchmark; the factor contributions x_{t,k} F_{t,k}, with F_t the factors'
 returns in month t; and the residual, the active return minus the sum of the

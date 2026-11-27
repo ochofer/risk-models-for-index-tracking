@@ -233,7 +233,7 @@ def nonneg_mean_variance(mu: np.ndarray, Sigma: np.ndarray) -> np.ndarray:
 
     This is DGU's Lagrangian (8) read literally: the non-negativity constraint
     alone, the scale then removed by normalise(). It is kept so that the two
-    readings of the equation can be compared (notebook 03); budget_mean_variance
+    readings of the equation can be compared (notebook 03 of optimal-vs-naive-diversification); budget_mean_variance
     is the reading that reproduces the paper's tables.
     """
     Lt = _cholesky_upper(Sigma)
@@ -278,7 +278,7 @@ def bs_c(R: np.ndarray) -> np.ndarray:
 
 
 def mv_c_cone(R: np.ndarray) -> np.ndarray:
-    """Equation (8) read literally, for the comparison in notebook 03; not a reported rule."""
+    """Equation (8) read literally, for the comparison in notebook 03 of optimal-vs-naive-diversification; not a reported rule."""
     mu, Sigma = sample_moments(R)
     return normalise(nonneg_mean_variance(mu, Sigma))
 
@@ -297,7 +297,7 @@ def g_min_c(R: np.ndarray) -> np.ndarray:
 
 # ---------------------------------------------------------------------------
 # The same rules from a window's moments, for the long simulated histories of
-# notebook 04, where recomputing the covariance at every month would dominate
+# notebook 04 of optimal-vs-naive-diversification, where recomputing the covariance at every month would dominate
 # the running time. Each takes (mu, Sigma, M) with Sigma the sample covariance
 # with divisor M - 1, and returns the same weights as its window-based twin
 # (tests/test_rules_backtest.py checks the equality).

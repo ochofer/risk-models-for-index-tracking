@@ -65,7 +65,7 @@ The block size, the number of draws, the level and the seed are the study's
 (EVAL_BOOTSTRAP_BLOCK_MONTHS, EVAL_BOOTSTRAP_DRAWS, EVAL_BOOTSTRAP_LEVEL,
 EVAL_BOOTSTRAP_SEED in constants.py); every caller passes them. The block is
 fixed at the bias band's twelve months, where Ledoit and Wolf (2008,
-Algorithm 3.1) calibrate it from the data; notebook 17 reports the rows at
+Algorithm 3.1) calibrate it from the data; notebook 07 reports the rows at
 blocks of 3, 6 and 24 months beside the committed ones (added 19 November
 2026, PAIRED_BLOCK_LENGTHS_FURTHER). The module depends on numpy and the
 standard library alone, so that another study can import it unchanged.
@@ -443,7 +443,7 @@ def chance_to_exclude_zero(gain: float, se: float, critical: float) -> float:
 
 # ---------------------------------------------------------------------------
 # A standard error from batch means, added on 24 November 2026 after every
-# result of notebooks 17 and 18 was known. The kernel above chooses its
+# result of notebooks 07 and 08 was known. The kernel above chooses its
 # bandwidth from the data, 8 to 13 days, and 1 to 5 on the minimum-variance
 # portfolios' rows on the study's daily series, while the variances of two
 # paths can drift apart over months; batch means of a year

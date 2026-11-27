@@ -1,6 +1,6 @@
-"""The direct test of notebook 08's explanation of the gap, on firm-level data.
+"""The direct test of notebook 01's explanation of the gap, on firm-level data.
 
-The first part of notebook 08 finds that the cap-weighted combination of French's
+The first part of notebook 01 finds that the cap-weighted combination of French's
 49 industries differs from French's market return by 47 basis points a year of
 tracking error, and explains the gap by French's formation rule: industries are
 formed once a year at the end of June, so a firm that lists after June is in the
