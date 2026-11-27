@@ -1166,3 +1166,43 @@ ATTRIBUTION_NEWEY_WEST_LAGS = 6                   # 0.75 times the cube root of 
 STRUCTURED_ADDITIONS_DATE = "2026-11-26"
 RESIDUAL_COV_SHARES = (0.0, 0.25, 0.5, 0.75, 1.0)
 SHORT_WINDOW_MONTHS = (3, 6, 12, 36)
+
+# ---------------------------------------------------------------------------
+# 12. The minimum-variance comparison (notebook 10)
+# ---------------------------------------------------------------------------
+# Set on 27 November 2026, after the study's results were known. Notebook 10
+# judges the six covariance estimates of notebook 03 the way Dom, Howard, Jansen
+# and Lohre (2025) judge theirs, by the realised volatility of the minimum-variance
+# portfolio built from each, so that a difference from their results can be
+# traced to the data or to what the portfolio is asked to do. It has no
+# expectation and no verdict, and it changes no committed table.
+#
+# The portfolios: the unconstrained and the long-only minimum-variance portfolio
+# of each estimate (covariance.min_variance_unconstrained, covariance.
+# min_variance_long_only), rebuilt each month from 1979-07 to 2026-08 on the data
+# before the month and held for the month, as notebook 03 builds them. Each of the
+# five estimates other than the reference is compared with the reference by the
+# variance test of Ledoit and Wolf (2011): on the portfolios' monthly excess
+# returns at notebook 07's settings, and on their daily total returns, built as
+# notebook 08 builds family C's, at notebook 08's. Holm's correction runs within
+# each of four families of five rows: unconstrained on months, long-only on months,
+# unconstrained on days, long-only on days. Three checks come before any test:
+# the twelve portfolios' monthly volatilities against notebook 03's committed
+# table within PAIRED_C_REPRODUCTION_TOL; the four daily series notebook 08
+# committed within MINVAR_DAILY_TOL a day; and the four rows of RiskMetrics against
+# the reference that notebooks 07 and 08 committed, to their printed digits.
+# Turnover and the return net of costs at EXT_COST_LEVELS are reported beside the
+# tests, for all twelve portfolios.
+MINVAR_DATE = "2026-11-27"
+MINVAR_ESTIMATES = {                              # short name: (estimator, data), the names of notebook 03
+    "S": ("sample", "daily_3y"),                  # the reference
+    "RM": ("sample", "daily_5y_ewma"),
+    "LW": ("ledoit_wolf", "daily_3y"),
+    "PC": ("pca", "daily_3y"),
+    "F": ("factor", "daily_3y"),
+    "M": ("sample", "monthly_120"),
+}
+MINVAR_REFERENCE = "S"
+MINVAR_PAIRS = {"P1": "RM", "P2": "LW", "P3": "PC", "P4": "F", "P5": "M"}    # each against the reference, first minus second
+MINVAR_PORTFOLIOS = ("unconstrained", "long-only")
+MINVAR_DAILY_TOL = 1e-10                          # the daily series notebook 08 committed, rebuilt, largest gap a day

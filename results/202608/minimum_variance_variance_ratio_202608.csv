@@ -1,0 +1,13 @@
+portfolio,vol on monthly total returns % a year,vol on daily total returns % a year,"variance ratio, months over days","daily autocorrelation, lag 1"
+"S, unconstrained",11.937844,11.163213,1.143598,0.022559
+"S, long-only",12.158153,12.249605,0.985124,0.000214
+"RM, unconstrained",11.660412,10.886941,1.147139,0.024179
+"RM, long-only",12.061450,12.048009,1.002232,-0.002635
+"LW, unconstrained",11.846393,11.103511,1.138287,0.023061
+"LW, long-only",12.184038,12.255271,0.988409,0.001187
+"PC, unconstrained",13.545190,12.248633,1.222911,0.046723
+"PC, long-only",12.166754,12.274237,0.982563,-0.000985
+"F, unconstrained",13.204442,12.112389,1.188449,0.045382
+"F, long-only",12.101846,12.266547,0.973327,0.001917
+"M, unconstrained",14.151356,15.484470,0.835225,-0.051643
+"M, long-only",12.291702,13.526164,0.825800,-0.026557

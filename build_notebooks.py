@@ -5480,7 +5480,358 @@ print("written:", sorted(f for f in os.listdir(C.OUTPUT_DIR) if f.startswith("st
 ]
 
 
+# ---------------------------------------------------------------------------
+# 10: the minimum-variance comparison, added after the study's results were known
+# ---------------------------------------------------------------------------
+
+NB10 = [
+    md("""
+# 10. The minimum-variance comparison: the six covariance estimates judged as Dom, Howard, Jansen and Lohre judge theirs
+
+**Terms used in this notebook.**
+
+| Term | Meaning |
+|---|---|
+| Risk-free rate | the return on a one-month US Treasury bill, the closest thing to a return with no risk |
+| Excess return | a return minus the risk-free rate over the same period |
+| Total return | a return with the risk-free rate left in, the kind of return French's daily files of the industries hold |
+| Variance | the average squared distance of a series from its own average; its square root is the standard deviation |
+| Volatility | the standard deviation of a portfolio's returns, stated per year: times the square root of 12 on months, of 252 on trading days; in percentage points |
+| Covariance matrix | the table of all variances and covariances of a set of assets, 49 by 49 here, with 1,225 different numbers: 49 variances and 1,176 covariances |
+| Covariance estimator | a method for estimating the covariance matrix from a window of data; notebook 03 built them |
+| Estimation window | the past returns an estimator sees, three or five years of trading days or 120 months here |
+| Estimation error | the difference between a number estimated from a window and its true value |
+| Sample covariance | the covariance matrix computed directly from the window, every number estimated on its own |
+| RiskMetrics | the sample covariance with weights that halve every 252 trading days, so that recent days count most, on five years of daily returns |
+| Shrinkage | Ledoit-Wolf shrinkage: the sample covariance pulled part of the way towards a target with the same average variance and no covariances, the fraction of the way computed from the data |
+| Factor | a return series that moves many assets at once, for example the return of the whole market |
+| Cap-weighted | weighted by market capitalisation, the number of a firm's shares times their price |
+| Benchmark | the cap-weighted combination of the 49 industries built in notebook 01, its weights set each month |
+| Beta | how much an asset moves with a factor |
+| Six-factor model | each industry's daily return regressed on six factors (market, size, value, profitability, investment, momentum); the estimate is the factors' covariance carried through the industries' betas plus the variances of the residuals |
+| Principal component | a combination of the assets, with one weight per asset, chosen so that it explains as much of the assets' total variance as a single combination can (notebook 02) |
+| Principal-component model | each industry's daily return regressed on the benchmark's; the residuals' covariance described by its first four principal components plus the diagonal of what they leave |
+| Residual | the part of an industry's return a model does not explain |
+| Structured model | the six-factor model or the principal-component model, which set the covariance between the residuals of different industries to zero |
+| Minimum-variance portfolio | the fully invested portfolio with the lowest variance under a given covariance matrix; unconstrained when weights may be negative, long-only when no weight may be negative |
+| Turnover | the fraction of the portfolio bought and sold at a rebalance, summed over the assets |
+| Basis point | one hundredth of a percentage point, so 50 basis points is 0.50% |
+| Sharpe ratio | the annual excess return divided by the annual volatility of the excess return |
+| Active weight | the portfolio's weight in an asset minus the benchmark's weight in it |
+| Tracking error | the standard deviation of a portfolio's return less its benchmark's, stated per year |
+| Mandate | the constraint set C3 of notebook 05: long-only, every untilted industry within 2 percentage points of its benchmark weight, turnover capped at 2% a month, Coal, Oil and Utilities at no more than half their benchmark weight, the market beta restored to the benchmark's, Smoke and Guns excluded |
+| Paired | said of two series measured on the same days, so that their difference is less noisy than either of them |
+| Variance test | the test of Ledoit and Wolf (2011) of whether two paired series have the same variance, notebook 07's test on months and notebook 08's on days |
+| Seed | the number that fixes the random numbers a bootstrap uses; the same seed gives the same random numbers |
+| Draw | one resample of the days or the months, produced from the seed |
+| Standard error | the standard deviation of an estimate over repeated samples, here of the difference of two volatilities |
+| p-value | the probability of a difference this large if the two variances were equal |
+| Interval | the range of differences of the two volatilities consistent with the data at the 95% level |
+| Detectable difference | the difference the test would find statistically significant at the 5% level about four times in five |
+| Band | an interval within which a rebuilt figure counts as matching; the three checks have theirs, and the daily series against the months is reported with none |
+| Holm's correction | the step-down adjustment of a family of p-values that keeps the chance of any false rejection in the family at or below the level |
+| Autocorrelation | the correlation of a series with its own value one period earlier |
+| Variance ratio | the variance of a portfolio's returns on months, per year, divided by its variance on days, per year; 1 when the daily returns have no autocorrelation |
+| Verdict | MET or NOT MET for an expectation; this notebook has no expectation and its rows carry none |
+| Vintage | the version of Ken French's files on the download date, named by the release of the CRSP database they were built from |
+| Provenance | the record of what was downloaded, when, with its checksum and vintage |
+
+**The problem, stated the way practitioners state it.** The literature judges covariance estimators almost always by the realised volatility of the minimum-variance portfolio built from each. Dom, Howard, Jansen and Lohre (2025; the section and table numbers cited here are those of the accepted manuscript of January 2025) judge theirs in that way on the 500 largest US stocks, evaluated from 1995 to 2021, with the variance test of Ledoit and Wolf (2011) and Holm's correction, and on constrained portfolios beside it. On the unconstrained portfolio shrinkage lowers the volatility, while RiskMetrics and the exact factor models, which set the covariance between the stocks' residuals to zero, are among the worst estimators (their sections 5.1.1 to 5.1.3). On the long-only portfolio shrinkage gains nothing, because forbidding negative weights shrinks the covariance matrix implicitly (Jagannathan and Ma, 2003), and the estimators that weight recent days most, RiskMetrics among them, realise the lowest volatility (their sections 5.1.1 and 5.1.2). This study judges the same kinds of estimator by the tracking error of a portfolio under an index mandate, where the two structured models realise more tracking error than the sample covariance on months and on days (notebooks 07 and 08). Notebook 03 built the minimum-variance portfolios of six estimates and reported their monthly volatilities with no test, and notebooks 07 and 08 tested one pair of them, RiskMetrics against the sample covariance. This notebook tests all five against the sample covariance, on months and on days, so that a difference between this study's results and the paper's can be traced to the data or to what the portfolio is asked to do. The 49 industries are portfolios of firms and the paper's assets are single stocks. On three years of daily returns the study has about 30 returns of the 49 industries for each of the 1,225 numbers of their covariance matrix, and the paper's 500 stocks on five years have about 5.
+
+**What this notebook does.** It was set on 27 November 2026, after the study's results were known (`MINVAR_DATE`, `constants.py`, section 12). It has no expectation and no verdict, and it changes no committed table. It rebuilds the unconstrained and the long-only minimum-variance portfolio of each of notebook 03's six estimates every month from 1979-07 to 2026-08, on the data before the month, as notebook 03 builds them, and holds each for the month:
+
+- S: the sample covariance on three years of daily returns, the reference;
+- RM: RiskMetrics on five years of daily returns;
+- LW: shrinkage on three years of daily returns;
+- PC: the principal-component model on three years of daily returns;
+- F: the six-factor model on three years of daily returns;
+- M: the sample covariance on 120 monthly returns.
+
+Each of RM, LW, PC, F and M is compared with S by the variance test: on the portfolios' monthly excess returns, 566 months, with notebook 07's settings, and on their daily total returns, 11,888 trading days, built as notebook 08 builds them, with notebook 08's settings. Holm's correction runs within each of four families of five rows: unconstrained on months, long-only on months, unconstrained on days, long-only on days. Beside the tests, for all twelve portfolios: the turnover and the excess return net of costs at 50 and 100 basis points per unit of turnover, as notebook 03 reports them, with RiskMetrics' two portfolios added.
+
+Three checks come before any test, and the notebook stops if one fails: the twelve portfolios' monthly volatilities equal notebook 03's committed figures within 0.001 percentage points a year (`PAIRED_C_REPRODUCTION_TOL`); the four daily series notebook 08 committed, S and RM unconstrained and long-only, equal the rebuilt ones within 1e-10 a day (`MINVAR_DAILY_TOL`); and RM against S, on months and on days, reproduces the four rows notebooks 07 and 08 committed in difference, standard error and p-value, to the digits they are printed with.
+
+Added after this notebook's results were known, and labelled so in its section: the comparison of the variance on months with the variance on days, at the end of the notebook.
+
+Running time: about one minute.
+"""),
+    md("""
+## Modules
+
+`constants`, `french_loader`, `benchmark`, `rules` and `covariance` are notebook 03's, needed to rebuild the portfolios; `paired` is notebook 07's test and `daily` notebook 08's daily returns. This notebook adds no function to them.
+"""),
+    code("""
+import importlib.util, subprocess, sys
+if importlib.util.find_spec("cvxpy") is None:
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "cvxpy"])
+import os
+os.makedirs("src/bp", exist_ok=True)
+open("src/bp/__init__.py", "w").close()
+"""),
+    writefile("constants.py"),
+    writefile("french_loader.py"),
+    writefile("benchmark.py"),
+    writefile("rules.py"),
+    writefile("covariance.py"),
+    writefile("paired.py"),
+    writefile("daily.py"),
+    md("""
+## The data and the evaluation
+
+French's eight files, as notebook 08 reads them; the 566 evaluation months and their trading days; the six estimates and the settings of the two tests.
+"""),
+    code("""
+import sys
+sys.path.insert(0, "src")
+import time
+import numpy as np
+import pandas as pd
+from bp import constants as C
+from bp import french_loader as fl
+from bp import covariance as CV
+from bp import paired as PT
+from bp import daily as DY
+
+pd.set_option("display.width", 250)
+pd.set_option("display.max_rows", 120)
+pd.set_option("display.max_columns", 40)
+
+t0 = time.time()
+provenance = [fl.download(key) for key in ("ind49", "factors3", "factors5", "momentum", "ind49_daily", "factors3_daily", "factors5_daily", "momentum_daily")]
+fl.write_provenance(provenance)
+vintage = provenance[0]["vintage_line"].split("the ")[1].split(" ")[0]
+assert len({r["vintage_line"].split("the ")[1].split(" ")[0] for r in provenance}) == 1, "the eight files are of one vintage"
+P = CV.Panels()
+months = pd.period_range(C.COV_EVAL_START, P.last, freq="M")
+assert len(months) == C.PAIRED_SIZE_MONTHS == 566 and str(months[0]) == "1979-07" and str(months[-1]) == C.EXT_SAMPLE_END
+month_of_day = P.returns_d.index.asfreq("M")
+eval_days = P.returns_d.index[(month_of_day >= months[0]) & (month_of_day <= months[-1])]
+returns_d_eval = P.returns_d.loc[eval_days]
+assert returns_d_eval.notna().all().all() and list(returns_d_eval.columns) == list(P.weights.columns) == list(P.excess_m.columns)
+committed_dir = f"results/{vintage}"
+def committed_file(stem):
+    path = f"{committed_dir}/{stem}_{vintage}.csv"
+    return path if os.path.exists(path) else f"{C.OUTPUT_DIR}/{stem}_{vintage}.csv"
+ESTIMATES, REF, SIDES = C.MINVAR_ESTIMATES, C.MINVAR_REFERENCE, C.MINVAR_PORTFOLIOS
+PAIR_OF = {s: p for p, s in C.MINVAR_PAIRS.items()}
+assert list(ESTIMATES) == ["S", "RM", "LW", "PC", "F", "M"] and REF == "S" and list(PAIR_OF) == ["RM", "LW", "PC", "F", "M"]
+MONTHLY = dict(block=C.EVAL_BOOTSTRAP_BLOCK_MONTHS, draws=C.EVAL_BOOTSTRAP_DRAWS, level=C.EVAL_BOOTSTRAP_LEVEL, periods=C.PAIRED_PERIODS)
+DAILY = dict(block=C.DAILY_BLOCK, draws=C.EVAL_BOOTSTRAP_DRAWS, level=C.EVAL_BOOTSTRAP_LEVEL, periods=C.DAILY_PERIODS, chunk=C.DAILY_CHUNK_DRAWS)
+def column(s, side):
+    return f"{ESTIMATES[s][0]}, {ESTIMATES[s][1]} | {side}"     # the names of notebook 08's committed daily series
+print(f"{len(months)} evaluation months {months[0]} to {months[-1]}, {len(eval_days):,} trading days; CRSP vintage {vintage}")
+print("estimates:", ", ".join(f"{s} = {e}, {d}" for s, (e, d) in ESTIMATES.items()), f"; the reference {REF}; set on {C.MINVAR_DATE}, after the study's results were known")
+"""),
+    md("""
+## The twelve portfolios
+
+Each month, each estimate from the data before the month, its unconstrained and its long-only minimum-variance portfolio, held for the month: the monthly excess return, the monthly total return and, as notebook 08 builds them, the daily total returns, the month's weights drifting with the industries' daily returns until the month's last day.
+"""),
+    code("""
+weights = {(s, side): [] for s in ESTIMATES for side in SIDES}
+for month in months:
+    for s, (estimator, data) in ESTIMATES.items():
+        sigma, _, _ = CV.estimate(estimator, data, month, P)
+        weights[(s, "unconstrained")].append(CV.min_variance_unconstrained(sigma))
+        weights[(s, "long-only")].append(CV.min_variance_long_only(sigma))
+weights = {k: pd.DataFrame(np.vstack(x), index=months, columns=P.weights.columns) for k, x in weights.items()}
+excess_m, total_m = P.excess_m.loc[months].to_numpy(), P.returns_m.loc[months].to_numpy()
+monthly_excess = {k: pd.Series(np.einsum("ij,ij->i", W.to_numpy(), excess_m), index=months) for k, W in weights.items()}
+monthly_total = {k: pd.Series(np.einsum("ij,ij->i", W.to_numpy(), total_m), index=months) for k, W in weights.items()}
+daily_total = {k: DY.daily_returns_of_path(W, returns_d_eval) for k, W in weights.items()}
+print(f"twelve portfolios over {len(months)} months and their daily series over {len(eval_days):,} days: {time.time() - t0:.0f}s")
+"""),
+    md("""
+## The three checks
+
+Check 1: the twelve monthly volatilities against notebook 03's committed table. Check 2: the four daily series notebook 08 committed against the rebuilt ones. Check 3: RM against S, unconstrained and long-only, on months and on days, against the rows notebooks 07 and 08 committed; the committed tables are read as text, so that each figure is compared to the digits it is printed with, within half a unit of the last. The notebook stops if a check fails.
+"""),
+    code("""
+def run_test(s, side, frequency):
+    if frequency == "months":
+        r1, r2, settings = monthly_excess[(s, side)], monthly_excess[(REF, side)], MONTHLY
+    else:
+        r1, r2, settings = daily_total[(s, side)], daily_total[(REF, side)], DAILY
+    out = PT.test(r1.to_numpy(), r2.to_numpy(), seed=C.EVAL_BOOTSTRAP_SEED, **settings)
+    detectable = PT.detectable_difference(out["se"], out["critical"], C.PAIRED_DETECTABLE_POWER)
+    return {"pair": PAIR_OF[s], "series 1": s, "series 2": REF, "portfolio": side, "frequency": frequency,
+            "returns": "excess" if frequency == "months" else "total", "observations": out["months"], "unit": "% a year",
+            "sd 1": 100 * out["sd1"], "sd 2": 100 * out["sd2"], "difference": 100 * out["difference"], "standard error": 100 * out["se"],
+            "critical value": out["critical"], "lower": 100 * out["lower"], "upper": 100 * out["upper"], "detectable difference": 100 * detectable,
+            "correlation": out["correlation"], "p-value": out["p_value"], "Holm p-value": np.nan,
+            "block": out["block"], "draws": out["draws"], "level": out["level"], "periods": out["periods"], "seed": C.EVAL_BOOTSTRAP_SEED}
+
+def printed_gap(value, text):
+    # the gap between a rebuilt value and a committed one, and half a unit in the committed value's last printed digit
+    decimals = len(text.split(".")[1]) if "." in text else 0
+    return abs(value - float(text)), 0.5 * 10 ** (-decimals)
+
+table03 = pd.read_csv(committed_file("covariance_estimators")).set_index(["estimator", "data"])
+VOL = {"unconstrained": "GMV unconstrained vol %", "long-only": "GMV long-only vol %"}
+TURN = {"unconstrained": "turnover unconstrained", "long-only": "turnover long-only"}
+checks = []
+for s in ESTIMATES:
+    for side in SIDES:
+        rebuilt = 100 * CV.annualised_vol(monthly_excess[(s, side)])
+        committed = float(table03.loc[ESTIMATES[s], VOL[side]])
+        checks.append({"check": 1, "item": f"{s}, {side}: volatility on months, % a year", "rebuilt": rebuilt, "committed": committed,
+                       "gap": rebuilt - committed, "band": C.PAIRED_C_REPRODUCTION_TOL, "holds": abs(rebuilt - committed) <= C.PAIRED_C_REPRODUCTION_TOL})
+committed_daily = pd.read_csv(committed_file("daily_minimum_variance_returns"), index_col=0)
+assert len(committed_daily) == len(eval_days)
+for s in ("S", "RM"):
+    for side in SIDES:
+        gap = float(np.max(np.abs(daily_total[(s, side)].to_numpy() - committed_daily[column(s, side)].to_numpy())))
+        checks.append({"check": 2, "item": f"{s}, {side}: largest daily gap", "rebuilt": np.nan, "committed": np.nan,
+                       "gap": gap, "band": C.MINVAR_DAILY_TOL, "holds": gap <= C.MINVAR_DAILY_TOL})
+committed_m = pd.read_csv(committed_file("paired_tests"), dtype=str)
+committed_d = pd.read_csv(committed_file("paired_tests_daily"), dtype=str)
+rm_rows = {}
+for frequency, committed in (("months", committed_m), ("days", committed_d)):
+    for side in SIDES:
+        row = run_test("RM", side, frequency)
+        rm_rows[(side, frequency)] = row
+        label = f"{ESTIMATES['RM'][0]}, {ESTIMATES['RM'][1]} against {ESTIMATES[REF][0]}, {ESTIMATES[REF][1]}, {side}"
+        c = committed[(committed["comparison"] == "C") & (committed["label"] == label)]
+        assert len(c) == 1, label
+        c = c.iloc[0]
+        gaps = {k: printed_gap(row[k], c[k]) for k in ("difference", "standard error", "p-value")}
+        checks.append({"check": 3, "item": f"RM against S, {side}, on {frequency}: difference, standard error and p-value",
+                       "rebuilt": row["difference"], "committed": float(c["difference"]), "gap": max(g for g, _ in gaps.values()),
+                       "band": min(h for _, h in gaps.values()), "holds": all(g <= h + 1e-15 for g, h in gaps.values())})
+checks = pd.DataFrame(checks)
+print(checks.to_string(index=False, formatters={"rebuilt": "{:.6f}".format, "committed": "{:.6f}".format, "gap": "{:.2e}".format, "band": "{:.0e}".format}))
+assert checks["holds"].all(), "a check fails: the notebook stops before the tests"
+print(f"the three checks hold, {len(checks)} rows: {time.time() - t0:.0f}s")
+"""),
+    md("""
+## The tests
+
+Four families of five rows, each estimate against S: unconstrained and long-only, on months and on days. On months the test of notebook 07, with blocks of 12 months, 2,000 draws and 12 periods a year; on days notebook 08's, with 252 periods a year, blocks of 252 trading days and 2,000 draws in chunks of 200; the same seed throughout. Each row: the two volatilities, their difference in percentage points a year, its standard error and 95% interval, the detectable difference, the correlation of the two series, the p-value and the p-value after Holm's correction within the family. RM's four rows are those of check 3.
+"""),
+    code("""
+rows = []
+for frequency in ("months", "days"):
+    for side in SIDES:
+        family = [rm_rows[(side, frequency)]] + [run_test(s, side, frequency) for s in list(PAIR_OF)[1:]]
+        for r, h in zip(family, PT.holm([r["p-value"] for r in family])):
+            r["Holm p-value"] = float(h)
+            r["family"] = f"{side}, {frequency}"
+        rows.extend(family)
+tests = pd.DataFrame(rows)[["family", "pair", "series 1", "series 2", "portfolio", "frequency", "returns", "observations", "unit", "sd 1", "sd 2",
+                            "difference", "standard error", "critical value", "lower", "upper", "detectable difference", "correlation", "p-value",
+                            "Holm p-value", "block", "draws", "level", "periods", "seed"]]
+assert tests.groupby("family").size().to_dict() == {f"{side}, {f}": 5 for side in SIDES for f in ("months", "days")}
+show = ["family", "series 1", "sd 1", "sd 2", "difference", "standard error", "lower", "upper", "detectable difference", "correlation", "p-value", "Holm p-value"]
+print(tests[show].to_string(index=False, float_format=lambda x: f"{x:.4f}"))
+level = 1 - C.EVAL_BOOTSTRAP_LEVEL
+print(f"statistically significant at the {level:.0%} level after Holm's correction:",
+      "; ".join(f"{r['series 1']}, {r['family']}, {r['difference']:+.2f}" for _, r in tests[tests["Holm p-value"] < level].iterrows()))
+print(f"{time.time() - t0:.0f}s")
+"""),
+    md("""
+## Turnover and returns net of costs
+
+For each portfolio: the one-way turnover a month, checked against notebook 03's committed figure, the gross excess return and the volatility, and at 50 and 100 basis points per unit of turnover the cost, the net excess return and the net Sharpe ratio, all per year. Ten rows are those of notebook 03's `minimum_variance_costs`, and their largest gap to it is printed; RM's two rows are new in this notebook.
+"""),
+    code("""
+costs_committed = pd.read_csv(committed_file("minimum_variance_costs")).set_index(["estimator", "data", "portfolio"])
+cost_rows = []
+for (s, side), W in weights.items():
+    turnover = float(np.abs(W.diff().iloc[1:].to_numpy()).sum(axis=1).mean())
+    ret = monthly_excess[(s, side)]
+    gross, vol = 12 * float(ret.mean()), CV.annualised_vol(ret)
+    row = {"estimate": s, "estimator": ESTIMATES[s][0], "data": ESTIMATES[s][1], "portfolio": side, "turnover a month": turnover,
+           "turnover, committed (covariance_estimators)": float(table03.loc[ESTIMATES[s], TURN[side]]),
+           "gross excess return % a year": 100 * gross, "volatility % a year": 100 * vol}
+    for c in C.EXT_COST_LEVELS:
+        bp = int(round(c * 1e4))
+        cost = 12 * turnover * c
+        row[f"cost % a year at {bp} bp"] = 100 * cost
+        row[f"net excess return % at {bp} bp"] = 100 * (gross - cost)
+        row[f"Sharpe net at {bp} bp"] = (gross - cost) / vol
+    key = (ESTIMATES[s][0], ESTIMATES[s][1], side)
+    if key in costs_committed.index:
+        row["source"] = "minimum_variance_costs_202608.csv"
+        row["largest gap to the committed row"] = float(max(abs(row[c2] - float(costs_committed.loc[key, c2])) for c2 in costs_committed.columns))
+    else:
+        row["source"] = "new in notebook 10"
+        row["largest gap to the committed row"] = np.nan
+    cost_rows.append(row)
+costs = pd.DataFrame(cost_rows)
+assert (costs["turnover a month"] - costs["turnover, committed (covariance_estimators)"]).abs().max() < 5e-7
+print(costs[["estimate", "portfolio", "turnover a month", "gross excess return % a year", "volatility % a year", "net excess return % at 50 bp",
+             "net excess return % at 100 bp", "Sharpe net at 50 bp", "Sharpe net at 100 bp", "source", "largest gap to the committed row"]]
+      .to_string(index=False, float_format=lambda x: f"{x:.4f}"))
+"""),
+    md("""
+## The daily series against the months
+
+Each portfolio's daily total returns compounded to months against its monthly total return, the weights times the industries' monthly total returns, as notebook 08 reconciles its family C: the correlation of the two monthly series, the two volatilities and their gap, and the largest monthly gap with its month. Reported with no band; S's and RM's four rows repeat notebook 08's.
+"""),
+    code("""
+recon = []
+for k in weights:
+    out = DY.reconcile(daily_total[k], None, monthly_total[k])
+    recon.append({"portfolio": f"{k[0]}, {k[1]}", "new in this notebook": k[0] not in ("S", "RM"), "months": out["months"], "correlation": out["correlation"],
+                  "vol compounded % a year": 100 * out["te_compounded"], "vol monthly total % a year": 100 * out["te_committed"],
+                  "gap, points": 100 * out["te_gap"], "largest monthly gap, bp": 1e4 * out["largest_monthly_gap"], "month of largest gap": out["month_of_largest_gap"]})
+recon = pd.DataFrame(recon)
+print(recon.to_string(index=False, float_format=lambda x: f"{x:.5f}"))
+"""),
+    md("""
+## The tables
+
+Written to `outputs/`: `minimum_variance_tests`, `minimum_variance_net_returns` and `minimum_variance_reconciliation`, and the twelve portfolios' monthly excess returns and daily total returns, `minimum_variance_monthly_returns` and `minimum_variance_daily_returns`, from which every test can be repeated with no download.
+"""),
+    code("""
+os.makedirs(C.OUTPUT_DIR, exist_ok=True)
+tests.to_csv(f"{C.OUTPUT_DIR}/minimum_variance_tests_{vintage}.csv", index=False, float_format="%.10f")
+costs.to_csv(f"{C.OUTPUT_DIR}/minimum_variance_net_returns_{vintage}.csv", index=False, float_format="%.6f")
+recon.to_csv(f"{C.OUTPUT_DIR}/minimum_variance_reconciliation_{vintage}.csv", index=False, float_format="%.8f")
+pd.DataFrame({f"{k[0]} | {k[1]}": v for k, v in monthly_excess.items()}).rename_axis("month").to_csv(
+    f"{C.OUTPUT_DIR}/minimum_variance_monthly_returns_{vintage}.csv", float_format="%.10f")
+pd.DataFrame({f"{k[0]} | {k[1]}": v for k, v in daily_total.items()}).rename_axis("day").to_csv(
+    f"{C.OUTPUT_DIR}/minimum_variance_daily_returns_{vintage}.csv", float_format="%.10f")
+print("written:", sorted(f for f in os.listdir(C.OUTPUT_DIR) if f.startswith("minimum_variance_") and f != f"minimum_variance_costs_{vintage}.csv"))
+"""),
+    md("""
+## Results, with no verdict
+
+**Unconstrained (`minimum_variance_tests`).** On months the two structured models realise 1.58 (PC) and 1.24 (F) percentage points a year more volatility than S's 11.93, and M 2.19 more, each statistically significant at the 5% level after Holm's correction (Holm p-values 0.0025, 0.0025 and 0.015). RM realises 0.28 less (Holm 0.10) and LW 0.08 less (Holm 0.31). On days the five differences have the same signs: PC +1.09, F +0.95, M +4.32, RM -0.28 and LW -0.06 against S's 11.16, each statistically significant (Holm 0.0025). The detectable differences are 0.22 (LW) to 1.59 (M) on months and 0.04 to 0.63 on days.
+
+**Long-only (`minimum_variance_tests`).** On months no difference is statistically significant: the five estimates realise between 0.09 below and 0.10 above S's 12.17, with a Holm p-value of 1 for each, and detectable differences of 0.12 (LW) to 1.16 (M). On days RM realises 0.20 less and M 1.28 more than S's 12.25, both statistically significant (Holm 0.0025), and LW, PC and F are within 0.03 of S (Holm 1), with detectable differences of 0.02 to 0.11.
+
+**Beside the paper.** The paper's Table 3, Panel B, gives the volatilities on its stocks from 1995 to 2021. Unconstrained, its exact factor model realises 15.70 against the sample covariance's 10.91, and RiskMetrics 11.36. Here the structured models also realise more than the sample covariance, on months and on days, and RiskMetrics realises less, by 0.28 points on months and on days. Long-only, the paper's exact factor model realises 14.50 against the sample covariance's 12.24, and RiskMetrics 11.31, a reduction the paper finds statistically significant. Here PC and F are within 0.06 points of S on months and 0.03 on days, and RM realises 0.09 less on months and 0.20 less on days, statistically significant on days only. Under the mandate (notebooks 07 and 08) the structured models realise more tracking error than the sample covariance, on months and on days, and the mandate's active weights against the benchmark are of both signs.
+
+**Turnover and costs (`minimum_variance_net_returns`).** RM's portfolios, new in this table, turn over 0.48 a month unconstrained and 0.10 long-only, against S's 0.40 and 0.09, and net 3.38% and 7.05% a year of excess return at 50 basis points, against S's 4.07% and 7.51%. The ten rows of notebook 03 match its committed table.
+
+**The daily series (`minimum_variance_reconciliation`).** For each of the twelve portfolios the daily series compounded to months correlates with the monthly total return at 0.99989 or more, the two volatilities differ by 0.011 to 0.027 percentage points a year, and the largest monthly gap is 19 to 83 basis points.
+"""),
+    md("""
+## After the results: the variance on months against the variance on days
+
+Added after this notebook's results were known, with no verdict. M's long-only portfolio differs from S's by 0.10 points on months, not statistically significant, and by 1.28 on days, statistically significant. For each portfolio: its volatility on monthly total returns and on daily total returns, the variance ratio, months over days, and the first-order autocorrelation of its daily returns. Written to `outputs/minimum_variance_variance_ratio`.
+"""),
+    code("""
+ratio = []
+for k in weights:
+    r = recon.set_index("portfolio").loc[f"{k[0]}, {k[1]}"]
+    x = daily_total[k].to_numpy()
+    vol_d = 100 * float(np.std(x, ddof=1) * np.sqrt(C.DAILY_PERIODS))
+    vol_m = float(r["vol monthly total % a year"])
+    ratio.append({"portfolio": f"{k[0]}, {k[1]}", "vol on monthly total returns % a year": vol_m, "vol on daily total returns % a year": vol_d,
+                  "variance ratio, months over days": (vol_m / vol_d) ** 2, "daily autocorrelation, lag 1": float(np.corrcoef(x[:-1], x[1:])[0, 1])})
+ratio = pd.DataFrame(ratio)
+ratio.to_csv(f"{C.OUTPUT_DIR}/minimum_variance_variance_ratio_{vintage}.csv", index=False, float_format="%.6f")
+print(ratio.to_string(index=False, float_format=lambda v: f"{v:.4f}"))
+"""),
+    md("""
+**What the ratios show.** M's two portfolios are the only ones whose daily returns are negatively autocorrelated, -0.052 unconstrained and -0.027 long-only, and their variance ratios are 0.84 and 0.83, against 0.97 to 1.22 for the other ten. Long-only, S's ratio is 0.99, so M's volatility on days stands about 9 per cent higher against its volatility on months than S's does. The larger difference on days is consistent with that.
+"""),
+]
+
+
 if __name__ == "__main__":
-    for name, cells in [("01_cap_weight_check.ipynb", NB01), ("02_principal_components.ipynb", NB02), ("03_covariance_estimators.ipynb", NB03), ("04_optimiser.ipynb", NB04), ("05_rolling_evaluation.ipynb", NB05), ("06_factor_attribution.ipynb", NB06), ("11_factor_objective.ipynb", NB11), ("12_factor_objective_evaluation.ipynb", NB12), ("13_factor_objective_attribution.ipynb", NB13), ("07_paired_tests.ipynb", NB07), ("08_daily_tracking_error.ipynb", NB08), ("09_structured_models.ipynb", NB09)]:
+    for name, cells in [("01_cap_weight_check.ipynb", NB01), ("02_principal_components.ipynb", NB02), ("03_covariance_estimators.ipynb", NB03), ("04_optimiser.ipynb", NB04), ("05_rolling_evaluation.ipynb", NB05), ("06_factor_attribution.ipynb", NB06), ("11_factor_objective.ipynb", NB11), ("12_factor_objective_evaluation.ipynb", NB12), ("13_factor_objective_attribution.ipynb", NB13), ("07_paired_tests.ipynb", NB07), ("08_daily_tracking_error.ipynb", NB08), ("09_structured_models.ipynb", NB09), ("10_minimum_variance_comparison.ipynb", NB10)]:
         p = write(name, cells)
         print("wrote", p.relative_to(ROOT))

@@ -34,7 +34,7 @@ The bands of the replication, the sample boundaries and every setting of the man
 
 ## The notebooks
 
-One idea per notebook, run in order: the mandate and its tests in 01 to 09, and the factor objective in 11 to 13.
+One idea per notebook, run in order: the mandate and its tests in 01 to 09, the minimum-variance comparison in 10, and the factor objective in 11 to 13.
 
 | Notebook | What it does |
 |---|---|
@@ -47,6 +47,7 @@ One idea per notebook, run in order: the mandate and its tests in 01 to 09, and 
 | 07 `paired_tests` | Compares the realised tracking errors of two paths with the paired variance test of Ledoit and Wolf (2011) |
 | 08 `daily_tracking_error` | Measures every path's tracking error on daily returns and repeats the paired tests on them |
 | 09 `structured_models` | Gives the two structured models back the residual covariance between industries, and runs the four daily estimators on shorter windows |
+| 10 `minimum_variance_comparison` | Tests the minimum-variance portfolios of five covariance estimates against the daily sample covariance's, unconstrained and long-only, on months and on days, as Dom, Howard, Jansen and Lohre (2025) judge their estimators |
 | 11 `factor_objective` | Sets up the factor objective: the largest exposure to four factors within a budget of forecast tracking error |
 | 12 `factor_objective_evaluation` | Runs the nineteen paths of the factor objective month by month and judges six of its seven expectations |
 | 13 `factor_objective_attribution` | Splits the factor objective's active return into factor contributions and a residual, and judges the seventh expectation |

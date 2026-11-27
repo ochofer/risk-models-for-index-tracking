@@ -1,0 +1,13 @@
+estimate,estimator,data,portfolio,turnover a month,"turnover, committed (covariance_estimators)",gross excess return % a year,volatility % a year,cost % a year at 50 bp,net excess return % at 50 bp,Sharpe net at 50 bp,cost % a year at 100 bp,net excess return % at 100 bp,Sharpe net at 100 bp,source,largest gap to the committed row
+S,sample,daily_3y,unconstrained,0.404278,0.404278,6.500012,11.934695,2.425667,4.074344,0.341387,4.851335,1.648677,0.138142,minimum_variance_costs_202608.csv,0.000000
+S,sample,daily_3y,long-only,0.085558,0.085558,8.028231,12.170294,0.513347,7.514884,0.617478,1.026693,7.001538,0.575297,minimum_variance_costs_202608.csv,0.000000
+RM,sample,daily_5y_ewma,unconstrained,0.483459,0.483459,6.280365,11.657602,2.900753,3.379612,0.289906,5.801506,0.478858,0.041077,new in notebook 10,
+RM,sample,daily_5y_ewma,long-only,0.100036,0.100036,7.647903,12.076324,0.600215,7.047687,0.583595,1.200431,6.447472,0.533894,new in notebook 10,
+LW,ledoit_wolf,daily_3y,unconstrained,0.352392,0.352392,6.361560,11.850914,2.114349,4.247211,0.358387,4.228698,2.132861,0.179974,minimum_variance_costs_202608.csv,0.000000
+LW,ledoit_wolf,daily_3y,long-only,0.083776,0.083776,7.857162,12.199907,0.502657,7.354506,0.602833,1.005313,6.851849,0.561631,minimum_variance_costs_202608.csv,0.000000
+PC,pca,daily_3y,unconstrained,0.294458,0.294458,4.043242,13.512537,1.766746,2.276497,0.168473,3.533491,0.509751,0.037724,minimum_variance_costs_202608.csv,0.000000
+PC,pca,daily_3y,long-only,0.079263,0.079263,7.613538,12.179329,0.475578,7.137960,0.586072,0.951156,6.662382,0.547024,minimum_variance_costs_202608.csv,0.000000
+F,factor,daily_3y,unconstrained,0.234307,0.234307,5.646410,13.171739,1.405840,4.240570,0.321945,2.811681,2.834729,0.215213,minimum_variance_costs_202608.csv,0.000000
+F,factor,daily_3y,long-only,0.069392,0.069392,7.834415,12.113674,0.416353,7.418061,0.612371,0.832707,7.001708,0.578000,minimum_variance_costs_202608.csv,0.000000
+M,sample,monthly_120,unconstrained,0.762858,0.762858,6.971035,14.123180,4.577149,2.393886,0.169500,9.154298,-2.183263,-0.154587,minimum_variance_costs_202608.csv,0.000000
+M,sample,monthly_120,long-only,0.070422,0.070422,7.619887,12.271402,0.422534,7.197353,0.586514,0.845069,6.774819,0.552082,minimum_variance_costs_202608.csv,0.000000

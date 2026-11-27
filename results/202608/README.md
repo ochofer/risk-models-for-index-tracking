@@ -74,6 +74,16 @@ The Notebook column gives the numbers of this repository. Files written before t
 | `structured_models_paired_tests` | 09 | The paired tests of those paths on days and on months, with Holm's correction within each part and each frequency |
 | `structured_models_shrinkage` | 09 | Shrinkage's intensity over the months on each window, with the number of days the window holds |
 
+## The minimum-variance comparison
+
+| File | Notebook | What it holds |
+|---|---|---|
+| `minimum_variance_tests` | 10 | The minimum-variance portfolios of RiskMetrics, shrinkage, the two structured models and the monthly sample covariance, each against the daily sample covariance's, unconstrained and long-only, on months and on days: the two volatilities, the difference, its standard error and 95 per cent interval, the smallest difference the test would detect, the p-value and Holm's correction within each of the four families |
+| `minimum_variance_net_returns` | 10 | The twelve portfolios' turnover, gross excess return and volatility, and the cost, the net excess return and the net Sharpe ratio at 50 and 100 basis points; RiskMetrics' two rows are new, the other ten repeat `minimum_variance_costs` |
+| `minimum_variance_reconciliation` | 10 | Each portfolio's daily series compounded to months against its monthly total return, with the largest monthly gap |
+| `minimum_variance_monthly_returns`, `minimum_variance_daily_returns` | 10 | The twelve portfolios' monthly excess returns and daily total returns |
+| `minimum_variance_variance_ratio` | 10 | Added after the results were known: each portfolio's volatility on months and on days, their variance ratio and the autocorrelation of its daily returns |
+
 ## The factor objective
 
 | File | Notebook | What it holds |
