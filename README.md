@@ -27,7 +27,7 @@ The repository's early history is shared with the study Optimal versus naive div
 
 ## Settings
 
-The sample boundaries and every setting of the mandate, the minimum-variance comparison and the factor objective are in `src/bp/constants.py`, each with its source. The notebooks mark the comparisons added after the results were known.
+The sample boundaries and every setting of the mandate, the minimum-variance comparison and the factor objective are in `src/bp/constants.py`, each with its source. The expectations of the mandate and of the factor objective were written before the code that tests them ran.
 
 ## The notebooks
 
