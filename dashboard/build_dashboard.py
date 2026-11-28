@@ -469,6 +469,22 @@ for v in VARIANTS[:4]:
 assert bs.loc["sample, monthly 120", "difference lower"] < 0 < bs.loc["sample, monthly 120", "difference upper"]
 P["split_daily_before_lo"], P["split_daily_before_hi"] = lohi([bs.loc[v, "bias before"] for v in VARIANTS[:4]], 2)
 P["split_daily_from_lo"], P["split_daily_from_hi"] = lohi([bs.loc[v, "bias from"] for v in VARIANTS[:4]], 2)
+DAILY5 = VARIANTS[:4] + ["RiskMetrics, daily 5y"]
+P["split5_from_lo"], P["split5_from_hi"] = lohi([bs.loc[v, "bias from"] for v in DAILY5], 2)
+P["split5_before_lo"], P["split5_before_hi"] = lohi([bs.loc[v, "bias before"] for v in DAILY5], 2)
+assert all(bs.loc[v, "from lower"] < 1 < bs.loc[v, "from upper"] for v in DAILY5) and all(bs.loc[v, "difference lower"] > 0 for v in DAILY5)
+P["bias5_dec_first_lo"], P["bias5_dec_first_hi"] = lohi([D["bias_dec"]["C3"]["raw"][v][1] for v in DAILY5], 2)
+bias5 = [roll[(roll.variant == v) & (roll.set == "C3")]["bias"].iloc[0] for v in DAILY5]
+P["bias5_lo"], P["bias5_hi"] = f"{min(bias5):.2f}", f"{max(bias5):.2f}"
+cal5 = [calset.loc[v, "bias, calibrated"] for v in DAILY5]
+P["cal5_lo"], P["cal5_hi"] = f"{min(cal5):.2f}", f"{max(cal5):.2f}"
+_d = pt_d.set_index("label")
+_r = _d.loc["RiskMetrics, daily 5y against sample, daily 5y, on days"]
+assert _r["lower"] < 0 < _r["upper"]
+P["pt_rm5_d"], P["pt_rm5_d_lo"], P["pt_rm5_d_hi"] = f"{-_r['difference']:.2f}", signed(_r["lower"], 2), signed(_r["upper"], 2)
+_u, _l = _d.loc["sample, daily_5y_ewma against sample, daily_5y, unconstrained"], _d.loc["sample, daily_5y_ewma against sample, daily_5y, long-only"]
+assert _u["upper"] < 0 and _l["upper"] < 0 and _u["p-value"] < 0.05 and _l["p-value"] < 0.05
+P["mv_rm5_unc"], P["mv_rm5_lo"] = f"{-_u['difference']:.2f}", f"{-_l['difference']:.2f}"
 P["split_monthly_before"], P["split_monthly_from"] = f"{bs.loc['sample, monthly 120', 'bias before']:.2f}", f"{bs.loc['sample, monthly 120', 'bias from']:.2f}"
 P["split_monthly_diff"] = signed(bs.loc["sample, monthly 120", "difference"], 2)
 P["split_monthly_diff_lo"], P["split_monthly_diff_hi"] = signed(bs.loc["sample, monthly 120", "difference lower"], 2), signed(bs.loc["sample, monthly 120", "difference upper"], 2)
