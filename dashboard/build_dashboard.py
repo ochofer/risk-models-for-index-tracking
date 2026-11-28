@@ -368,6 +368,8 @@ att_tilt = att[att.set == "C3 tilt only"].set_index("variant")
 tilt_gross = [att_tilt.loc[v, "active return (per year)"] * 1e4 for v in VARIANTS]
 tilt_se = [att_tilt.loc[v, "active return (standard error)"] * 1e4 for v in VARIANTS]
 P["tilt_lo"] = signed(min(tilt_gross), 1)
+_relax = [int(roll[(roll.variant == v) & (roll.set == "C3")]["relaxed months"].iloc[0]) for v in VARIANTS]
+P["relax_lo"], P["relax_hi"] = str(min(_relax)), str(max(_relax))
 P["tilt_hi"] = signed(max(tilt_gross), 1)
 P["tilt_se_lo"] = f"{min(tilt_se):.0f}"
 P["tilt_se_hi"] = f"{max(tilt_se):.0f}"
