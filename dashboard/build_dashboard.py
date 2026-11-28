@@ -302,6 +302,10 @@ for p in FO_PATHS:
         "bought": {f: r(b[FLABEL[f]], 7) for f in TARGETED}, "bought_total": r(b["total"], 7), "gap": r(g["mean absolute gap"], 6), "gap_per_unit": r(g["gap per unit"], 5)})
     assert abs(sum(D["fo"]["paths"][-1]["bought"].values()) - D["fo"]["paths"][-1]["bought_total"]) < 2e-6
 FO = {q["path"]: q for q in D["fo"]["paths"]}
+fo_nw = pd.read_csv(need(f"factor_objective_attribution_newey_west_{V}.csv", "13"), index_col=0)
+for q in D["fo"]["paths"]:
+    assert abs(fo_nw.loc[q["path"], "targeted total (per year)"] * 1e4 - q["targeted_total"]) < 1e-3
+    q["targeted_se"] = r(fo_nw.loc[q["path"], "targeted total (Newey-West standard error)"] * 1e4, 4)
 FO_MAIN = [p for p in FO_PATHS if FO[p]["main"]]
 assert len(FO_MAIN) == 15
 
@@ -567,6 +571,27 @@ P["fo_resid_back_lo"], P["fo_resid_back_hi"] = lohi([-FO[p]["residual"] for p in
 P["fo_resid_lo"], P["fo_resid_hi"] = lohi([FO[p]["residual"] for p in FO_PATHS], 0, sign=True)
 assert max(FO[p]["residual"] for p in FO_PATHS) < 0
 P["fo_mkt_lo"], P["fo_mkt_hi"] = lohi([fo_att.loc[p, "exposure Mkt-RF"] for p in daily100], 3)
+seven100 = main100 + ["robust, all five | 100", "RiskMetrics, daily 5y | 100"]
+assert len(seven100) == 7 and all(p in FO for p in seven100)
+P["fo7_obj_lo"], P["fo7_obj_hi"] = lohi([FO[p]["objective"] for p in seven100], 3)
+P["fo7_te_lo"], P["fo7_te_hi"] = lohi([FO[p]["realised"] for p in seven100], 1)
+P["fo7_over_lo"], P["fo7_over_hi"] = lohi([(FO[p]["ratio"] - 1) * 100 for p in seven100], 0)
+for f, wd in [("HML", "value"), ("RMW", "prof"), ("CMA", "inv"), ("Mom", "mom")]:
+    P[f"fo7_{wd}_lo"], P[f"fo7_{wd}_hi"] = lohi([FO[p]["exposure"][f] for p in seven100], 3, sign=True)
+assert all(FO[p]["exposure"][f] > 0 for p in seven100 for f in ("HML", "RMW", "CMA", "Mom"))
+P["fo7_perbp_lo"], P["fo7_perbp_hi"] = lohi([FO[p]["per_bp"] for p in seven100], 5)
+P["fo7_gross_lo"], P["fo7_gross_hi"] = lohi([FO[p]["gross"] for p in seven100], 1, sign=True)
+assert all(FO[p]["gross"] > 0 for p in seven100)
+P["fo7_se_lo"], P["fo7_se_hi"] = lohi([FO[p]["se"] for p in seven100], 0)
+P["fo7_cost_lo"], P["fo7_cost_hi"] = lohi([FO[p]["cost50"] for p in seven100], 1)
+P["fo7_net_lo"], P["fo7_net_hi"] = lohi([FO[p]["net50"] for p in seven100], 1, sign=True)
+P["fo7_tt_lo"], P["fo7_tt_hi"] = lohi([FO[p]["targeted_total"] for p in seven100], 1, sign=True)
+sig7 = {p for p in seven100 if FO[p]["targeted_total"] / FO[p]["targeted_se"] > 1.96}
+assert sig7 == set(seven100) - {"sample, monthly 120 | 100", "robust, all five | 100"}, sig7
+assert all(FO[p]["targeted_total"] / FO[p]["targeted_se"] > 1.96 for p in main150) and not any(FO[p]["targeted_total"] / FO[p]["targeted_se"] > 1.96 for p in main75)
+P["fo7_factor_lo"], P["fo7_factor_hi"] = lohi([sum(FO[p]["contribution"].values()) for p in seven100], 0, sign=True)
+P["fo7_resid_back_lo"], P["fo7_resid_back_hi"] = lohi([-FO[p]["residual"] for p in seven100], 0)
+P["fo7_thr_lo"], P["fo7_thr_hi"] = lohi([1.96 * FO[p]["se"] for p in seven100], 0)
 P["fo_mkt_monthly"] = f"{fo_att.loc[monthly[100], 'exposure Mkt-RF']:.3f}"
 P["fo_mkt_c_lo"], P["fo_mkt_c_hi"] = lohi([FO[p]["contribution"]["Mkt-RF"] for p in daily100], 1, sign=True)
 P["fo_mkt_se_lo"], P["fo_mkt_se_hi"] = lohi([fo_att.loc[p, "contribution Mkt-RF (standard error)"] * 1e4 for p in daily100], 1)
@@ -603,6 +628,10 @@ assert PT["RiskMetrics, daily 5y"]["days"]["diff"] < 0 and PT["ledoit_wolf, dail
 P["pt_monthly_det"] = f"{PT['sample, monthly 120']['months']['det']:.1f}"
 ratios = [PT[v]["ratio"] for v in PT_ORDER] + [D["pt"]["ref"]["ratio"]]
 P["pt_ratio_lo"], P["pt_ratio_hi"] = f"{min(ratios):.2f}", f"{max(ratios):.2f}"
+P["pt_ratio_m"] = f"{PT['sample, monthly 120']['ratio']:.2f}"
+others = [PT[v]["ratio"] for v in PT_ORDER if v != "sample, monthly 120"] + [D["pt"]["ref"]["ratio"]]
+assert PT["sample, monthly 120"]["ratio"] < min(others)
+P["pt_ratio_oth_lo"] = f"{min(others):.2f}"
 assert all(PT[v]["months"]["holm"] < 0.05 for v in ("pca, daily 3y", "factor, daily 3y")) and all(PT[v]["days"]["holm"] < 0.05 for v in PT_ORDER)
 # the structured models given back half the residual covariance between industries, on days (notebook 09)
 smp = sm_paths.set_index("path")
@@ -634,6 +663,8 @@ P["mv_lo_m_lo"], P["mv_lo_m_hi"] = f"{-min(lo_m):.2f}", f"{max(lo_m):.2f}"
 struct = [mvd("unconstrained", fq, s) for fq in ("months", "days") for s in ("PC", "F")]
 P["mv_struct_lo"], P["mv_struct_hi"] = f"{min(struct):.2f}", f"{max(struct):.2f}"
 P["mv_rm_m"], P["mv_lw_m"] = (f"{-mvd('unconstrained', 'months', s):.2f}" for s in ("RM", "LW"))
+P["mv_m_lo_vol_m"], P["mv_m_lo_vol_d"] = f"{MV['long-only']['months']['rows']['M']['sd']:.2f}", f"{MV['long-only']['days']['rows']['M']['sd']:.2f}"
+P["mv_m_lo_m"] = f"{mvd('long-only', 'months', 'M'):.2f}"
 assert all(MV["unconstrained"][fq]["rows"][s]["holm"] < 0.05 for fq in ("months", "days") for s in ("PC", "F", "M"))
 assert all(MV["long-only"]["months"]["rows"][s]["holm"] >= 0.05 for s in MV["order"])
 assert all(MV["long-only"]["days"]["rows"][s]["holm"] < 0.05 for s in ("RM", "M")) and all(MV["long-only"]["days"]["rows"][s]["holm"] >= 0.05 for s in ("LW", "PC", "F"))
