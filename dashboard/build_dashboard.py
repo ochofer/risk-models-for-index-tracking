@@ -143,7 +143,7 @@ VCOLOUR = dict(zip(VARIANTS, PALETTE[:7]))
 VSHORT = {"sample, daily 3y": "Sample, daily", "ledoit_wolf, daily 3y": "Ledoit-Wolf", "factor, daily 3y": "Six-factor", "pca, daily 3y": "Principal comp.",
           "sample, monthly 120": "Sample, monthly", "robust, all five": "Robust", "RiskMetrics, daily 5y": "RiskMetrics"}
 SETS = ["C0", "C1", "C2", "C3 tilt only", "C3"]
-SET_LABEL = {"C0": "long-only", "C1": "+ active weight bound", "C2": "+ turnover cap", "C3 tilt only": "+ tilt", "C3": "+ exclusions and beta neutrality"}
+SET_LABEL = {"C0": "long-only", "C1": "+ active weight bound", "C2": "+ turnover cap", "C3 tilt only": "+ tilt", "C3": "+ exclusions and a beta of one"}
 FACTORS = ["Mkt-RF", "SMB", "HML", "RMW", "CMA", "Mom"]
 FLABEL = {"Mkt-RF": "market", "SMB": "size", "HML": "value", "RMW": "profitability", "CMA": "investment", "Mom": "momentum"}
 FCOLOUR = dict(zip(FACTORS, PALETTE[:6]))
@@ -367,8 +367,8 @@ P["cal_hi"] = f"{max(cal4):.2f}"
 att_tilt = att[att.set == "C3 tilt only"].set_index("variant")
 tilt_gross = [att_tilt.loc[v, "active return (per year)"] * 1e4 for v in VARIANTS]
 tilt_se = [att_tilt.loc[v, "active return (standard error)"] * 1e4 for v in VARIANTS]
-P["tilt_lo"] = signed(min(tilt_gross), 0)
-P["tilt_hi"] = signed(max(tilt_gross), 0)
+P["tilt_lo"] = signed(min(tilt_gross), 1)
+P["tilt_hi"] = signed(max(tilt_gross), 1)
 P["tilt_se_lo"] = f"{min(tilt_se):.0f}"
 P["tilt_se_hi"] = f"{max(tilt_se):.0f}"
 cost = [mc.loc[v, "active return"] * 1e4 for v in VARIANTS]   # the mandate minus the tilt alone, negative on every path
@@ -471,6 +471,7 @@ P["split_daily_before_lo"], P["split_daily_before_hi"] = lohi([bs.loc[v, "bias b
 P["split_daily_from_lo"], P["split_daily_from_hi"] = lohi([bs.loc[v, "bias from"] for v in VARIANTS[:4]], 2)
 DAILY5 = VARIANTS[:4] + ["RiskMetrics, daily 5y"]
 P["split5_from_lo"], P["split5_from_hi"] = lohi([bs.loc[v, "bias from"] for v in DAILY5], 2)
+P["split5_from_rule"] = f"{max(bs.loc[v, 'from upper'] for v in DAILY5):.2f}"   # the largest bias statistic from 2000 the data rule out: the highest upper end of the five bands
 P["split5_before_lo"], P["split5_before_hi"] = lohi([bs.loc[v, "bias before"] for v in DAILY5], 2)
 assert all(bs.loc[v, "from lower"] < 1 < bs.loc[v, "from upper"] for v in DAILY5) and all(bs.loc[v, "difference lower"] > 0 for v in DAILY5)
 P["bias5_dec_first_lo"], P["bias5_dec_first_hi"] = lohi([D["bias_dec"]["C3"]["raw"][v][1] for v in DAILY5], 2)
@@ -618,6 +619,12 @@ P["fo_mkt_se_lo"], P["fo_mkt_se_hi"] = lohi([fo_att.loc[p, "contribution Mkt-RF 
 P["fo_smb_c_lo"], P["fo_smb_c_hi"] = lohi([FO[p]["contribution"]["SMB"] for p in main100], 1, sign=True)
 P["v1_mkt_abs_max"] = f"{max(abs(att_c3.loc[v, 'exposure Mkt-RF']) for v in VARIANTS[:4]):.4f}"
 P["fo_gap_lo"], P["fo_gap_hi"] = lohi([FO[p]["gap_per_unit"] for p in main100], 3)
+P["fo_gap_pct"] = f"{100 * max(FO[p]['gap_per_unit'] for p in main100):.0f}"
+P["fo7_lost_lo"], P["fo7_lost_hi"] = lohi([100 * (1 - _rx.loc[p_, "realised over forecast"]) for p_ in seven100], 0)
+_mvl = mv_tests[(mv_tests["portfolio"] == "long-only") & (mv_tests["frequency"] == "months")].set_index("series 1")
+assert sorted(_mvl.index) == ["F", "LW", "M", "PC", "RM"] and (_mvl["Holm p-value"] > 0.05).all()
+P["mv_lo_rule_d"] = f"{max(max(abs(_mvl.loc[s, 'lower']), abs(_mvl.loc[s, 'upper'])) for s in ('RM', 'LW', 'PC', 'F')):.1f}"   # the largest difference the data rule out, long-only on months
+P["mv_lo_rule_m"] = f"{max(abs(_mvl.loc['M', 'lower']), abs(_mvl.loc['M', 'upper'])):.1f}"
 P["fo_gap150_lo"], P["fo_gap150_hi"] = lohi([FO[p]["gap_per_unit"] for p in main150], 3)
 P["fo_gap75_lo"], P["fo_gap75_hi"] = lohi([FO[p]["gap_per_unit"] for p in main75], 3)
 P["fo_gap_val"] = f"{FO['sample, daily 3y, value alone | 100']['gap']:.5f}"
@@ -712,7 +719,7 @@ for v in VARIANTS:
     ax.plot(x, ys, "-o", color=VCOLOUR[v], label=VLABEL[v], lw=1.4, ms=4.5)
     ax.plot(x, fs, "o", mfc="white", mec=VCOLOUR[v], ms=4.5, lw=0)
 ax.set_xticks(x)
-ax.set_xticklabels(["long-only", "+ active weight\nbound", "+ turnover cap", "+ tilt", "+ exclusions,\nbeta neutrality"])
+ax.set_xticklabels(["long-only", "+ active weight\nbound", "+ turnover cap", "+ tilt", "+ exclusions,\na beta of one"])
 ax.set_ylabel("tracking error, basis points a year")
 ax.set_title(f"Realised (filled) and forecast (hollow) tracking error by constraint set, {words(FIRST)} to {words(LAST)}", loc="left", fontsize=9.5, color=INK)
 ax.legend(frameon=False, fontsize=8, ncol=2, loc="upper left")

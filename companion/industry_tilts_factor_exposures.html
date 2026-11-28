@@ -262,7 +262,7 @@ dl.terms dd { margin: 0; }
 <tr><td>Investment</td><td>CMA</td><td>Low asset growth</td><td>High asset growth</td><td>Firms that invest little</td></tr>
 <tr><td>Momentum</td><td>Mom</td><td>Past-year winners, skipping the last month</td><td>Past-year losers</td><td>Recent winners</td></tr>
 </tbody></table></div></div>
-<p class="small">A negative beta moves like the short leg (below 1 for the market). Betas come from a six-factor least-squares regression of each industry's daily <span class="term">excess returns</span> over the three years before each month. The map shows the average of the 566 monthly estimates from July 1979 to August 2026, or the August 2026 estimate. Benchmark weights follow the same choice.</p>
+<p class="small">An industry with a negative beta to a factor moves like the factor's short leg (for the market, an industry with a beta below 1). Betas come from a six-factor least-squares regression of each industry's daily <span class="term">excess returns</span> over the three years before each month. The map shows the average of the 566 monthly estimates from July 1979 to August 2026, or the August 2026 estimate. Benchmark weights follow the same choice.</p>
 
 <div class="controls">
 <div class="seg setseg" role="group" aria-label="Betas and benchmark weights"><button type="button" data-set="m" aria-pressed="true">Average, Jul 1979 to Aug 2026</button><button type="button" data-set="a" aria-pressed="false">August 2026</button></div>
@@ -337,7 +337,7 @@ dl.terms dd { margin: 0; }
 <h3>(b) The exclusions</h3>
 <p class="setup">Smoke &minus;1.0 pts and Guns &minus;0.3 pts, their average weights, with the 1.3 pts spread pro rata over the other 47 industries.</p>
 <div class="tw"><div class="tblwrap"><table class="tbl" id="tbl-b"></table></div></div>
-<p class="take">Tobacco behaves like profitable firms that invest little, so excluding it leaves the portfolio short profitability (−0.0043) and investment (−0.0064), −1.7 bp a year each. The market part (+0.0022) is what the study's beta-neutrality rule removes. The five other factors sum to −3.0 bp a year. Across the study's seven paths the cost is 1.3 to 2.9 bp, from the same calculation made month by month in notebook 06 with each month's weights and betas. This page uses the averages over the months, so its figure differs in the last digit.</p>
+<p class="take">Tobacco behaves like profitable firms that invest little, so excluding it leaves the portfolio short profitability (−0.0043) and investment (−0.0064), −1.7 bp a year each. The market part (+0.0022) is what the study's rule of a beta of one to the benchmark removes. The five other factors sum to −3.0 bp a year. Across the study's seven paths the cost is 1.3 to 2.9 bp, from the same calculation made month by month in notebook 06 with each month's weights and betas. This page uses the averages over the months, so its figure differs in the last digit.</p>
 <button type="button" class="act no-print loadcase" data-case="b">Open in the calculator</button>
 </article>
 
@@ -354,10 +354,10 @@ dl.terms dd { margin: 0; }
 <section id="closing">
 <h2>Reading the attribution</h2>
 <ul class="tight">
-<li><b>Identity.</b> <span class="term">Active return</span> = the six contributions + the <span class="term">residual</span>, the industries' own returns beyond their betas. In the study's tilt-only portfolio: −10.46 + 12.21 = +1.75 bp a year.</li>
-<li><b>Factor share.</b> The six factors explain 14% to 28% of the variance of the monthly active return across the study's fourteen portfolios. A three-industry tilt is mostly an industry bet.</li>
-<li><b>Unintended.</b> The tilt asks for less Oil and says nothing about value. The short value position comes with Oil, because Oil behaves like cheap firms.</li>
-<li><b>Uncompensated.</b> The study's average value exposure, −0.014, has an expected contribution of −0.036% a year (3.6 bp of cost) against a yearly swing of 0.014 &times; 10.83% volatility = 15 bp: risk with an expected return close to zero.</li>
+<li><b>Identity.</b> <span class="term">Active return</span> = the six contributions + the <span class="term">residual</span>, the industries' own returns beyond their betas. In the study's portfolio under the tilt alone, built with the sample covariance: −10.46 + 12.21 = +1.75 bp a year.</li>
+<li><b>Factor share.</b> The six factors explain 14% to 28% of the variance of the monthly active return across the study's fourteen paths, the seven under the mandate and the seven under the tilt alone. A three-industry tilt is mostly an industry bet.</li>
+<li><b>Unintended.</b> The tilt sets a lower weight for Oil and no limit on value. The short value position comes with Oil, because Oil behaves like cheap firms.</li>
+<li><b>Uncompensated.</b> The study's average value exposure, −0.014, has an expected contribution of −0.036% a year (3.6 bp of cost) against a standard deviation of 0.014 &times; 10.83% = 15 bp a year: risk with an expected return close to zero.</li>
 </ul>
 </section>
 
@@ -378,7 +378,7 @@ dl.terms dd { margin: 0; }
 <dt>Factor</dt><dd>A return series that moves many stocks at once. Five of the six here are long-short portfolios.</dd>
 <dt>Long, short</dt><dd>A positive (long) or negative (short) active exposure to a factor.</dd>
 <dt>Optimiser</dt><dd>The routine that chooses the weights closest to the benchmark, in forecast tracking error, under the rules.</dd>
-<dt>Percentage point</dt><dd>The unit of a difference between two weights in per cent (pts).</dd>
+<dt>Path</dt><dd>The month-by-month sequence of portfolios built with one covariance estimator, or the robust portfolio's.</dd> <dt>Percentage point</dt><dd>The unit of a difference between two weights in per cent (pts).</dd>
 <dt>Residual</dt><dd>The active return minus the factor contributions: the industries' own returns.</dd>
 <dt>Tilt</dt><dd>Holding Coal, Oil, Util at no more than half their benchmark weight.</dd>
 <dt>Tracking error</dt><dd>The standard deviation of the active return, per year.</dd>
@@ -393,11 +393,11 @@ dl.terms dd { margin: 0; }
 <section id="data">
 <h2>Data</h2>
 <p class="small">Returns: Kenneth R. French Data Library, <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html</a>, 49 industry portfolios, Fama-French five factors and momentum, daily and monthly, built from the CRSP files of August 2026, vintage 202608. Betas, benchmark weights, factor returns and the study's results: notebook 06 of <a href="https://github.com/ochofer/risk-models-for-index-tracking">github.com/ochofer/risk-models-for-index-tracking</a>. Factors: Fama and French (2015), Journal of Financial Economics 116(1), 1-22, and Carhart (1997), Journal of Finance 52(1), 57-82. Industry names follow French's 49-industry definitions.</p>
-<p class="small">Built by <code>companion/build.py</code> from the output files of notebook 06 (betas, benchmark weights, factor returns, the attribution summary and the mandate's cost) and notebook 04 (the optimiser's report), vintage 202608, on 27 November 2026, and the page is rebuilt whenever those notebooks are rerun.</p>
+<p class="small">Built by <code>companion/build.py</code> from the output files of notebook 06 (betas, benchmark weights, factor returns, the attribution summary and the mandate's cost) and notebook 04 (the optimiser's report), vintage 202608, on 28 November 2026, and the page is rebuilt whenever those notebooks are rerun.</p>
 </section>
 
 </main>
-<footer class="ch-foot"><div>Carlo Hofer &middot; Data: Kenneth R. French Data Library &middot; <a href="https://github.com/ochofer/risk-models-for-index-tracking">Code on GitHub</a> &middot; Last build: 27 November 2026</div></footer>
+<footer class="ch-foot"><div>Carlo Hofer &middot; Data: Kenneth R. French Data Library &middot; <a href="https://github.com/ochofer/risk-models-for-index-tracking">Code on GitHub</a> &middot; Last build: 28 November 2026</div></footer>
 <div class="tip" id="tip" role="tooltip"></div>
 
 <script>
