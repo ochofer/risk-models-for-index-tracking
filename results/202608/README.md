@@ -105,3 +105,4 @@ The Notebook column gives the numbers of this repository. Files written before t
 | `factor_objective_gap` | 13 | Each path's gap and gap per unit |
 | `factor_objective_attribution_verdict` | 13 | E4 with its verdict |
 | `factor_objective_attribution_newey_west` | 13 | The contributions, the targeted total, the factor total, the residual and the active return of each path per year, with the standard error that takes the months as independent, the Newey-West standard error with six lags and the first-order autocorrelation of the monthly series |
+| `factor_objective_realised_exposure` | 13 | Each path's slopes of its monthly active return on the six factors' monthly returns, the sum of the targeted slopes with its standard error, the forecast sum it is compared with, their ratio and the regression's R squared |

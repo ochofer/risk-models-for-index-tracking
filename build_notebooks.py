@@ -3910,6 +3910,44 @@ print("written:", sorted(f for f in os.listdir(C.OUTPUT_DIR) if f.startswith("fa
 On the Newey-West standard error the targeted total is statistically significant at the 5% level on nine of the fifteen main paths, four at 100 basis points, all but the monthly covariance's (1.82 standard errors from zero), and the five at 150, and on none at 75, where it would need about 21 to 31 basis points a year to be; of the four sensitivity paths, on RiskMetrics' alone (2.20). The six factors' total is so on the same nine main paths. The residual is negative and statistically significant at the 5% level on three of the five main paths at 100, the sample covariance's, shrinkage's and the principal-component model's, on either standard error, and no path's active return is statistically significant, the largest ratio being 1.33.
 """),
     md("""
+## The realised exposure, added on 28 November 2026 after these results were known
+
+The exposure in the tables above is the one the betas of the three years before each month forecast, which is the quantity the optimiser maximises. This section measures the exposure on the returns. Each path's 566 monthly active returns are regressed, with a constant, on the six factors' monthly returns, and the slopes of the factors the path targets are summed. The standard error of that sum takes the months as independent. The ratio of the realised sum to the forecast one says how much of the exposure the optimiser chose shows up in the returns.
+"""),
+    code("""
+Xr = np.column_stack([np.ones(len(months)), factors_m.to_numpy()])
+XtX_inv = np.linalg.inv(Xr.T @ Xr)
+rows = []
+for label in summary.index:
+    y = paths[label]["active_return"].loc[months].to_numpy(dtype=float)
+    b = XtX_inv @ Xr.T @ y
+    resid = y - Xr @ b
+    s2 = float(resid @ resid) / (len(y) - Xr.shape[1])
+    w = np.zeros(Xr.shape[1])
+    w[[1 + FACTORS.index(f) for f in TARGET_OF[label]]] = 1.0
+    realised = float(w @ b)
+    forecast = float(sum(summary.loc[label, f"exposure {f}"] for f in TARGET_OF[label]))
+    rows.append({"path": label, "months": len(y),
+                 **{f"realised exposure {f}": float(b[1 + k]) for k, f in enumerate(FACTORS)},
+                 "targeted, realised": realised, "targeted, realised (standard error)": float(np.sqrt(s2 * w @ XtX_inv @ w)),
+                 "targeted, forecast": forecast, "realised over forecast": realised / forecast,
+                 "R squared": 1.0 - float(resid @ resid) / float((y - y.mean()) @ (y - y.mean()))})
+realised_exposure = pd.DataFrame(rows).set_index("path")
+print("the targeted exposure, forecast by the betas before each month and realised on the returns, in beta units:")
+print(realised_exposure[["targeted, forecast", "targeted, realised", "targeted, realised (standard error)", "realised over forecast", "R squared"]].to_string(float_format=lambda x: f"{x:.4f}"))
+four = [p for p in realised_exposure.index if TARGET_OF[p] == TARGETED]
+for b_ in (BP[t] for t in C.FO_BUDGETS_ANNUAL):
+    part = realised_exposure.loc[[p for p in four if p.endswith(f"| {b_}")], "realised over forecast"]
+    print(f"at {b_} bp, the {len(part)} paths with the four targets realise {part.min():.2f} to {part.max():.2f} of the forecast exposure")
+realised_exposure.to_csv(f"{C.OUTPUT_DIR}/factor_objective_realised_exposure_{vintage}.csv", float_format="%.8f")
+print("written:", sorted(f for f in os.listdir(C.OUTPUT_DIR) if f.startswith("factor_objective_realised_exposure")))
+"""),
+    md("""
+At 100 basis points the seven paths with the four targets realise 0.40 to 0.56 of the exposure their betas forecast: 0.044 to 0.078 in beta units, against a forecast of 0.095 to 0.140. Each realised sum is at least 4.5 standard errors from zero. At 75 basis points the five estimators run at every budget realise 0.48 to 0.63 of it, and at 150 basis points 0.43 to 0.63. The monthly covariance realises the largest share at every budget, 0.56 to 0.63. The two paths with a single target realise 0.58 of value's forecast exposure and 0.45 of momentum's. The realised sum is below the forecast one on all nineteen paths, by 2.2 to 7.6 of its standard errors. The regression explains 6 to 19 per cent of the variance of the monthly active return.
+
+The attribution above multiplies each factor's return by the forecast exposure. A realised exposure below the forecast one is therefore consistent with the negative residual: the part of the forecast exposure that does not show up in the returns is taken back by the residual.
+"""),
+    md("""
 ## What this notebook established, and what could be wrong
 
 | Check or expectation | Result | Verdict |
