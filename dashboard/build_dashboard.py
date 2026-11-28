@@ -143,7 +143,7 @@ VCOLOUR = dict(zip(VARIANTS, PALETTE[:7]))
 VSHORT = {"sample, daily 3y": "Sample, daily", "ledoit_wolf, daily 3y": "Ledoit-Wolf", "factor, daily 3y": "Six-factor", "pca, daily 3y": "Principal comp.",
           "sample, monthly 120": "Sample, monthly", "robust, all five": "Robust", "RiskMetrics, daily 5y": "RiskMetrics"}
 SETS = ["C0", "C1", "C2", "C3 tilt only", "C3"]
-SET_LABEL = {"C0": "long-only", "C1": "+ active weight bound", "C2": "+ turnover cap", "C3 tilt only": "+ tilt", "C3": "+ exclusions and a beta of one"}
+SET_LABEL = {"C0": "long-only", "C1": "+ bound", "C2": "+ turnover limit", "C3 tilt only": "+ tilt", "C3": "+ exclusions and a beta of one"}
 FACTORS = ["Mkt-RF", "SMB", "HML", "RMW", "CMA", "Mom"]
 FLABEL = {"Mkt-RF": "market", "SMB": "size", "HML": "value", "RMW": "profitability", "CMA": "investment", "Mom": "momentum"}
 FCOLOUR = dict(zip(FACTORS, PALETTE[:6]))
@@ -479,6 +479,8 @@ assert all(bs.loc[v, "from lower"] < 1 < bs.loc[v, "from upper"] for v in DAILY5
 P["bias5_dec_first_lo"], P["bias5_dec_first_hi"] = lohi([D["bias_dec"]["C3"]["raw"][v][1] for v in DAILY5], 2)
 bias5 = [roll[(roll.variant == v) & (roll.set == "C3")]["bias"].iloc[0] for v in DAILY5]
 P["bias5_lo"], P["bias5_hi"] = f"{min(bias5):.2f}", f"{max(bias5):.2f}"
+P["bias5_pct_lo"], P["bias5_pct_hi"] = f"{(min(bias5) - 1) * 100:.0f}", f"{(max(bias5) - 1) * 100:.0f}"
+P["bias_monthly_pct"] = f"{(bias_monthly - 1) * 100:.0f}"
 cal5 = [calset.loc[v, "bias, calibrated"] for v in DAILY5]
 P["cal5_lo"], P["cal5_hi"] = f"{min(cal5):.2f}", f"{max(cal5):.2f}"
 _d = pt_d.set_index("label")
@@ -662,7 +664,7 @@ others = [PT[v]["ratio"] for v in PT_ORDER if v != "sample, monthly 120"] + [D["
 assert PT["sample, monthly 120"]["ratio"] < min(others)
 P["pt_ratio_oth_lo"] = f"{min(others):.2f}"
 assert all(PT[v]["months"]["holm"] < 0.05 for v in ("pca, daily 3y", "factor, daily 3y")) and all(PT[v]["days"]["holm"] < 0.05 for v in PT_ORDER)
-# the structured models given back half the residual covariance between industries, on days (notebook 09)
+# the structured models with half the residual covariance between industries included, on daily returns (notebook 09)
 smp = sm_paths.set_index("path")
 def sm_te(estimator, share):
     hit = sm_paths[(sm_paths["part"] == "residual share") & (sm_paths["estimator"] == estimator) & (sm_paths["share"] == share)]
@@ -721,7 +723,7 @@ for v in VARIANTS:
     ax.plot(x, ys, "-o", color=VCOLOUR[v], label=VLABEL[v], lw=1.4, ms=4.5)
     ax.plot(x, fs, "o", mfc="white", mec=VCOLOUR[v], ms=4.5, lw=0)
 ax.set_xticks(x)
-ax.set_xticklabels(["long-only", "+ active weight\nbound", "+ turnover cap", "+ tilt", "+ exclusions,\na beta of one"])
+ax.set_xticklabels(["long-only", "+ bound", "+ turnover limit", "+ tilt", "+ exclusions,\na beta of one"])
 ax.set_ylabel("tracking error, basis points a year")
 ax.set_title(f"Realised (filled) and forecast (hollow) tracking error by constraint set, {words(FIRST)} to {words(LAST)}", loc="left", fontsize=9.5, color=INK)
 ax.legend(frameon=False, fontsize=8, ncol=2, loc="upper left")
@@ -804,7 +806,7 @@ axr.axvline(0, color=FRAME, lw=0.8)
 axr.set_yticks(y)
 axr.set_yticklabels([f"{FO_VSHORT[FO[p]['variant']]} | {FO[p]['budget']}" for p in FO_PATHS], fontsize=7.2)
 axr.invert_yaxis()
-axr.set_title("Where the active return came from, by path", loc="left", fontsize=9.5, color=INK)
+axr.set_title("Where the active return came from, by optimised portfolio", loc="left", fontsize=9.5, color=INK)
 axr.set_xlabel("basis points a year")
 axr.grid(axis="x", lw=0.6, color=GRID)
 handles, labels = axr.get_legend_handles_labels()

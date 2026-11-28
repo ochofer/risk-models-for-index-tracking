@@ -224,13 +224,13 @@ dl.terms dd { margin: 0; }
 
 <section id="portfolio">
 <h2>The portfolio</h2>
-<p class="sub">The benchmark is the cap-weighted combination of the 49 industries. The portfolio tracks it under three rules, the tilt, the exclusions and the weight bound. The <span class="term">optimiser</span> gives the freed weight to the industries whose returns move closest to the ones removed.</p>
+<p class="sub">The benchmark is the cap-weighted combination of the 49 industries. The portfolio tracks it under three rules, the tilt, the exclusions and the bound. The <span class="term">optimiser</span> gives the freed weight to the industries whose returns move closest to the ones removed.</p>
 <div class="tw"><div class="tblwrap"><table class="tbl">
 <thead><tr><th>Rule</th><th>Industries</th><th>Constraint</th></tr></thead>
 <tbody>
 <tr><td><span class="term">Tilt</span></td><td>{{tilt_list}}</td><td>At most {{tilt_share_text}} the benchmark weight. In {{first_month_text}} this removed {{t_oil}} points (pts) of Oil, {{t_util}} pts of Util and {{t_coal}} pts of Coal.</td></tr>
 <tr><td>Exclusions</td><td>{{excl_list}}</td><td>Zero weight. On average they are {{w_smoke}}% and {{w_guns}}% of the benchmark.</td></tr>
-<tr><td>Weight bound</td><td>All others</td><td>Within {{bound_pts}} pts of the benchmark weight. Food, Telcm, Other, Soda and Agric are among the industries the optimiser overweights in {{last_month_text}}.</td></tr>
+<tr><td>Bound</td><td>All others</td><td>Within {{bound_pts}} pts of the benchmark weight. Food, Telcm, Other, Soda and Agric are among the industries the optimiser overweights in {{last_month_text}}.</td></tr>
 </tbody></table></div></div>
 </section>
 
@@ -337,7 +337,7 @@ dl.terms dd { margin: 0; }
 <h3>(b) The exclusions</h3>
 <p class="setup">Smoke &minus;{{w_smoke}} pts and Guns &minus;{{w_guns}} pts, their average weights, with the {{b_rest}} pts spread pro rata over the other {{b_nrest}} industries.</p>
 <div class="tw"><div class="tblwrap"><table class="tbl" id="tbl-b"></table></div></div>
-<p class="take">Tobacco behaves like profitable firms that invest little, so excluding it leaves the portfolio short profitability ({{b_e4_RMW}}) and investment ({{b_e4_CMA}}), {{b_c_each}} bp a year each. The market part ({{b_e4_Mkt-RF}}) is what the study's rule of a beta of one to the benchmark removes. The five other factors sum to {{b_c5}} bp a year. Across the study's seven paths the cost is {{excl_lo}} to {{excl_hi}} bp, from the same calculation made month by month in notebook 06 with each month's weights and betas. This page uses the averages over the months, so its figure differs in the last digit.</p>
+<p class="take">Tobacco behaves like profitable firms that invest little, so excluding it leaves the portfolio short profitability ({{b_e4_RMW}}) and investment ({{b_e4_CMA}}), {{b_c_each}} bp a year each. The market part ({{b_e4_Mkt-RF}}) is what the study's rule of a beta of one to the benchmark removes. The five other factors sum to {{b_c5}} bp a year. Across the study's seven optimised portfolios the cost is {{excl_lo}} to {{excl_hi}} bp, from the same calculation made month by month in notebook 06 with each month's weights and betas. This page uses the averages over the months, so its figure differs in the last digit.</p>
 <button type="button" class="act no-print loadcase" data-case="b">Open in the calculator</button>
 </article>
 
@@ -355,7 +355,7 @@ dl.terms dd { margin: 0; }
 <h2>Reading the attribution</h2>
 <ul class="tight">
 <li><b>Identity.</b> <span class="term">Active return</span> = the six contributions + the <span class="term">residual</span>, the industries' own returns beyond their betas. In the study's portfolio under the tilt alone, built with the sample covariance: {{st_factor}} + {{st_resid_u}} = {{st_active}} bp a year.</li>
-<li><b>Factor share.</b> The six factors explain {{fshare_lo}}% to {{fshare_hi}}% of the variance of the monthly active return across the study's fourteen paths, the seven under the mandate and the seven under the tilt alone. A three-industry tilt is mostly an industry bet.</li>
+<li><b>Factor share.</b> The six factors explain {{fshare_lo}}% to {{fshare_hi}}% of the variance of the monthly active return across the study's fourteen optimised portfolios, the seven under the mandate and the seven under the tilt alone. A three-industry tilt is mostly an industry bet.</li>
 <li><b>Unintended.</b> The tilt sets a lower weight for Oil and no limit on value. The short value position comes with Oil, because Oil behaves like cheap firms.</li>
 <li><b>Uncompensated.</b> The study's average value exposure, {{st_e_HML}}, has an expected contribution of {{unc_exp}}% a year ({{unc_exp_bp}} bp of cost) against a standard deviation of {{st_hml}} &times; {{vol_HML}}% = {{unc_sd_bp}} bp a year: risk with an expected return close to zero.</li>
 </ul>
@@ -370,15 +370,15 @@ dl.terms dd { margin: 0; }
 <dt>Active weight</dt><dd>The portfolio's weight in an industry minus the benchmark's weight in it, in percentage points.</dd>
 <dt>Attribution</dt><dd>The split of the active return into factor contributions plus a residual.</dd>
 <dt>Basis point</dt><dd>One hundredth of a percentage point (bp): 10 bp is 0.1%.</dd>
-<dt>Benchmark</dt><dd>The index the portfolio is measured against, here the cap-weighted combination of the 49 industries.</dd>
+<dt>Benchmark</dt><dd>The portfolio the fund is measured against, here the cap-weighted combination of the 49 industries.</dd>
 <dt>Beta</dt><dd>How much an industry's return moves with a factor's return, with the other five factors held fixed.</dd>
 <dt>Cap-weighted</dt><dd>Weighted by market capitalisation, the number of shares times their price.</dd>
 <dt>Contribution</dt><dd>The part of the active return one factor accounts for: active exposure times the factor's return.</dd>
 <dt>Excess return</dt><dd>A return minus the risk-free rate, the one-month US Treasury bill.</dd>
 <dt>Factor</dt><dd>A return series that moves many stocks at once. Five of the six here are long-short portfolios.</dd>
 <dt>Long, short</dt><dd>A positive (long) or negative (short) active exposure to a factor.</dd>
-<dt>Optimiser</dt><dd>The routine that chooses the weights closest to the benchmark, in forecast tracking error, under the rules.</dd>
-<dt>Path</dt><dd>The month-by-month sequence of portfolios built with one covariance estimator, or the robust portfolio's.</dd> <dt>Percentage point</dt><dd>The unit of a difference between two weights in per cent (pts).</dd>
+<dt>Optimised portfolio</dt><dd>The portfolios the optimiser builds month by month with one covariance estimator, or the robust portfolio.</dd> <dt>Optimiser</dt><dd>The routine that chooses the weights closest to the benchmark, in forecast tracking error, under the rules.</dd>
+<dt>Percentage point</dt><dd>The unit of a difference between two weights in per cent (pts).</dd>
 <dt>Residual</dt><dd>The active return minus the factor contributions: the industries' own returns.</dd>
 <dt>Tilt</dt><dd>Holding {{tilt_list}} at no more than {{tilt_share_text}} their benchmark weight.</dd>
 <dt>Tracking error</dt><dd>The standard deviation of the active return, per year.</dd>
