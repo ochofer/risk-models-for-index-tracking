@@ -608,6 +608,10 @@ assert all(FO[p]["targeted_total"] / FO[p]["targeted_se"] > 1.96 for p in main15
 P["fo7_factor_lo"], P["fo7_factor_hi"] = lohi([sum(FO[p]["contribution"].values()) for p in seven100], 0, sign=True)
 P["fo7_resid_back_lo"], P["fo7_resid_back_hi"] = lohi([-FO[p]["residual"] for p in seven100], 0)
 P["fo7_thr_lo"], P["fo7_thr_hi"] = lohi([1.96 * FO[p]["se"] for p in seven100], 0)
+_rx = pd.read_csv(need(f"factor_objective_realised_exposure_{V}.csv", "13"), index_col=0)
+assert all(abs(_rx.loc[p_, "targeted, forecast"] - FO[p_]["objective"]) < 1e-6 for p_ in seven100)
+assert all(_rx.loc[p_, "targeted, realised"] < _rx.loc[p_, "targeted, forecast"] for p_ in seven100)
+P["fo7_real_lo"], P["fo7_real_hi"] = lohi([_rx.loc[p_, "realised over forecast"] for p_ in seven100], 2)
 P["fo_mkt_monthly"] = f"{fo_att.loc[monthly[100], 'exposure Mkt-RF']:.3f}"
 P["fo_mkt_c_lo"], P["fo_mkt_c_hi"] = lohi([FO[p]["contribution"]["Mkt-RF"] for p in daily100], 1, sign=True)
 P["fo_mkt_se_lo"], P["fo_mkt_se_hi"] = lohi([fo_att.loc[p, "contribution Mkt-RF (standard error)"] * 1e4 for p in daily100], 1)
