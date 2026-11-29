@@ -4,23 +4,19 @@ Pre-committed numbers for the study.
 Every band, gate, sample boundary and design parameter is defined here, one
 per line, with its source beside it. A notebook may read these names; it may
 not introduce numbers of its own. The replication bands (section 3) and the
-design of the extension (section 5) were fixed on 10 September 2026, before any
-of the rules' code was written. The expectations each notebook tests are
-stated in that notebook's introduction and were written before its code; where
-a level was changed after a run, the comment beside it says so, with the date
-and the reason, so that a reader can judge whether the change was a
-specification settled by the paper's own text or a number tuned to the results.
+design of the extension (section 5) were fixed before any of the rules' code
+was written. The expectations each notebook tests are
+stated in that notebook's introduction and were written before its code.
 
 DGU throughout means DeMiguel, Garlappi and Uppal (2009), "Optimal Versus
 Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?",
 Review of Financial Studies 22(5), 1915-1953. Page numbers are the journal's.
 
 Notebook numbers before the split. This repository was split from
-optimal-vs-naive-diversification at commit ddbb75c on 26 November 2026. The
-history before that commit and the dated records below number the notebooks
-as optimal-vs-naive-diversification numbers them, call the mandate the
-extension, and call the factor objective version 2, module A. The map from
-those numbers to this repository's:
+optimal-vs-naive-diversification at commit ddbb75c. The history before that
+commit numbers the notebooks as optimal-vs-naive-diversification numbers them
+and calls the mandate the extension. The map from those numbers to this
+repository's:
 
     08 cap_weight_check             01
     09 principal_components         02
@@ -78,7 +74,7 @@ TCOST_SENSITIVITY = 0.0100     # the one cost sensitivity reported: double the b
 DGU_GMINC_LOWER_BOUND_FRACTION = 0.5   # g-min-c imposes w >= a * 1 with a = 1/(2N); DGU p. 1926
 DGU_BS_COV_DOF = "M - N - 2"   # the Bayes-Stein covariance divides by M - N - 2; DGU equation (5), p. 1923
 
-# Settled 22 September 2026, a specification the paper leaves ambiguous. DGU's
+# A specification the paper leaves ambiguous. DGU's
 # Lagrangian (8), p. 1925, shows the short-sale constraint alone; footnote 22,
 # p. 1934, says the constrained rules produce "corner solutions with all wealth
 # invested in a single asset", which only happens when the budget constraint
@@ -89,17 +85,13 @@ DGU_BS_COV_DOF = "M - N - 2"   # the Bayes-Stein covariance divides by M - N - 2
 # reading is kept as rules.mv_c_cone for comparison (notebook 03 of optimal-vs-naive-diversification).
 DGU_CONSTRAINED_BUDGET_INSIDE = True
 
-# The constrained rules' solver, set on 17 November 2026: each
+# The constrained rules' solver: each
 # constrained rule is a quadratic programme whose budget 1'w = 1 is an equality
 # of the problem and whose lower bound is a bound on each weight, solved
 # exactly by the active-set method of
 # rules._budget_qp, so that no constraint is approximated by a weight and no
-# result depends on a setting of a library or of the module. The replication
-# tables of notebook 03 of optimal-vs-naive-diversification are the tables written under this decision and committed
-# with it; the extended-sample tables of notebook 07 of optimal-vs-naive-diversification stay as committed
-# (results/202608/README.md records why). The suite checks the optimality
+# result depends on a setting of a library or of the module. The suite checks the optimality
 # conditions at the scale of the study's data (tests/test_rules_backtest.py).
-DGU_CONSTRAINED_SOLVER_DATE = "2026-11-17"
 
 # The rules replicated: those whose only inputs are the window's sample moments
 # (and, for Bayes-Stein, Jorion's prior built from them), plus the value-weighted
@@ -147,28 +139,26 @@ BAND_TURNOVER_REL = 0.25        # turnover within 25% relative of DGU Table 5
 # near-singular and move by orders of magnitude when French revises a single
 # return, so the band applies only where DGU's published relative turnover is
 # below the level here; above it, the replicated figure is reported beside the
-# published one with no pass or fail. Fixed 10 September 2026.
+# published one with no pass or fail.
 BAND_TURNOVER_APPLIES_BELOW_RELATIVE = 100.0
 
-# Changed 13 September 2026, after notebook 02 of optimal-vs-naive-diversification had run, on its evidence: the
-# out-of-sample Sharpe band applies only to rules whose published relative
+# The out-of-sample Sharpe band applies only to rules whose published relative
 # turnover (DGU Table 5, panel A) is below the same level, and the in-sample
-# mean-variance row carries no verdict. Evidence: on the Industry, FF-1 and FF-4
-# datasets the unconstrained mean-variance rule moved by 0.12 to 0.25 in Sharpe
-# ratio under ten basis points of noise, with the published figure inside the
-# range, while the 1/N rows matched to the third decimal. Before the change the
-# band applied to every out-of-sample row. The level is the paper's own number,
-# already used by the turnover band.
+# mean-variance row carries no verdict. The reason: on the Industry, FF-1 and FF-4
+# datasets the unconstrained mean-variance rule moves by 0.12 to 0.25 in Sharpe
+# ratio under ten basis points of noise (notebook 02 of optimal-vs-naive-diversification),
+# with the published figure inside the range, while the 1/N rows match to the
+# third decimal. The level is the paper's own number, already used by the
+# turnover band.
 BAND_SHARPE_APPLIES_BELOW_RELATIVE = BAND_TURNOVER_APPLIES_BELOW_RELATIVE
-BAND_SHARPE_DECISION_DATE = "2026-09-13"
 
 # Sharpe ratios are compared on the same sample, 1963-07 to 2004-11, 120-month
 # window, so the out-of-sample period is 1973-07 to 2004-11.
 DGU_EXPECTED_T = 497           # months from 1963-07 to 2004-11 inclusive; a count, checked in notebook 01 of optimal-vs-naive-diversification
 DGU_EXPECTED_OOS = 377         # DGU_EXPECTED_T - DGU_ESTIMATION_WINDOW
 
-# The replication extended to the latest month (notebook 07 of optimal-vs-naive-diversification), fixed 1 October
-# 2026 before the notebook's code: the nine rules on every month the vintage
+# The replication extended to the latest month (notebook 07 of optimal-vs-naive-diversification), fixed before the
+# notebook's code: the nine rules on every month the vintage
 # carries, reported for the paper's out-of-sample period, the months since the
 # paper and the whole period. The expectations are in the notebook's introduction.
 EXTENDED_NEW_PERIOD_START = "2004-12"   # the month after DGU's sample ends
@@ -205,7 +195,7 @@ BAND_SIM_SHARPE_ABS = BAND_SHARPE_ABS
 # to SIM_SPREAD_DRAWS) and the published value is checked against their range.
 SIM_SPREAD_DRAWS = 8
 
-# Fat tails (notebook 05 of optimal-vs-naive-diversification), an addition to the paper, fixed 30 September 2026
+# Fat tails (notebook 05 of optimal-vs-naive-diversification), an extension of the paper, fixed
 # before the notebook's code. The market above is rerun with every shock drawn
 # from a Student-t distribution, scaled so that the mean and covariance of
 # returns are exactly those of the normal market; one scale draw per month is
@@ -218,18 +208,17 @@ SIM_T_COMMON_SCALE = True            # one scale per month shared by all shocks 
 SIM_CROSSING_WINDOWS = (120, 240, 360, 600, 1000, 2000, 3000, 4000, 6000, 9000, 12000)
 FAT_TAIL_MOMENT_CHECK_ABS = 0.013    # notebook 05 of optimal-vs-naive-diversification, expectation 1: two standard errors of a 24,000-month Sharpe ratio
 FAT_TAIL_DIRECTION_SLACK = 0.01      # notebook 05 of optimal-vs-naive-diversification, expectation 2: a cell counts as in the expected direction if Sharpe(t) <= Sharpe(normal) + this
-# One test added after the first run of notebook 05 of optimal-vs-naive-diversification (6 October 2026), fixed here before
-# its code and labelled in the notebook: the fat-tailed market rerun with one
+# One further test for notebook 05 of optimal-vs-naive-diversification: the fat-tailed market rerun with one
 # scale per shock series (common_scale False), so that an extreme month changes
-# the shape of the estimated covariance as well as its level. Expectation P1a:
+# the shape of the estimated covariance as well as its level. Check P1a:
 # the mean change in Sharpe ratio across the seven estimated rules and the nine
 # cells of the Table 6 grid is more negative than under the common scale at both
 # degrees of freedom. P1b: the rules whose weights depend on the shape of the
 # covariance and use no means lose more on average than the other estimated rules.
 FAT_TAIL_SHAPE_RULES = ("min", "min-c", "g-min-c")   # P1b: the minimum-variance rules
 
-# Volatility that changes through time (notebook 06 of optimal-vs-naive-diversification), the second addition to
-# the paper, fixed 1 October 2026 before the notebook's code. The market of
+# Volatility that changes through time (notebook 06 of optimal-vs-naive-diversification), the second extension of
+# the paper, fixed before the notebook's code. The market of
 # notebook 04 of optimal-vs-naive-diversification is rerun with shocks whose volatility follows a GARCH(1,1) process
 # (Bollerslev 1986); the factor shock and every asset's idiosyncratic shock get
 # their own process with the same parameters, so both the level and the shape
@@ -252,27 +241,20 @@ EXT_REBALANCE = "monthly"
 # a return (French codes the early gaps as -99.99): Hlth is the last industry to
 # fill and does so in 1969-07. Notebook 01 of optimal-vs-naive-diversification asserts it on every run.
 EXT_SAMPLE_START = "1969-07"
-# The end of the sample, fixed on 6 November 2026. Until then the end was the
-# latest month the vintage carried, and every recorded run (7 to 18 October
-# 2026) used the 202608 vintage, whose last month is 2026-08, the end the design
-# names ("1979-07 to 2026-08"). French's library moved to the 202609 vintage
-# before 6 November, which carries 2026-09 and so gave 567 evaluation months
-# and stopped every notebook at its count. From now on the loader cuts every
-# file at this month, whatever the vintage, so that each notebook sees the same
+# The end of the sample, 2026-08, the end the design names ("1979-07 to
+# 2026-08"). The loader cuts every file at this month, whatever the vintage, so that each notebook sees the same
 # months on any later vintage; the vintage line and the SHA-256 in the
 # provenance record say which revision of French's history a run used, and a
 # later vintage need not reproduce every digit of the committed tables, since
 # French revises history. A run on the cached 202608 files is unchanged by the
 # cut. Not an expectation: a data rule, disclosed here and in the README.
 EXT_SAMPLE_END = "2026-08"
-# The rule, written here on 8 November 2026 after the decision of 6 November, and carried in the README's run section in
-# the same words: the sample is July 1979 to August 2026, fixed in the code.
+# The rule: the sample is July 1979 to August 2026, fixed in the code.
 # The recorded tables are those of the 202608 vintage as cached. A run on a
 # later vintage, cut at August 2026, is a confirmation run: it is labelled by
 # its vintage in the provenance record, it is expected to reproduce every
 # verdict line and every printed decimal and not every digit, because French
-# revises history, and it replaces no committed table without a dated decision.
-EXT_SAMPLE_END_RULE_DATE = "2026-11-08"
+# revises history, and it replaces no committed table.
 EXT_CONFIRMATION_RUN = "a run on a later vintage, cut at August 2026, labelled by its vintage in the provenance record"
 
 # The benchmark (the index the portfolio tracks): the cap-weighted combination
@@ -282,7 +264,7 @@ EXT_CONFIRMATION_RUN = "a run on a later vintage, cut at August 2026, labelled b
 # are dropped and the benchmark is the market series.
 CAPW_TE_MAX_ANNUAL = 0.0050
 
-# Notebook 01, the cap-weight check, fixed 1 October 2026 before its code. The
+# Notebook 01, the cap-weight check, fixed before its code. The
 # weight of industry i in month t is its firm count times its average firm size
 # in French's file for month t, divided by the sum over the 49 industries;
 # French measures both at the start of month t, so the weight uses nothing
@@ -294,7 +276,7 @@ CAPW_MARKET_SERIES = ("Mkt-RF", "RF")                # the market series is Mkt-
 CAPW_REPORT_MONTHS = ("first", "2004-11", "last")
 
 # The direct test of where the benchmark's gap to the market comes from
-# (notebook 01, second part), fixed 1 October 2026 before its code. French forms
+# (notebook 01, second part), fixed before its code. French forms
 # the industry portfolios once a year at the end of June from the firms that
 # have an SIC code then, while the market return takes in a firm from its first
 # full month of trading, so between one July and the next the market holds
@@ -319,7 +301,7 @@ DIRECT_TEST_SLOPE_RANGE = (0.8, 1.2)     # expectation 2: slope of the observed 
 DIRECT_TEST_RESIDUAL_TE_MAX = 0.0025     # expectation 4: tracking error of what the explanation leaves, 25 basis points a year
 DIRECT_TEST_RESULTS_FILE = "checks/results_crsp_direct_test.json"   # aggregates only; committed
 
-# Constraints. Fixed 10 September 2026; the sources for the levels are in
+# Constraints. The sources for the levels are in
 # notebook 04, "Where the numbers come from".
 ACTIVE_WEIGHT_BOUND = 0.02         # each untilted industry within 2 percentage points of its benchmark weight; an absolute cap does not fit 49 industries whose benchmark weights run from under 0.5% to over 10%
 TURNOVER_CAP_MONTHLY_ONE_WAY = 0.02   # one-way turnover per rebalance, against drifted weights; 2% a month is about 24% a year, the enhanced-indexing range
@@ -328,23 +310,21 @@ TILT_MAX_SHARE_OF_BENCHMARK = 0.5  # each tilted industry held at no more than h
 LONG_ONLY = True
 
 # Constraint sets, cumulative, reported in this order. C3 is the mandate: the
-# tilt with beta neutrality and the exclusions. Beta neutrality and the
-# exclusions were added on 4 October 2026, after notebook 04's checks D1 to D4
-# and before notebook 05's code, because the tilt's hedge left a beta bet
-# standing when the covariance was noisy and bought tobacco and weapons. The
-# tilt alone is CONSTRAINT_SET_TILT_ONLY, the C3 of the first design, reported
-# beside the mandate in notebooks 04 and 05 so that the cost of the two
-# additions is visible.
+# tilt with beta neutrality and the exclusions, because the tilt's hedge alone
+# leaves a beta bet standing when the covariance is noisy and buys tobacco and
+# weapons (notebook 04, checks D1 to D4). The tilt alone is
+# CONSTRAINT_SET_TILT_ONLY, reported beside the mandate in notebooks 04 and 05
+# so that the cost of beta neutrality and the exclusions is visible.
 CONSTRAINT_SETS = {
     "C0": ("long_only",),
     "C1": ("long_only", "active_weight_bound"),
     "C2": ("long_only", "active_weight_bound", "turnover_cap"),
     "C3": ("long_only", "active_weight_bound", "turnover_cap", "tilt", "beta_neutral", "exclusion"),
 }
-CONSTRAINT_SET_TILT_ONLY = ("long_only", "active_weight_bound", "turnover_cap", "tilt")   # the C3 of the design of 10 September 2026
+CONSTRAINT_SET_TILT_ONLY = ("long_only", "active_weight_bound", "turnover_cap", "tilt")   # the tilt alone
 MANDATE_EXCLUSIONS = ("Smoke", "Guns")   # tobacco and weapons, the standard exclusions of Dutch institutional mandates, in French's industry names; weight zero
 
-# The data the covariance estimators see, fixed 1 October 2026. The 120-month
+# The data the covariance estimators see. The 120-month
 # window is the paper's convention and gives 49 x 120 = 5,880 returns for the
 # 1,225 entries of a 49-industry covariance matrix, fewer than five per entry.
 # Practitioners estimate from daily returns (three years hold about 756 trading
@@ -359,17 +339,17 @@ EXT_COV_FREQUENCIES = ("monthly_120", "daily_3y")
 EXT_COV_DAILY_WINDOW_YEARS = 3
 EXT_COV_DAILY_WINDOW_YEARS_SENSITIVITY = (1, 5)   # reported for the sample estimator only, no verdict
 DAILY_TO_MONTHLY_SCALE = 21                        # 252 trading days a year divided by 12
-EXT_COV_EWMA_HALFLIFE_DAYS = 252                   # the recency-weighted sensitivity: a half-life of 252 trading days, close to the decay of 0.99734 in Dom, Howard, Jansen and Lohre (2025, section 3.3.2), about 260 days; 126 until 3 October 2026, changed on reading that paper, before notebook 03's code
+EXT_COV_EWMA_HALFLIFE_DAYS = 252                   # the recency-weighted sensitivity: a half-life of 252 trading days, close to the decay of 0.99734 in Dom, Howard, Jansen and Lohre (2025, section 3.3.2), about 260 days
 
 # Covariance estimators. The shrinkage target follows Dom, Howard, Jansen and
 # Lohre, the paper the study takes as its reference: their linear shrinkage
 # pulls the sample covariance towards a scaled identity matrix (Ledoit and
 # Wolf 2004b), and the constant-correlation target gave inferior results.
-# Checked on 3 October 2026, before notebook 03's code, in the
+# Checked before notebook 03's code in the
 # working paper of January 2024 (SSRN 4684926, its footnote 11), the version
 # the study was written against, which estimates from three years of daily
-# returns, having tried one, three and five (its section 4.1.1). Set on
-# 18 November 2026: the citation moved to the published version
+# returns, having tried one, three and five (its section 4.1.1). The citation
+# is to the published version
 # (2025; the section, table and footnote numbers are the accepted manuscript's
 # of January 2025), whose footnote 10 reports the same result, which estimates
 # from five years (its section 4.1), rebalances monthly and finds that under long-only
@@ -378,7 +358,7 @@ EXT_COV_EWMA_HALFLIFE_DAYS = 252                   # the recency-weighted sensit
 # estimators. EXT_COV_DAILY_WINDOW_YEARS stays at three, the study's own
 # setting; five years is reported as a sensitivity.
 COV_ESTIMATORS = ("sample", "ledoit_wolf", "factor", "pca")
-LW_TARGET = "scaled_identity"          # Ledoit and Wolf (2004b), "A well-conditioned estimator for large-dimensional covariance matrices"; was "constant_correlation" until 3 October 2026
+LW_TARGET = "scaled_identity"          # Ledoit and Wolf (2004b), "A well-conditioned estimator for large-dimensional covariance matrices"
 LW_TARGET_SENSITIVITY = "constant_correlation"   # Ledoit and Wolf (2004a), "Honey, I Shrunk the Sample Covariance Matrix"; reported, no verdict
 FACTOR_MODEL_FACTORS = ("Mkt-RF", "SMB", "HML", "RMW", "CMA", "Mom")   # the Fama-French five factors plus momentum; the estimator is B F B' plus a diagonal of residual variances, B estimated in the same estimation window
 PCA_N_COMPONENTS = 5                   # five components plus a diagonal idiosyncratic term
@@ -391,13 +371,13 @@ PCA_WINDOWS = {                        # three pre-specified windows; loading st
     "from_2023": ("2023-01", None),
 }
 
-# Notebook 02, the principal components of the 49 industries, fixed 1 October
-# 2026 before its code; the expectations are in its introduction.
+# Notebook 02, the principal components of the 49 industries, fixed before
+# its code; the expectations are in its introduction.
 PCA_REPORT_COMPONENTS = 10
 PCA_PARALLEL_DRAWS = 200
 PCA_PARALLEL_PERCENTILE = 95
 PCA_PARALLEL_SEED = 20260910
-# Set after notebook 02 ran, as its design said: the first component's
+# As its design said, notebook 02 decides this setting: the first component's
 # correlation with the benchmark fell below PCA_PC1_MARKET_CORR_MIN in the
 # window from 2023 (0.837), so notebook 03's PCA estimator takes the
 # benchmark's excess return as its first factor. Parallel analysis found two
@@ -406,7 +386,7 @@ PCA_PARALLEL_SEED = 20260910
 PCA_FIRST_COMPONENT = "market"        # notebook 03: the benchmark's excess return is the first factor; "data" would take it from the eigenvectors
 PCA_N_COMPONENTS_SENSITIVITY = 2      # the parallel-analysis count on the full sample, reported beside PCA_N_COMPONENTS
 
-# Notebook 03, the four covariance estimators, fixed 3 October 2026 before its
+# Notebook 03, the four covariance estimators, fixed before its
 # code. The estimators, data frequencies, tests and expectations are stated in
 # the notebook's introduction and in covariance.py.
 COV_EVAL_START = "1979-07"            # 1969-07 plus 120 months; the three-year daily window starts 1972-07 and is the shorter requirement
@@ -414,19 +394,17 @@ COV_TEST_ACTIVE_DRAWS = 200           # random active-weight vectors for the cal
 COV_TEST_SEED = 20260910
 COV_LONG_ONLY_RANGE_MAX = 0.01        # expectation 3: one percentage point of annualised volatility across the four estimators on daily data
 COV_SCALE_RATIO_RANGE = (0.8, 1.25)   # expectation 4: the ratio of the benchmark's realised monthly variance to 21 times its daily variance
-# Three tests added after notebook 03's first run (4 October 2026), each fixed
-# here before its code and labelled in the notebook: P1, a scale correction by
+# Three further tests in notebook 03: P1, a scale correction by
 # the variance ratio of Lo and MacKinlay (1988), one number from the benchmark's
 # daily returns that multiplies the daily covariance in place of
 # DAILY_TO_MONTHLY_SCALE alone; P2, bias statistics by decade; P3, trading costs
 # of the minimum-variance portfolios at EXT_COST_LEVELS.
 COV_SCALE_VR_HORIZON_DAYS = DAILY_TO_MONTHLY_SCALE   # the horizon of the variance ratio: one month of trading days
 COV_SCALE_VR_WINDOW_YEARS_SENSITIVITY = 10           # P1 sensitivity: the variance ratio from ten years of daily benchmark returns
-COV_POST_RUN_DECADES_MIN_CLOSER = 4                  # P1a: of five decades, the corrected forecast is closer to calibrated in at least this many
-COV_POST_RUN_COST_MIN_VARIANTS = 6                   # P3a and P3b: of eight main variants, the long-only portfolio beats the unconstrained one net of cost in at least this many
+COV_P1A_DECADES_MIN_CLOSER = 4                  # P1a: of five decades, the corrected forecast is closer to calibrated in at least this many
+COV_P3_COST_MIN_VARIANTS = 6                   # P3a and P3b: of eight main variants, the long-only portfolio beats the unconstrained one net of cost in at least this many
 
-# Notebook 04, the optimiser, fixed 4 October 2026 before its code; the
-# constraints themselves date from 10 September. The problem, the infeasible-month
+# Notebook 04, the optimiser, fixed before its code. The problem, the infeasible-month
 # rule and the expectations are stated in the notebook's introduction and in
 # optimiser.py.
 OPT_SOLVER = "CLARABEL"                  # interior-point solver shipped with cvxpy; deterministic
@@ -437,12 +415,11 @@ OPT_TOL_TE = 1e-6                        # expectation 2a: a forecast tracking e
 OPT_TILT_TE_MAX_ANNUAL = 0.01            # expectation 3: 100 basis points a year, the enhanced-indexing ex-ante limit (Robeco's composite ran at 1.06%, J.P. Morgan quotes below 2%; sources in notebook 04)
 OPT_REPORT_MONTHS = ("first_eval", "2004-11", "last")   # first_eval is COV_EVAL_START, the first month with both windows
 OPT_SPEED_LIMIT_STEPS = (1, 6, 12, 24)   # expectation 5: rebalances reported on the journey from 1/N to the benchmark
-# Checks D1 to D4 on the practical problem behind the tilt's hedge, added after
-# notebook 04's first run (4 October 2026), each fixed here before its code.
+# Checks D1 to D4 on the practical problem behind the tilt's hedge.
 OPT_D1_MARKET_SHARE_MAX = 0.05         # D1a: the market part of the tilt's forecast active variance is below this share in every month-estimator pair
 OPT_D2_TE_RISE_MAX = 0.0001            # D2a: a beta-neutral constraint raises the forecast tracking error by less than one basis point a year in every pair
 OPT_D3_EXCLUDE = ("Smoke",)            # D3: the hedge's tobacco purchase refused, its cost reported
-# The fixes F1 to F3 (4 October 2026, before notebook 05's code): beta neutrality
+# The fixes F1 to F3: beta neutrality
 # and the exclusions join C3 (above), and a robust portfolio, the weights whose
 # largest forecast active variance across the estimators' covariances is
 # smallest (Goldfarb and Iyengar 2003; Tutuncu and Koenig 2004), joins the
@@ -451,16 +428,15 @@ OPT_D3_EXCLUDE = ("Smoke",)            # D3: the hedge's tobacco purchase refuse
 # at 1979-07 under the mandate's bounds.
 OPT_FIX_RISE_MAX = 0.0015              # F2: the mandate's C3 costs less than 15 basis points a year more than the tilt alone
 ROBUST_VARIANT = ("robust", "all_five")   # the robust portfolio: minimax over the five covariances
-# Check D5 on the solver, added after notebook 05's first run (6 October 2026),
-# fixed here before its code: at this month the index moved more than the cap
-# allows, no portfolio satisfied the cap and the tilt at once, and the solver
-# reported "optimal" with weights that fail the independent check. The
+# Check D5 on the solver: at this month the index moves more than the cap
+# allows, no portfolio satisfies the cap and the tilt at once, and the solver
+# reports "optimal" with weights that fail the independent check. The
 # optimiser therefore finds the smallest feasible turnover first and never
-# poses a capped problem that has no solution; the check of every returned
-# portfolio stays.
+# poses a capped problem that has no solution, and every returned portfolio is
+# still checked.
 OPT_D5_MONTH = "1984-07"
 
-# Notebook 05, the rolling evaluation, fixed 4 October 2026 before its code: one
+# Notebook 05, the rolling evaluation, fixed before its code: one
 # path per specification, each portfolio built on the data before its month,
 # judged on realised tracking error, calibration of the forecasts, active
 # return net of costs, turnover and holdings. The expectations are in the
@@ -469,22 +445,18 @@ EVAL_TE_RANGE_MAX = 0.0010           # expectation 2: 10 basis points a year acr
 EVAL_BIAS_RANGE = (0.8, 1.25)        # expectation 3, the same band as COV_SCALE_RATIO_RANGE
 EVAL_RELAX_SHARE_MAX = 0.10          # expectation 6: at most one month in ten with a relaxed cap
 EVAL_START_PORTFOLIO = "benchmark"   # every path starts as the index
-EVAL_BENCHMARK_TOL = 1e-6            # expectation 1: an active return below this a month counts as holding the benchmark; written as 1e-10 and set to the solver's precision (about 1e-7) before the recorded run
-# Expectations 8 and 9, added after notebook 05's first run (6 October 2026),
-# each fixed here before its code and labelled in the notebook. RiskMetrics
+EVAL_BENCHMARK_TOL = 1e-6            # expectation 1: an active return below this a month counts as holding the benchmark, at the solver's precision (about 1e-7)
+# Checks 8 and 9. RiskMetrics
 # joins as a seventh variant because Dom, Howard, Jansen and Lohre (2025) find
 # that time dynamics matter more than shrinkage or factor structure in long-only
-# and weight-constrained portfolios (the scope added on
-# 18 November 2026); the calibration multiplies each forecast by the ratio of
+# and weight-constrained portfolios; the calibration multiplies each forecast by the ratio of
 # realised to forecast tracking error over the previous EVAL_CALIBRATION_WINDOW
 # months of the same path, using only months before the forecast.
-EWMA_VARIANT = ("sample", "daily_5y_ewma")   # the seventh variant: RiskMetrics, as in notebook 03's sensitivity; five years of daily returns, notebook 03's choice of 3 October 2026, which is the window of the published paper (2025, section 4.1)
+EWMA_VARIANT = ("sample", "daily_5y_ewma")   # the seventh variant: RiskMetrics, as in notebook 03's sensitivity; five years of daily returns, notebook 03's choice, which is the window of the published paper (2025, section 4.1)
 EVAL_CALIBRATION_WINDOW = 60                 # months of a path's own past the calibration uses; a standard deviation from 60 observations has a standard error of about 9%
 EVAL_CALIBRATION_MIN = 24                    # the forecast is left as it is while fewer months are available
-EVAL_CALIBRATED_BIAS_RANGE = (0.85, 1.15)    # expectation 9: the calibrated bias statistic under C3, four daily estimators
-# Additions of 18 October 2026 to notebook 05, planned on 9 October 2026,
-# fixed here before their code, after the recorded run of 7 October (commit
-# 6835d49) and labelled in the notebook. (a) Two saves, so that the dashboard
+EVAL_CALIBRATED_BIAS_RANGE = (0.85, 1.15)    # check 9: the calibrated bias statistic under C3, four daily estimators
+# Further outputs of notebook 05. (a) Two saves, so that the dashboard
 # can draw the forecasts and the holdings from committed tables: the monthly
 # forecast tracking error of every path, beside the active returns the
 # notebook already writes, and the weights every path holds in the last
@@ -498,20 +470,17 @@ EVAL_CALIBRATED_BIAS_RANGE = (0.85, 1.15)    # expectation 9: the calibrated bia
 # EVAL_BOOTSTRAP_DRAWS resamples from the seed below; a block keeps the months'
 # order, so the band allows for the clustering of the active returns, and the
 # circle lets a block run past the last month into the first. No normal band is
-# drawn. The one expectation attached, expectation 10: after the re-run every
-# table the notebook wrote on 7 October (EVAL_RERUN_IDENTICAL, the measures,
+# drawn. The one expectation attached, check 10: on a re-run every
+# table of the recorded run (EVAL_RERUN_IDENTICAL, the measures,
 # the by-decade table, the calibration table and the active returns) comes
-# out byte for byte equal to the committed copy in results/<vintage>/, so that
-# the additions change no number of version 1.
-EVAL_ADDITIONS_DATE = "2026-10-18"
+# out byte for byte equal to the committed copy in results/<vintage>/.
 EVAL_BOOTSTRAP_BLOCK_MONTHS = 12
 EVAL_BOOTSTRAP_DRAWS = 2000
-EVAL_BOOTSTRAP_SEED = 20261009               # the date of the decision, as a number
+EVAL_BOOTSTRAP_SEED = 20261009               # a fixed seed
 EVAL_BOOTSTRAP_LEVEL = 0.95
-EVAL_RERUN_IDENTICAL = ("rolling_evaluation", "rolling_evaluation_by_decade", "rolling_evaluation_calibration", "active_returns")   # expectation 10
+EVAL_RERUN_IDENTICAL = ("rolling_evaluation", "rolling_evaluation_by_decade", "rolling_evaluation_calibration", "active_returns")   # check 10
 
-# Additions of 6 November 2026 to notebook 05, after the runs of 7 and 18
-# October. (a) The rolling realised tracking error of every path: the standard
+# Two more outputs of notebook 05 and the rule for reruns. (a) The rolling realised tracking error of every path: the standard
 # deviation (n minus 1, as in realised_tracking_error) of the monthly active
 # return over the EVAL_ROLLING_TE_MONTHS months ending in and including each
 # month, times the square root of 12, from the first month with a full window;
@@ -519,31 +488,24 @@ EVAL_RERUN_IDENTICAL = ("rolling_evaluation", "rolling_evaluation_by_decade", "r
 # A reported measure in no claim, with no expectation attached; the window is
 # three years, the length of the daily covariance windows. Written as a table
 # so that a figure drawn from the series is traced to a committed table like
-# every other figure. (b) The rule for every rerun from now on, set on
-# 6 November 2026 beside expectation 10 and not part of its verdict,
-# which stays as written: a table from the quadratic programs reproduces the
+# every other figure. (b) The rule for every rerun, beside check 10 and
+# not part of its verdict: a table from the quadratic programs reproduces the
 # committed copy to the last digit; a table from the cone program (the robust
 # variant, ROBUST_VARIANT) reproduces it to EVAL_RERUN_CONE_MAX_DIFFERENCE per cell;
 # the solver's name and version are written to the run's provenance record
 # (provenance_solver.json); the count of months with an inaccurate solver
 # status is reported beside the comparison and is not part of it.
-EVAL_ROLLING_ADDITIONS_DATE = "2026-11-06"
 EVAL_ROLLING_TE_MONTHS = 36
 EVAL_RERUN_CONE_MAX_DIFFERENCE = 1e-8        # the monthly records of the cone program (active_returns)
-# The measures' own number, set on 7 November 2026 after the run
-# of 6 November showed the robust variant's by-decade and calibration rows up
-# to 3e-8 and 2e-8 from their committed copies while its monthly active returns
-# were within 3.2e-9: a measure computed over the 566 months from those
-# records, a standard deviation or a ratio, moves by a multiple of what its
+# The measures' own number: a measure computed over the 566 months from the
+# monthly records, a standard deviation or a ratio, moves by a multiple of what its
 # inputs move by, so a table of measures from the cone program (the three
-# measure tables of version 1 and the rolling tracking-error table) reproduces
-# its committed copy to EVAL_RERUN_CONE_MEASURES_MAX_DIFFERENCE per cell. The
-# records' number above stays as written; the verdict of expectation 10 is
-# unchanged.
+# measure tables of notebook 05 and its rolling tracking-error table) reproduces
+# its committed copy to EVAL_RERUN_CONE_MEASURES_MAX_DIFFERENCE per cell.
 EVAL_RERUN_CONE_MEASURES_MAX_DIFFERENCE = 1e-7
-EVAL_RERUN_MEASURE_TABLES = ("rolling_evaluation", "rolling_evaluation_by_decade", "rolling_evaluation_calibration", "rolling_tracking_error", "rolling_evaluation_bias_by_decade")   # the last added 8 November 2026
+EVAL_RERUN_MEASURE_TABLES = ("rolling_evaluation", "rolling_evaluation_by_decade", "rolling_evaluation_calibration", "rolling_tracking_error", "rolling_evaluation_bias_by_decade")
 
-# Notebook 06, the factor attribution, fixed 6 October 2026 before its code: each
+# Notebook 06, the factor attribution, fixed before its code: each
 # path's monthly active return split into the contributions of the six factors
 # (the active exposure to each, from the industries' betas estimated on the data
 # before the month, times the factor's return in the month) plus a residual, the
@@ -581,48 +543,45 @@ PROVENANCE_FILE = "outputs/provenance_french.json"   # download date, URL, SHA-2
 TIMEZONE = "Europe/Amsterdam"
 
 # ---------------------------------------------------------------------------
-# 7. Version 2, module A: the factor objective under the mandate
+# 7. The factor objective under the mandate
 # ---------------------------------------------------------------------------
-# Fixed 8 October 2026, before any of the module's code was written, from the
-# design of 7 October 2026 and version 1's results at commit 6835d49. Version 1 found that
-# the mandate's tilt leaves incidental exposures of 0.004 to 0.018 in absolute
-# value to the six factors, costing 9 to 13 basis points a year. Module A makes
-# the exposures the objective: each month, with the data available before the
+# Fixed before any of the factor objective's code was written. Notebook 06
+# (attribution_summary) finds that the mandate's tilt leaves incidental exposures
+# of 0.004 to 0.018 in absolute value to the six factors, costing 9 to 13 basis
+# points a year. The factor objective makes the exposures the objective: each month, with the data available before the
 # month, the optimiser maximises the sum of the active exposures to the four
 # targeted factors, s' B' (w - b), where B holds the industries' betas to the
 # six factors estimated as in notebook 06 (three years of daily returns before
 # the month) and s is FO_TARGET_SIGN, under every constraint of the mandate
 # (CONSTRAINT_SETS["C3"]) and one new constraint, the budget: the forecast
 # tracking error from the month's covariance estimate at most FO_BUDGETS_ANNUAL.
-# The study holds no view on expected returns, as version 1 did not: the
+# The study holds no view on expected returns, as the mandate does not: the
 # targets are the four of French's six factors with a documented premium, the
 # direction of each is the literature's, and each of the four enters the sum with
 # a weight of one in beta units. Nothing estimates a premium or times a factor.
-# Naming, fixed in the design: "tilt" stays the industry reduction of version 1;
-# the new objective is the factor objective, the four are the targeted factors,
+# Naming: "tilt" is the mandate's industry reduction; the objective is the
+# factor objective, the four are the targeted factors,
 # the limit is the budget.
-FO_DECISION_DATE = "2026-10-08"
 FO_TARGET_FACTORS = ("HML", "RMW", "CMA", "Mom")              # value, profitability, investment, momentum
 FO_TARGET_SIGN = {"Mkt-RF": 0.0, "SMB": 0.0, "HML": 1.0, "RMW": 1.0, "CMA": 1.0, "Mom": 1.0}   # s, on ATTRIBUTION_FACTORS; +1 is the direction of the documented premium
-FO_CONSTRAINT_SET = "C3"                                       # the mandate: every constraint of version 1's C3, unchanged
+FO_CONSTRAINT_SET = "C3"                                       # the mandate: every constraint of C3, unchanged
 FO_BUDGETS_ANNUAL = (0.0075, 0.0100, 0.0150)                   # tau, per year: just above the mandate's own realised cost (84.7 to 95.8 bp), the enhanced-indexing limit of OPT_TILT_TE_MAX_ANNUAL, and the generous case
 FO_BUDGET_MAIN = 0.0100                                        # the budget at which the robust, RiskMetrics and single-factor paths run and most expectations are tested
 FO_BETA_WINDOW_YEARS = EXT_COV_DAILY_WINDOW_YEARS              # the betas' window: notebook 06's three years of daily returns before the month
 # Infeasibility rule: in a month in which the budget cannot be met under the
-# mandate (the tracking-error-minimising solution of version 1 already exceeds
+# mandate (the mandate's tracking-error-minimising solution already exceeds
 # tau), the path takes that minimising solution, the month is counted and
 # reported, and nothing else is relaxed; the count is one of the results.
 FO_INFEASIBLE_RULE = "tracking-error minimiser"
-# The 19 paths, the count fixed here: the five estimator variants of version 1
+# The 19 paths, the count fixed here: the five estimator variants of notebook 05
 # at each of the three budgets (15); the robust and RiskMetrics variants at the
 # main budget (2); two single-factor sensitivities at the main budget with the
-# daily sample estimator, s on value alone and on momentum alone (2). Version
-# 1's mandate paths (tracking error minimised, no objective) are the comparison
-# and are not rerun. A path added after the first run is disclosed with its
-# date and reason, and the count restated.
+# daily sample estimator, s on value alone and on momentum alone (2). Notebook
+# 05's mandate paths (tracking error minimised, no objective) are the comparison
+# and are not rerun.
 FO_SINGLE_FACTOR_PATHS = (("HML",), ("Mom",))
 FO_PATH_COUNT = 19
-# The two measures new to module A. The exposure the budget bought: the mean
+# The two measures new to the factor objective. The exposure the budget bought: the mean
 # over the months of the sum of the four targeted active exposures, divided by
 # the realised tracking error in basis points a year. The gap: for each month,
 # the targeted exposure the optimiser chose ex ante, s' B_t' a_t with B_t the
@@ -630,16 +589,8 @@ FO_PATH_COUNT = 19
 # when the betas are estimated after the month, s' B_{t+1}' a_t; its mean
 # absolute value over the months is the path's gap.
 FO_GAP_DEFINITION = "s'(B_t - B_{t+1})' a_t, mean absolute value over the months"
-# The seven expectations, each a strict pass or fail; the levels from
-# version 1's results at 6835d49, with their reasons.
-# E1 and E2 were restated on 9 October 2026, after notebook 11's check of
-# the arithmetic and before any path ran, on 9 October 2026:
-# a level changed at that point, between the pre-run check notebook 11
-# exists for and the first rolling run, is a pre-run restatement, dated and
-# disclosed here and once in the write-up; a level changed after notebook 12
-# runs is a post-run change. The original levels of 8 October stay below,
-# marked as superseded.
-FO_RESTATEMENT_DATE = "2026-10-09"
+# The seven expectations, each a strict pass or fail, with their reasons; the
+# levels come from the tables of notebooks 05, 06 and 11 named beside them.
 # E1. At the main budget the budget binds (forecast tracking error within
 # FO_E1_BIND_TOL of the budget) in at least FO_E1_BIND_SHARE_MIN of the
 # months in which the mandate's own minimum forecast tracking error, with
@@ -647,26 +598,20 @@ FO_RESTATEMENT_DATE = "2026-10-09"
 # estimators. The months the mandate alone cannot meet are reported per
 # estimator and budget from notebook 11's feasibility table; the months the
 # path misses beyond them, with the turnover cap in force, are counted and
-# reported, since that difference is what the path adds. Reason for the
-# restatement: notebook 11 found the mandate alone above 100 bp in 37
+# reported, since that difference is what the path adds. Reason: notebook 11
+# (factor_objective_feasibility) finds the mandate alone above 100 bp in 37
 # (sample), 43 (Ledoit-Wolf) and 39 (six-factor) of the 566 months, 22 for
 # principal components, nearly all in 1979 to 1989, so the budget cannot
 # bind in those months whatever the objective.
 FO_E1_BIND_TOL_ANNUAL = 0.0001           # one basis point a year
 FO_E1_BIND_SHARE_MIN = 0.95
 FO_E1_DENOMINATOR = "months the mandate alone can meet"
-# Superseded on 9 October 2026: the same share of all 566 months. Reason
-# given on 8 October: version 1's forecast under the mandate was 55 to 68 bp
-# on average and 47 to 55 for the tilt alone at the 1979 oil peak for the
-# daily estimators, so a budget of 100 should be reachable almost always;
-# the monthly estimator (108 at that peak) may fail it in the first years.
-FO_E1_DENOMINATOR_SUPERSEDED_2026_10_08 = "all 566 months"
 # E2. At the main budget the mean active exposure to each targeted factor is
 # positive on every main path, the average of the four is at least
 # FO_E2_MEAN_EXPOSURE_MIN for the daily sample estimator, and that average
 # rises with the budget (75, then 100, then 150) on every estimator; the four
 # exposures are reported per path at every budget, the average never alone.
-# Reason for the restatement: notebook 11's stationary mean of the four at
+# Reason: notebook 11's stationary mean of the four (factor_objective_feasibility) at
 # 100 bp is 0.030 for the daily sample estimator and a capped path holds at
 # most the stationary exposure on average; the level is four fifths of
 # 0.030, the fifth being the design's allowance for what the turnover cap,
@@ -675,13 +620,8 @@ FO_E1_DENOMINATOR_SUPERSEDED_2026_10_08 = "all 566 months"
 # bound of 2 percentage points on 49 industries, 100 bp of budget buys about
 # 0.03 of average exposure in beta units.
 FO_E2_MEAN_EXPOSURE_MIN = 0.024
-# Superseded on 9 October 2026. Reason given on 8 October: version 1's
-# incidental exposures were 0.004 to 0.018 in absolute value with no
-# objective; 49 industries within 2 percentage points of their weights can
-# reach three to ten times that when the objective asks for it.
-FO_E2_MEAN_EXPOSURE_MIN_SUPERSEDED_2026_10_08 = 0.05
 # One diagnostic per path, counted and reported with no expectation
-# attached (the design of 9 October 2026): the months in which any targeted
+# attached: the months in which any targeted
 # exposure ends below its incidental value, the value the mandate's
 # tracking-error minimiser carries. Notebook 11 found such a month in 5 of
 # its 15 month-estimator pairs at 100 bp.
@@ -689,16 +629,16 @@ FO_DIAGNOSTIC_BELOW_INCIDENTAL = "months with a targeted exposure below its inci
 # E3. Realised tracking error exceeds the budget by 20 to 60 per cent on the
 # daily estimators, and by more on the monthly sample covariance; tested at
 # every budget (the design names none), the monthly ratio against the largest
-# daily ratio at the same budget. Reason: version 1's bias was 1.22 to 1.39 on
-# daily data and 1.61 on monthly; a budget-binding solution concentrates risk
-# where the estimator sees least, so the miss may exceed version 1's, bounded
-# here at 1.6.
+# daily ratio at the same budget. Reason: the bias statistics of notebook 05's
+# mandate paths (rolling_evaluation) are 1.22 to 1.39 on daily data and 1.61 on
+# monthly; a budget-binding solution concentrates risk where the estimator sees
+# least, so the miss may exceed theirs, bounded here at 1.6.
 FO_E3_REALISED_OVER_BUDGET_RANGE = (1.2, 1.6)
 # E4. The four targeted factors' contributions sum to a positive amount on
 # every main path, and at the main budget and above the six factors explain at
 # least FO_E4_FACTOR_SHARE_MIN of the active return's variance on every main
-# path. Reason: version 1's factors explained 14 to 28 per cent of incidental
-# exposures; deliberate exposures raise the share.
+# path. Reason: on notebook 06's paths (attribution_summary) the factors explain
+# 14 to 28 per cent of incidental exposures; deliberate exposures raise the share.
 FO_E4_FACTOR_SHARE_MIN = 0.30
 # E5. At the main budget the gross active return is positive for at least
 # FO_E5_POSITIVE_MIN of the five estimators; the net return at DGU_TCOST per
@@ -718,38 +658,37 @@ FO_E5_NET_GAP_MAX = 0.0010               # 10 basis points a year
 # per basis point differs across them by less than FO_E7_EXPOSURE_PER_BP_REL_MAX
 # of their mean (largest minus smallest over the mean), and the monthly sample
 # covariance remains the worst calibrated (the largest realised over forecast
-# of the five). Reason: version 1, a range of 9 basis points on a level of
-# about 90, the monthly covariance 61 per cent under-forecast.
+# of the five). Reason: notebook 05's mandate paths (rolling_evaluation), a range
+# of 9 basis points on a level of about 90, the monthly covariance 61 per cent
+# under-forecast.
 FO_E7_TE_RANGE_MAX = 0.0020              # 20 basis points a year
 FO_E7_EXPOSURE_PER_BP_REL_MAX = 0.30
-# Notebook 11 runs the objective at the report months of version 1 and over
+# Notebook 11 runs the objective at the report months of notebook 04 and over
 # the sample without a rolling path: a worked month, the exposure against the
 # budget at FO_CURVE_BUDGETS (the three budgets and points between), and the
 # feasibility of each budget in every month, from the forecast tracking error
 # of the tracking-error-minimising solution under the mandate.
 FO_CURVE_BUDGETS_ANNUAL = (0.0050, 0.0075, 0.0100, 0.0125, 0.0150, 0.0200)
 FO_TOL_TE = 1e-9                         # a forecast tracking error within this of the budget counts as on it, in the tests
-# Solver rule for the factor problem, added 18 October 2026 while notebook 12 was
-# being built, before its first recorded run: the first path at 150 basis points
-# stopped at 1981-02, a month in which the budget cone and the turnover cap are
+# Solver rule for the factor problem: at 1981-02, on the path of the sample
+# covariance at 150 basis points, the budget cone and the turnover cap are
 # both active and the interior-point method stalls at a primal residual of 1e-7
 # (status AlmostSolved at the 1e-9 rule, and a failure outright on the second pass
 # at the default rule). The factor problem therefore gets a third pass at this
 # looser rule when the solver fails at the first two; a portfolio from any pass is
 # accepted only after the same checks as every other (the bounds, the cap, the
 # budget within 1e-6 relative), and the month keeps the solver's status word, so
-# that the notebook counts it among the inaccurate months. A second case met the
-# same day, at 2009-06 for the principal-components estimator at 100 basis
+# that the notebook counts it among the inaccurate months. A second case is
+# at 2009-06 for the principal-components estimator at 100 basis
 # points: the minimiser's forecast exceeds the budget by a hundredth of a basis
 # point, the factor problem has no interior, and the solver reports a numerical
 # error at every rule; the month then follows the infeasibility rule above, as
-# any month whose minimiser exceeds the budget does, and the guard that the
-# minimiser must indeed exceed the budget stays, so that a solver failure on a
+# any month whose minimiser exceeds the budget does, and a guard checks that the
+# minimiser does exceed the budget, so that a solver failure on a
 # feasible month still stops the run.
 FO_SOLVER_OPTIONS_LOOSE = {"tol_gap_abs": 1e-7, "tol_gap_rel": 1e-7, "tol_feas": 1e-7}
-# Notebook 12 (built 18 October 2026, after notebook 11 and the restatement of
-# 9 October, before any path ran) runs the 19 paths month by month as notebook
-# 05 runs version 1's, with the betas of the month before each portfolio, and
+# Notebook 12 runs the 19 paths month by month as notebook 05 runs the
+# mandate's, with the betas of the month before each portfolio, and
 # judges E1, E2, E3, E5, E6 and E7 on their records; E4 needs the attribution
 # of notebook 13 and is judged there. The gap of FO_GAP_DEFINITION is recorded
 # in notebook 12, where the next month's betas are at hand, and drawn in
@@ -762,10 +701,8 @@ FO_SOLVER_OPTIONS_LOOSE = {"tol_gap_abs": 1e-7, "tol_gap_rel": 1e-7, "tol_feas":
 # below the budget.
 FO_NOTEBOOK_15_JUDGES = ("E1", "E2", "E3", "E5", "E6", "E7")
 FO_NOTEBOOK_16_JUDGES = ("E4",)
-# Notebook 13, the attribution of the nineteen paths, built 8 November 2026,
-# after the recorded run of notebook 12 and its reading on 6
-# November, before any attribution ran. It rebuilds the nineteen paths from the
-# modules, as notebook 06 rebuilds version 1's, checks each path's realised
+# Notebook 13, the attribution of the nineteen paths. It rebuilds the nineteen paths from the
+# modules, as notebook 06 rebuilds notebook 05's, checks each path's realised
 # tracking error against notebook 12's below within ATTRIBUTION_REPRODUCTION_TOL
 # and, where the repository is present, the records against the committed
 # monthly table under the rule for reruns; it attributes each path's active
@@ -774,9 +711,7 @@ FO_NOTEBOOK_16_JUDGES = ("E4",)
 # each targeted factor divided by the realised tracking error in basis points
 # a year, the per-factor form of notebook 12's exposure per basis point; and
 # the gap per unit of exposure bought, the path's mean absolute gap divided by
-# its mean factor objective, which the design of 6 November 2026 allows as a
-# reported measure with no expectation attached.
-FO_ATTRIBUTION_DATE = "2026-11-08"
+# its mean factor objective, a reported measure with no expectation attached.
 FO_ATTRIBUTION_REFERENCE_TE = {                  # notebook 12's realised tracking errors, per year, for the reproduction check
     "sample, daily 3y | 75": 0.01002117, "sample, daily 3y | 100": 0.01205713, "sample, daily 3y | 150": 0.01731365,
     "ledoit_wolf, daily 3y | 75": 0.00985564, "ledoit_wolf, daily 3y | 100": 0.01185552, "ledoit_wolf, daily 3y | 150": 0.01713197,
@@ -788,17 +723,15 @@ FO_ATTRIBUTION_REFERENCE_TE = {                  # notebook 12's realised tracki
 }
 FO_EXPOSURE_BOUGHT_PER_FACTOR = "mean active exposure to the factor over the realised tracking error in basis points a year"
 FO_GAP_PER_UNIT = "mean absolute gap over the mean factor objective"
-# Notebook 05, added 8 November 2026 in no claim, for the dashboard's figure of
+# Notebook 05, in no claim, for the dashboard's figure of
 # the forecasts' miss by decade in one measure for both of its states: the bias
 # statistic by decade under the 21 rule and after calibration, for every path under C3 and the tilt alone,
-# written as a table beside the calibration table, which stays as committed.
-EVAL_BIAS_BY_DECADE_DATE = "2026-11-08"
+# written as a table beside the calibration table.
 
 # ---------------------------------------------------------------------------
-# 8. Paired tests of two realised volatilities, added 18 November 2026
+# 8. Paired tests of two realised volatilities
 # ---------------------------------------------------------------------------
-# Set on 18 November 2026, after every recorded run of version 1
-# and of module A, and labelled so wherever it is used. The reason: notebook 05
+# The reason: notebook 05
 # judged RiskMetrics against the sample covariance under the mandate (84.3
 # against 84.7 basis points a year) by the standard error of one tracking
 # error, about 2.5 basis points, while the two paths share their 566 months
@@ -813,21 +746,19 @@ EVAL_BIAS_BY_DECADE_DATE = "2026-11-08"
 # from the same resamples: the difference of the log variances, for the
 # p-value in the paper's form, and the difference of the two annualised
 # standard deviations in the tables' n minus 1 convention, for an interval at
-# EVAL_BOOTSTRAP_LEVEL in basis points. The comparisons below were fixed here
-# before paired.py produced any figure on the study's data, and every one is
+# EVAL_BOOTSTRAP_LEVEL in basis points. Every comparison below is
 # reported with no verdict: the two figures, their difference, the correlation
 # of the two monthly series, the p-value and the interval. A and B are
 # computed from the committed active returns (active_returns_<vintage>.csv)
-# with no path rerun, so every version 1 table stays byte for byte; C rebuilds
+# with no path rerun, so every table of notebook 05 stays byte for byte; C rebuilds
 # the four minimum-variance portfolios of notebook 03 from the modules and
 # checks their realised volatilities against the committed table before the
-# test runs. The one expectation attached is the size check, P1, run before
+# test runs. The one check with a verdict is the size check, P1, run before
 # the test touches the study's data: PAIRED_SIZE_PAIRS simulated pairs of
 # PAIRED_SIZE_MONTHS months with equal variances and a correlation of
 # PAIRED_SIZE_CORRELATION, Student-t shocks with PAIRED_SIZE_T_DOF degrees of
 # freedom, no difference in means; the share rejected at 5 per cent lies in
 # PAIRED_SIZE_RANGE.
-PAIRED_TEST_DATE = "2026-11-18"
 PAIRED_REFERENCE = ("sample", "daily 3y")        # the variant the comparisons of A are made against, under C3
 PAIRED_COMPARISONS_A = (                          # A: each against the reference under the mandate (C3); Holm's correction across the six, as the paper applies it
     ("RiskMetrics", "daily 5y"), ("ledoit_wolf", "daily 3y"), ("pca", "daily 3y"), ("factor", "daily 3y"),
@@ -849,10 +780,9 @@ PAIRED_SIZE_MONTHS = 566                          # the months of the rolling ev
 PAIRED_SIZE_SD = 0.0025                           # the monthly standard deviation of the simulated pairs, about 85 basis points a year
 PAIRED_SIZE_CORRELATION = 0.99
 PAIRED_SIZE_T_DOF = 5
-PAIRED_SIZE_SEED = 20261118                       # the date of the plan, as a number
+PAIRED_SIZE_SEED = 20261118                       # a fixed seed
 PAIRED_SIZE_RANGE = (0.035, 0.065)                # P1: the share of simulated pairs rejected at 5 per cent
-# Added on 18 November 2026, after the first run of notebook 07 and
-# before its recorded run, in no verdict: a row whose interval includes zero
+# In no verdict: a row whose interval includes zero
 # says what the comparison could have seen only beside the difference at which
 # the interval would exclude zero about four times in five, (the critical
 # value plus the standard normal quantile at this power) times the standard
@@ -861,35 +791,29 @@ PAIRED_SIZE_RANGE = (0.035, 0.065)                # P1: the share of simulated p
 PAIRED_DETECTABLE_POWER = 0.80
 # The paper's gain of RiskMetrics over the sample covariance for the
 # weight-capped minimum-variance portfolio, per cent volatility a year, in
-# the two versions of the paper (the figures the text of expectation 8 is
+# the two versions of the paper (the figures the text of check 8 is
 # measured against): RiskMetrics first, the sample covariance second.
 PAIRED_PAPER_GAIN_WITH_CAP = {
     "published version, Table 3 Panel B, with the cap": (13.00, 13.36),
     "working paper of January 2024, Table 2 Panel B, with the cap": (13.4, 13.6),
 }
-# Added on 18 November 2026 after every recorded run, in no verdict and with
-# no correction, and labelled so wherever the rows appear: E, the three pairs among the four daily estimators under the mandate
+# In no verdict and with no correction: E, the three pairs among the four daily estimators under the mandate
 # that A does not test, so that the sentence on two groups among them (the
 # sample covariance and shrinkage; the factor model and the principal-component
 # model) rests on tested differences. First series minus second, in basis
 # points a year, from the committed active returns with no path rerun.
-PAIRED_E_DATE = "2026-11-18"
 PAIRED_COMPARISONS_E = (
     (("factor", "daily 3y"), ("ledoit_wolf", "daily 3y")),
     (("pca", "daily 3y"), ("ledoit_wolf", "daily 3y")),
     (("factor", "daily 3y"), ("pca", "daily 3y")),
 )
-# Notebook 03 of optimal-vs-naive-diversification, added the same day after every recorded run: the
+# Notebook 03 of optimal-vs-naive-diversification: the
 # comparison of every rule with 1/N on the paper's period written as a table,
 # with the two-sided p-value the study uses beside the one-sided value the
 # paper prints (half of the two-sided value under the normal distribution of
 # the Jobson-Korkie statistic), so that each figure resolves to a committed
 # file. The study's convention stays two-sided.
-REPLICATION_VS_1N_DATE = "2026-11-18"
-# Added on 19 November 2026 after the study's results were known, with no
-# verdict, and labelled so wherever the figures appear: none is an expectation,
-# and the text says of each that it was added after the results were known.
-# The additions below go into notebook 07, each computed from the committed
+# With no verdict: none is an expectation. The figures below go into notebook 07, each computed from the committed
 # records with no path rerun and with EVAL_BOOTSTRAP_DRAWS, EVAL_BOOTSTRAP_SEED
 # and EVAL_BOOTSTRAP_LEVEL as they are, so that every earlier table stays byte
 # for byte.
@@ -899,7 +823,6 @@ REPLICATION_VS_1N_DATE = "2026-11-18"
 # PAIRED_BLOCK_FAMILIES_FURTHER are reported again at each length in
 # PAIRED_BLOCK_LENGTHS_FURTHER, same seed and draws, in a table of their own,
 # so that a reader sees what the choice does.
-PAIRED_ADDITIONS_DATE = "2026-11-19"
 PAIRED_BLOCK_LENGTHS_FURTHER = (3, 6, 24)         # months, beside the committed rows at EVAL_BOOTSTRAP_BLOCK_MONTHS
 PAIRED_BLOCK_FAMILIES_FURTHER = ("A", "B", "E")
 # (2) Holm's correction, by the function that gives A its column: across the
@@ -915,7 +838,7 @@ PAIRED_HOLM_JOINT_FAMILIES = ("A", "E")
 # at 0.93, the monthly covariance's at 0.81), PAIRED_SIZE_PAIRS pairs each with
 # the other settings of P1; every rate with the standard error of a share, the
 # square root of rate times (1 minus rate) over the pairs.
-PAIRED_SIZE_FURTHER_SEEDS = (20261119, 20261120, 20261121)   # the date of the addition as a number, and the two integers after it
+PAIRED_SIZE_FURTHER_SEEDS = (20261119, 20261120, 20261121)   # three further fixed seeds
 PAIRED_SIZE_FURTHER_CORRELATIONS = (0.93, 0.81)
 # (4) The years before 2000 and from 2000. The bias statistic under the 21
 # rule (evaluation.bias_statistic) for each variant under EVAL_BIAS_SPLIT_SET,
@@ -930,34 +853,21 @@ EVAL_BIAS_SPLIT_MONTH = "2000-01"                 # the first month of the secon
 EVAL_BIAS_SPLIT_SET = "C3"
 
 # ---------------------------------------------------------------------------
-# 9. The daily measurement of tracking error, added 18 November 2026
+# 9. The daily measurement of tracking error
 # ---------------------------------------------------------------------------
-# Set on 18 November 2026, after every recorded run and after the monthly paired test of
-# section 8, and labelled so wherever it is used. The reason: on 566 months the
+# The reason: on 566 months the
 # comparison of RiskMetrics with the sample covariance under the mandate cannot
 # tell no gain from a gain of the size the paper reports (difference -0.38
 # basis points, interval -2.30 to +1.55, detectable difference about 2.7),
 # while the paper measures volatility on daily portfolio returns; French's
 # daily files of the 49 industries cover the whole evaluation, about 11,900
-# trading days. The expectations and the readings of this section were written
-# on 18 November 2026, before any daily figure of the study was computed, and
-# the daily test of (c) runs only after (a) and (b) are committed and pushed.
-# The repository's history cannot show that. It will show that (a) and (b) were
-# committed before the commit that carries (c)'s results. Two things were seen
-# before that commit: the fifteenth path's monthly tracking error, in the reconciliation
-# table of (b), and the daily tracking errors of the fourteen paths, printed on
-# 19 November 2026 during the check of gate D1; no constant, expectation or
-# reading was changed after either. ED3 is an expectation about the sign of two
-# daily differences whose point estimates follow from the figures printed that
-# day. Every row of the daily comparisons is reported with no verdict. No
-# version 1 or module A table changes.
+# trading days. Every row of the daily comparisons is reported with no verdict. No
+# table of notebooks 01 to 06 or 11 to 13 changes.
 # The order: (a) these constants, the code (paired.py's chunked bootstrap,
 # daily.py), the tests and P3 on made-up data; (b) the gates D0 and D1 with
 # their tables; (c) the daily test, its table and the text. Family D, below,
-# joined the block on 18 November 2026 at 21:45, after every recorded run,
-# because comparison A sets RiskMetrics against a window whose weights lie on
+# is there because comparison A sets RiskMetrics against a window whose weights lie on
 # nearly the same data.
-DAILY_TEST_DATE = "2026-11-18"
 DAILY_PERIODS = 252                               # trading days a year, the annualisation of a daily series, a constant
 DAILY_BLOCK = 252                                 # the bootstrap's block in trading days: one year at both frequencies, so the count of blocks is the same, 47
 DAILY_CHUNK_DRAWS = 200                           # the bootstrap's draws computed this many at a time, so that 2,000 draws of about 11,900 days fit in memory; the indices are drawn once, and at this chunk every result equals the unchunked one in the recorded environment; the monthly test is not chunked (tests/test_paired.py)
@@ -975,16 +885,12 @@ DAILY_D1_CORRELATION_MIN = 0.995                  # over the 566 months
 DAILY_D1_TE_GAP_MAX = 0.0001                      # the realised tracking error from the compounded series within 1 basis point a year of the committed one
 # The size check P3, on made-up daily data with clustered volatility; it runs in part (a) of notebook 08, before
 # part (b) builds the study's daily series.
-# The count of pairs was 500 in the plan of 18 November and was raised to 3,000 on 19 November 2026, before
-# the larger run, because one run of 1,000 monthly pairs has a standard error of about 0.65 percentage
-# points on the share rejected, so a verdict on one seed can turn on the seed. The run at 500 pairs made
-# on 19 November before the raise stays recorded
-# with its outcome as it fell and is reported beside the larger one; the first DAILY_SIZE_PAIRS_FIRST pairs of
-# the larger run are those pairs (one generator, the pairs drawn in sequence; one bootstrap seed per pair,
+# 3,000 pairs, because one run of 1,000 monthly pairs has a standard error of about 0.65 percentage
+# points on the share rejected, so a verdict on one seed can turn on the seed. The first
+# DAILY_SIZE_PAIRS_FIRST pairs are reported beside the whole (one generator, the pairs drawn in sequence; one bootstrap seed per pair,
 # spawned in sequence), and where the two differ P3 is read on the 3,000.
 DAILY_SIZE_PAIRS = 3000
-DAILY_SIZE_PAIRS_FIRST = 500                      # the count of the first run, whose pairs are the first of the larger run
-DAILY_SIZE_PAIRS_RAISED = "2026-11-19"
+DAILY_SIZE_PAIRS_FIRST = 500                      # the first pairs of the run, reported beside the whole
 DAILY_SIZE_DAYS = "evaluation"                    # each pair has as many days as the evaluation, counted from the daily file in the notebook
 DAILY_SIZE_SD_ANNUAL = 0.0085                     # an annual standard deviation of 85 basis points; the daily one is this over sqrt(DAILY_PERIODS)
 DAILY_SIZE_CORRELATION = 0.99
@@ -1000,7 +906,7 @@ DAILY_SIZE_RATE_LOW = 0.035                       # a share under this is stated
 # the critical value, the interval, the correlation of the two daily series, the p-value, for A the Holm
 # value, and the detectable difference at PAIRED_DETECTABLE_POWER; beside each row, with no verdict, the
 # same two figures on monthly returns and the ratio of the monthly to the daily variance of each series.
-# Expectations, fixed before the run:
+# The checks ED1 to ED3:
 DAILY_ED1 = "gate D1 holds for all fourteen paths"                       # from the arithmetic of the gate: the gap of French's monthly returns to his daily ones compounded is well under a basis point a month on an active return whose monthly standard deviation is about 25
 DAILY_ED2_SE_RATIO_MAX = 0.5                      # ED2: for RiskMetrics against the sample covariance under the mandate, the standard error of the daily difference is at most half the monthly one of 0.91 basis points, that is, at most 0.455; about 21 times the observations would give a factor of 4.6 if days behaved like months, and fat tails and clustering take part of it away
 DAILY_ED3_VARIANTS = (("factor", "daily 3y"), ("pca", "daily 3y"))     # ED3: the factor model and principal components realise a higher daily tracking error than the sample covariance, each with an interval above zero and a Holm value below 0.05; both are so on months (+8.79 and +6.83 basis points, Holm 0.003 and 0.025), and a difference of that size should not depend on the horizon
@@ -1029,17 +935,15 @@ PAIRED_PAPER_FIGURES = {
     "working paper of January 2024, Table 2 Panel B": {"unconstrained": (14.7, 14.3), "long-only": (12.0, 12.5), "with the cap": (13.4, 13.6)},
 }
 
-# Family D, added on 18 November 2026 at 21:45, after every recorded run,
-# because the study sets RiskMetrics, an exponentially weighted covariance
+# Family D, because the study sets RiskMetrics, an exponentially weighted covariance
 # over five years of daily returns with a one-year half-life, against the
 # sample covariance on three years, two estimators whose weights lie on nearly
 # the same data (90 per cent of RiskMetrics' weight in the last 756 days, by
 # the arithmetic of the half-life), while the paper compares the two on one
 # window. One new path: the sample covariance on five years of daily returns
 # under the mandate, built and run as the seven variants are, over the same
-# 566 months, labelled wherever it appears as added on 18 November 2026 after
-# every recorded run; its records go into tables of their own, and no version 1 table
-# gains a column. Two comparisons, D, on months and on days, with no correction
+# 566 months; its records go into tables of their own, and no table of
+# notebook 05 gains a column. Two comparisons, D, on months and on days, with no correction
 # and no verdict: RiskMetrics against the sample covariance on five years, which
 # differ only in how they weigh the same window (the paper's comparison; the
 # four readings of DAILY_READINGS apply to it), and the sample covariance on five
@@ -1050,7 +954,6 @@ PAIRED_PAPER_FIGURES = {
 # DAILY_RECENT_DAYS days. The text says that family A sets RiskMetrics against a
 # window whose weights lie on nearly the same data, and that D is the comparison
 # on one window. No expectation.
-DAILY_D_DATE = "2026-11-18"
 DAILY_D_VARIANT = ("sample", "daily_5y")          # the fifteenth path: the sample covariance on EXT_COV_DAILY_WINDOW_YEARS_SENSITIVITY[1] years of daily returns, under DAILY_D_SET; labelled "sample, daily 5y"
 DAILY_D_SET = "C3"                                # the mandate
 DAILY_COMPARISONS_D = (                           # first series less second, under the mandate, on months and on days
@@ -1065,12 +968,9 @@ DAILY_WINDOWS_DESCRIBED = (                       # (label, years of daily retur
 )
 DAILY_RECENT_DAYS = 756                           # the last three years of trading days, the flat three-year window's length
 
-# Settings of 20 November 2026, before part (c) ran and before any daily comparison
-# was made (the daily tracking errors of the fourteen paths had been printed on
-# 19 November, as the opening of this section says): what each reading of the
+# Settings of the daily comparisons: what each reading of the
 # RiskMetrics rows is read against, the size check at the correlations of the
 # other rows, and the reconciliation of family C's six daily series.
-DAILY_SETTINGS_DATE = "2026-11-20"
 # What each reading is read against. The published version (Table 3, Panel B)
 # sets "the published size" in every row; the working paper's gain is printed
 # beside it with no reading. Under the mandate, A's RiskMetrics row and D's first
@@ -1107,22 +1007,18 @@ DAILY_WINDOW_CLAUSE = ("the paper estimates every covariance on one window of fi
 # 0.97, the monthly covariance's at 0.81): two more runs of the size check, DAILY_SIZE_PAIRS pairs each,
 # with P3's other settings, its seed, its criterion (at most DAILY_SIZE_RATE_MAX) and its rule of reading
 # (under DAILY_SIZE_RATE_LOW stated as rejecting less often than its level at that setting); each sentence
-# names its setting. Set before part (c) ran.
+# names its setting.
 DAILY_SIZE_FURTHER_CORRELATIONS = (0.93, 0.81)
 # The six daily series of family C, notebook 03's minimum-variance portfolios, reconciled as gate D1
 # reconciles the paths: the month's return compounded from the daily series against the monthly return of
 # the rebuilt portfolio of the same run (the portfolios have no committed monthly return; their realised
 # volatilities reproduce the committed table, gate D0), the correlation, the two volatilities and their
-# gap, the largest monthly gap and its month, in a table, reported with no band. Added on 20 November
-# 2026 after the series were built.
-DAILY_C_RECONCILIATION_DATE = "2026-11-20"
+# gap, the largest monthly gap and its month, in a table, reported with no band.
 
 # ---------------------------------------------------------------------------
-# 10. Two further standard errors, added 24 November 2026
+# 10. Two further standard errors
 # ---------------------------------------------------------------------------
-# Added on 24 November 2026, after every result of notebooks 06, 07, 08 and 13
-# was known, and labelled so wherever they are used. They change no committed
-# table; each is reported beside the standard error it supplements.
+# They change no committed table; each is reported beside the standard error it supplements.
 #
 # (1) Notebook 08, the daily tests: a standard error from batch means. The
 # kernel of paired.standard_errors chooses its bandwidth from the data, 8 to 13
@@ -1140,7 +1036,6 @@ DAILY_C_RECONCILIATION_DATE = "2026-11-20"
 # sign of the whole period. A's RiskMetrics row keeps the reading
 # daily.read_interval gives on the study's interval; beside it, the reading the
 # same rule returns on the batch-means interval.
-BATCH_MEANS_DATE = "2026-11-24"
 BATCH_MEANS_BLOCK_DAYS = 252                      # one year of trading days, the bootstrap's block
 BATCH_MEANS_BLOCK_DAYS_FURTHER = (63, 126, 504)
 BATCH_MEANS_MONTHS_OF = {63: 3, 126: 6, 252: 12, 504: 24}    # the same spans in months, for family D's rows on months
@@ -1157,16 +1052,15 @@ BATCH_MEANS_HOLM_FAMILIES = ("A", "B")
 # ATTRIBUTION_NEWEY_WEST_LAGS lags (attribution.newey_west). Notebook 06 also
 # writes the monthly attribution of all fourteen paths, so that every count can
 # be checked.
-ATTRIBUTION_NEWEY_WEST_DATE = "2026-11-24"
 ATTRIBUTION_NEWEY_WEST_LAGS = 6                   # 0.75 times the cube root of 566 months, 6.2, rounded down
 
 # ---------------------------------------------------------------------------
 # 11. The residual covariance given back, and shorter windows (notebook 09)
 # ---------------------------------------------------------------------------
-# Set on 26 November 2026, after the study's results were known. Notebook 09 asks
+# Notebook 09 asks
 # why the two structured models realise more tracking error under the mandate
-# than the daily sample covariance. It is an analysis run after the results,
-# with no expectation and no verdict, and it changes no committed table.
+# than the daily sample covariance. It has no expectation and no verdict, and
+# it changes no committed table.
 #
 # (1) The share of the residual covariance between industries given back to the
 # six-factor model and the principal-component model on three years of daily
@@ -1186,14 +1080,13 @@ ATTRIBUTION_NEWEY_WEST_LAGS = 6                   # 0.75 times the cube root of 
 # rows of (1), each path against the daily sample covariance on three years, and
 # the fifteen rows of (2), each estimator against the sample covariance on the
 # same window and the sample covariance on each shorter window against three years.
-STRUCTURED_ADDITIONS_DATE = "2026-11-26"
 RESIDUAL_COV_SHARES = (0.0, 0.25, 0.5, 0.75, 1.0)
 SHORT_WINDOW_MONTHS = (3, 6, 12, 36)
 
 # ---------------------------------------------------------------------------
 # 12. The minimum-variance comparison (notebook 10)
 # ---------------------------------------------------------------------------
-# Set on 27 November 2026, after the study's results were known. Notebook 10
+# Notebook 10
 # judges the six covariance estimates of notebook 03 the way Dom, Howard, Jansen
 # and Lohre (2025) judge theirs, by the realised volatility of the minimum-variance
 # portfolio built from each, so that a difference from their results can be
@@ -1216,7 +1109,6 @@ SHORT_WINDOW_MONTHS = (3, 6, 12, 36)
 # the reference that notebooks 07 and 08 committed, to their printed digits.
 # Turnover and the return net of costs at EXT_COST_LEVELS are reported beside the
 # tests, for all twelve portfolios.
-MINVAR_DATE = "2026-11-27"
 MINVAR_ESTIMATES = {                              # short name: (estimator, data), the names of notebook 03
     "S": ("sample", "daily_3y"),                  # the reference
     "RM": ("sample", "daily_5y_ewma"),

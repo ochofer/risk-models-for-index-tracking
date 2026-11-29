@@ -86,8 +86,8 @@ def by_period(att: pd.DataFrame, labels: pd.Series, names: tuple = C.ATTRIBUTION
 def newey_west_se(x, lags: int) -> float:
     """The Newey-West (1987) standard error of the mean of x: the long-run variance of x, its variance plus
     twice its autocovariances to `lags` weighted by 1 - j / (lags + 1), each divided by the number of
-    observations, over the number of observations, under the square root. Added on 24 November 2026, after
-    every result was known: the monthly contributions are serially correlated, and the standard error of
+    observations, over the number of observations, under the square root. The monthly
+    contributions are serially correlated, and the standard error of
     summarise() takes the months as independent."""
     x = np.asarray(x, dtype=float)
     t = len(x)

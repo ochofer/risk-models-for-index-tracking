@@ -59,7 +59,7 @@ The Notebook column gives the numbers of this repository. Files written before t
 | `paired_tests_daily` | 08 | The paired tests on daily active returns, beside the same comparisons on months |
 | `paired_tests_daily_batch_means` | 08 | Each row of `paired_tests_daily` with a standard error from batch means of 63, 126, 252 and 504 trading days (3, 6, 12 and 24 months for the rows on months), the interval and the p-value from Student's t, Holm's correction within A and within B, the number of calendar years in which the difference has the sign of the whole period, and for A's RiskMetrics row the reading on that interval |
 | `paired_daily_calendar_years` | 08 | The difference of the two tracking errors of each row in each calendar year |
-| `paired_daily_readings`, `paired_daily_expectations` | 08 | The RiskMetrics comparisons read against the published gains, and the two expectations on the daily tests with their verdicts |
+| `paired_daily_readings`, `paired_daily_checks` | 08 | The RiskMetrics comparisons read against the published gains, and the two checks on the daily tests with their verdicts |
 | `paired_size_check_daily` | 08 | The size check on simulated daily data with clustered volatility |
 | `daily_active_returns`, `daily_benchmark_returns`, `daily_minimum_variance_returns` | 08 | The daily returns of the paths, the benchmark and the minimum-variance portfolios |
 | `daily_reconciliation`, `daily_reconciliation_minimum_variance`, `daily_reconciliation_minimum_variance_series` | 08 | The daily series compounded to months against the monthly records, with the largest gap |

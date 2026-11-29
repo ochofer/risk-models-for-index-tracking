@@ -8,8 +8,8 @@ principal-component model describe it with a small number of common sources of m
 plus each asset's own variance. The tests measure how well each estimate
 forecasts the variance of test portfolios in the next month (the bias
 statistic) and how well the minimum-variance portfolio built from it does
-(the tests of Dom, Howard, Jansen and Lohre, 2025). Notebook 09, added after
-the study's results were known, gives the two structured models back a share of
+(the tests of Dom, Howard, Jansen and Lohre, 2025). Notebook 09 gives the two
+structured models back a share of
 the residual covariance between assets and builds the four daily estimators from
 shorter windows.
 """

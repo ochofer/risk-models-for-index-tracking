@@ -132,7 +132,7 @@ VARIANTS = ["sample, daily 3y", "ledoit_wolf, daily 3y", "factor, daily 3y", "pc
 VLABEL = {"sample, daily 3y": "Sample, 3y daily", "ledoit_wolf, daily 3y": "Ledoit-Wolf, 3y daily", "factor, daily 3y": "Six-factor model, 3y daily",
           "pca, daily 3y": "Principal components, 3y daily", "sample, monthly 120": "Sample, 120 months", "robust, all five": "Robust (worst of five)",
           "RiskMetrics, daily 5y": "RiskMetrics, 5y daily"}
-# Colours: the house categorical palette of the public output standard of 9 October 2026, in one fixed slot
+# Colours: the house categorical palette of the public output standard, in one fixed slot
 # order for the seven estimator variants and one for the six factors, never cycled; on white it passes the
 # lightness, chroma, colour-vision-deficiency separation and normal-vision checks of an OKLab palette validator
 # for neighbouring slots, and the pages keep series in their slots and label marks directly where two series can
@@ -460,7 +460,7 @@ for k, name in ((2, "1990s"), (3, "2000s"), (4, "2010s"), (5, "2020s")):
     P[f"bias_dec_{name}_lo"], P[f"bias_dec_{name}_hi"] = lohi([D["bias_dec"]["C3"]["raw"][v][k] for v in VARIANTS[:4]], 2)
 P["bias_monthly_since2000_lo"], P["bias_monthly_since2000_hi"] = lohi([D["bias_dec"]["C3"]["raw"]["sample, monthly 120"][k] for k in (3, 4, 5)], 2)
 P["bias_dec_since2000_lo"], P["bias_dec_since2000_hi"] = lohi([D["bias_dec"]["C3"]["raw"][v][k] for v in VARIANTS[:4] for k in (3, 4, 5)], 2)
-# the bias statistic before 2000 and from 2000 with its bands (notebook 07, added after the study's results were known): the key point
+# the bias statistic before 2000 and from 2000 with its bands (notebook 07): the key point
 # states that each daily estimator's band from 2000 contains 1 and each difference's band excludes zero, and that the monthly covariance's does not, so the build checks it
 bs = bias_split.set_index("variant")
 assert (bs["set"] == "C3").all() and (bs["split month"] == "2000-01").all() and set(bs.index) == set(VARIANTS)

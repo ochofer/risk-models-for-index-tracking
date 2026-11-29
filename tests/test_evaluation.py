@@ -1,5 +1,5 @@
-"""Tests of the rolling evaluation on a made-up market with a known covariance and a benchmark that drifts; from
-18 October 2026 also of the two descriptive figures, the block-bootstrap band and the factor path of the factor objective."""
+"""Tests of the rolling evaluation on a made-up market with a known covariance and a benchmark that drifts; and
+of the two descriptive figures, the block-bootstrap band and the factor path of the factor objective."""
 from __future__ import annotations
 
 import pathlib
@@ -99,7 +99,7 @@ def test_calibrated_forecast_uses_only_the_past_and_corrects_a_constant_bias():
 
 
 # ---------------------------------------------------------------------------
-# Added 18 October 2026: the descriptive figures, the band and the factor path
+# The descriptive figures, the band and the factor path
 # ---------------------------------------------------------------------------
 
 def test_worst_cumulative_fall_on_a_series_whose_answer_is_known_by_hand():
@@ -154,7 +154,7 @@ def test_block_bootstrap_band_is_deterministic_covers_a_calibrated_forecast_and_
 
 
 def test_bias_statistic_split_reproduces_the_band_of_each_period_and_finds_a_known_difference():
-    # added 19 November 2026: the first period's band is block_bootstrap_band's on those months with the same seed; the two
+    # the first period's band is block_bootstrap_band's on those months with the same seed; the two
     # statistics are bias_statistic on each period; a forecast that is right from 2000 and half the truth before it gives a
     # difference of about one whose band excludes zero
     rng = np.random.default_rng(12)

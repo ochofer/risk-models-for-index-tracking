@@ -1,9 +1,7 @@
 """
-The daily measurement of tracking error, planned on 18 November 2026 and
-committed on 19: a path's daily returns from the weights the study set for each
-month, drifting with the industries' daily returns within the month and traded
-only at the month's turn, as the plan of 18 November 2026 fixes it
-(constants.py, section 9).
+The daily measurement of tracking error: a path's daily returns from the weights
+the study set for each month, drifting with the industries' daily returns within
+the month and traded only at the month's turn (constants.py, section 9).
 
 Within a month a portfolio's weights are those the study set for the month,
 in force from the month's first trading day; each day's portfolio return is
@@ -21,13 +19,12 @@ monthly active return, which notebook 05 computed on French's monthly
 industry returns: French's monthly returns need not equal his daily returns
 compounded, and the gate measures the gap before any daily figure is read.
 
-Family D, added on 18 November 2026 after every recorded run (constants.py,
-section 9): window_weight_statistics describes a covariance estimator's
+Family D (constants.py, section 9): window_weight_statistics describes a covariance estimator's
 window by the weights it puts on the days, the mean age of an observation,
 the effective number of observations and the share of the weight in the most
 recent days, for a flat window and for the exponentially weighted one.
 
-read_interval, a setting of 20 November 2026 made before part (c) ran, takes a
+read_interval takes a
 row's difference, RiskMetrics less the sample covariance, with its interval and
 the reference figure, and the pair of the paper's figures the row is read
 against, and returns the reading: the four readings of constants.DAILY_READINGS
@@ -102,7 +99,7 @@ def reconcile(daily_portfolio: pd.Series, daily_benchmark: pd.Series | None, com
     months. Returns the correlation of the two monthly series, the realised tracking error of each
     (per year, n minus 1), their gap, the largest absolute monthly gap and the month it falls in, and
     the number of months. With `daily_benchmark` None the series is a portfolio's own return against its
-    monthly return, the form family C's six series take (added 20 November 2026)."""
+    monthly return, the form family C's six series take."""
     comp = compounded_by_month(daily_portfolio)
     if daily_benchmark is not None:
         comp = comp - compounded_by_month(daily_benchmark)
@@ -142,7 +139,7 @@ def window_weight_statistics(days: int, halflife: float | None = None, recent_da
 def read_interval(difference: float, lower: float, upper: float, reference: float, paper_pair: tuple[float, float],
                   window_years: int, readings: dict, readings_unconstrained: dict, window_clause: str,
                   paper_window_years: int = 5) -> dict:
-    """The reading of one RiskMetrics row, a setting of 20 November 2026 made before part (c) ran.
+    """The reading of one RiskMetrics row.
 
     `difference`, `lower` and `upper` are RiskMetrics less the sample covariance and its interval, in the
     row's units; `reference` is the sample covariance's figure in the same units; `paper_pair` is

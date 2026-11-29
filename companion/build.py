@@ -88,7 +88,7 @@ assert set(TILT) <= set(bm.index) and set(EXCL) <= set(bm.index)
 assert TILT == ["Coal", "Oil", "Util"] and EXCL == ["Smoke", "Guns"], "the template names these industries in its prose"
 
 # The study's sales in its first evaluation month: the active weights of the sample covariance's
-# portfolio under the tilt alone (notebook 04's first design, its set C3), from the optimiser's report.
+# portfolio under the tilt alone (notebook 04's first part, its set C3), from the optimiser's report.
 FIRST_MONTH = sorted(opt["month"].unique())[0]
 row0 = opt[(opt["month"] == FIRST_MONTH) & (opt["estimator"] == "sample") & (opt["data"] == "daily_3y") & (opt["set"] == "C3")]
 assert len(row0) == 1, "one row for the sample covariance's tilt-only portfolio in the first month"

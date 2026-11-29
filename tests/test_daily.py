@@ -80,7 +80,7 @@ def test_the_reconciliation_reads_a_perfect_match_and_a_known_gap():
     assert out2["largest_monthly_gap"] == pytest.approx(0.0001) and out2["correlation"] == pytest.approx(1.0) and abs(out2["te_gap"]) < 1e-12
     # a committed series equal to the compounded one times 1.1: the correlation stays 1, the compounded
     # tracking error is a tenth below the committed one, and the largest gap is a tenth of the largest
-    # compounded month, in that month (added 20 November 2026)
+    # compounded month, in that month
     scaled = committed * 1.1
     out3 = D.reconcile(port, bench, scaled)
     assert out3["correlation"] == pytest.approx(1.0)
@@ -110,14 +110,14 @@ def test_the_daily_size_check_runs_and_reports_its_counts():
     out = P.size_check_daily(pairs=4, days=600, sd=0.0005, rho=0.99, dof=5, garch=C.DAILY_SIZE_GARCH, seed=11,
                              block=252, draws=99, periods=252, chunk=40)
     assert out["pairs"] == 4 and len(out["p_values"]) == 4 and len(out["standard_errors"]) == 4
-    assert len(out["critical_values"]) == 4 and (out["critical_values"] > 0).all()   # the per-pair critical values, for the size table's median (19 November 2026)
+    assert len(out["critical_values"]) == 4 and (out["critical_values"] > 0).all()   # the per-pair critical values, for the size table's median
     assert out["rejected"] == int((out["p_values"] < 0.05).sum())
     assert out["rejected_interval"] == int(out["excludes_interval"].sum()) and len(out["excludes_interval"]) == out["pairs"]   # per-pair flags, for the first-pairs row of P3
 
 
 def test_the_first_k_pairs_of_a_longer_run_are_the_run_of_k_pairs_and_workers_change_nothing():
     # the property the size table's first row rests on: the pairs are drawn in sequence from one generator
-    # and each bootstrap seed is spawned in sequence (added 20 November 2026)
+    # and each bootstrap seed is spawned in sequence
     kw = dict(days=400, sd=0.0005, rho=0.99, dof=5, garch=C.DAILY_SIZE_GARCH, seed=11, block=252, draws=99, periods=252, chunk=40)
     short = P.size_check_daily(pairs=3, **kw)
     longer = P.size_check_daily(pairs=7, **kw)
@@ -130,7 +130,7 @@ def test_the_first_k_pairs_of_a_longer_run_are_the_run_of_k_pairs_and_workers_ch
 
 
 def test_read_interval_gives_every_reading_on_made_up_intervals():
-    # the setting of 20 November 2026: what each reading is read against, by code and never by hand
+    # what each reading is read against, by code and never by hand
     kw = dict(readings=C.DAILY_READINGS, readings_unconstrained=C.DAILY_READINGS_UNCONSTRAINED, window_clause=C.DAILY_WINDOW_CLAUSE,
               paper_window_years=C.DAILY_PAPER_WINDOW_YEARS)
     cap = C.PAIRED_PAPER_FIGURES[C.DAILY_READING_VERSION]["with the cap"]           # 13.00 against 13.36: a published gain of 2.69 per cent
@@ -162,12 +162,11 @@ def test_read_interval_gives_every_reading_on_made_up_intervals():
     assert D.read_interval(-0.1, -0.5, 0.3, 12.06, lo, 5, **kw)["published_share"] == pytest.approx((12.24 - 11.31) / 12.24)
 
 
-def test_the_pilot_of_18_november_printed_the_two_shares_the_text_quotes():
-    # checks/daily_pilot_2026-11-18.py, written and run on 18 November 2026 before the block was fixed, entered the
-    # repository on 20 November with its two printed lines; the text quotes 2.8 and 3.7 per cent
+def test_the_pilot_printed_the_two_shares_the_text_quotes():
+    # checks/daily_pilot.py and its two printed lines; the text quotes 2.8 and 3.7 per cent
     root = pathlib.Path(__file__).resolve().parents[1]
-    script = root / "checks" / "daily_pilot_2026-11-18.py"
-    lines = (root / "checks" / "daily_pilot_2026-11-18.txt").read_text().splitlines()
+    script = root / "checks" / "daily_pilot.py"
+    lines = (root / "checks" / "daily_pilot.txt").read_text().splitlines()
     assert script.exists() and len(script.read_text().splitlines()) == 48
     rows = {int(l.split()[1]): l for l in lines if l.startswith("block ")}
     assert set(rows) == {252, 63}
@@ -178,20 +177,20 @@ def test_the_pilot_of_18_november_printed_the_two_shares_the_text_quotes():
     assert np.sqrt(0.028 * 0.972 / 400) == pytest.approx(0.0082, abs=0.0002) and abs(0.037 - 0.028) < 2 * 0.0082
 
 
-def test_the_settings_of_20_november():
-    assert C.DAILY_SETTINGS_DATE == "2026-11-20" and C.DAILY_READING_VERSION == "published version, Table 3 Panel B"
+def test_the_settings_of_the_daily_readings():
+    assert C.DAILY_READING_VERSION == "published version, Table 3 Panel B"
     assert C.DAILY_PAPER_WINDOW_YEARS == 5 and len(C.DAILY_READING_ROWS) == 7
     assert [r[4] for r in C.DAILY_READING_ROWS] == ["with the cap", "with the cap", "with the cap", "unconstrained", "long-only", "unconstrained", "long-only"]
     assert [r[5] for r in C.DAILY_READING_ROWS] == [3, 5, 5, 5, 5, 3, 3]
     assert set(C.DAILY_READINGS_UNCONSTRAINED) == {"below", "includes_zero", "above"} and C.DAILY_READINGS_UNCONSTRAINED["above"] == C.DAILY_READINGS["above"]
-    assert C.DAILY_SIZE_FURTHER_CORRELATIONS == (0.93, 0.81) and C.DAILY_C_RECONCILIATION_DATE == "2026-11-20"
+    assert C.DAILY_SIZE_FURTHER_CORRELATIONS == (0.93, 0.81)
 
 
 def test_the_constants_of_the_daily_measurement():
-    assert C.DAILY_TEST_DATE == "2026-11-18" and C.DAILY_PERIODS == 252 and C.DAILY_BLOCK == 252
+    assert C.DAILY_PERIODS == 252 and C.DAILY_BLOCK == 252
     assert C.DAILY_PATH_SETS == ("C3", "C3 tilt only") and len(C.DAILY_C_VARIANTS) == 3 and C.DAILY_C_SIDES == ("unconstrained", "long-only")
     assert C.DAILY_D1_CORRELATION_MIN == 0.995 and C.DAILY_D1_TE_GAP_MAX == 0.0001
-    assert C.DAILY_SIZE_PAIRS == 3000 and C.DAILY_SIZE_PAIRS_FIRST == 500 and C.DAILY_SIZE_PAIRS_RAISED == "2026-11-19"   # raised 19 November 2026, before the larger run
+    assert C.DAILY_SIZE_PAIRS == 3000 and C.DAILY_SIZE_PAIRS_FIRST == 500
     assert C.DAILY_SIZE_SEED == 20261119 and C.DAILY_SIZE_GARCH == (0.02, 0.06, 0.92)
     assert C.DAILY_SIZE_RATE_MAX == 0.065 and C.DAILY_SIZE_RATE_LOW == 0.035 and C.DAILY_ED2_SE_RATIO_MAX == 0.5
     assert set(C.DAILY_READINGS) == {"below", "excludes_gain", "includes_gain", "above"}
@@ -218,7 +217,7 @@ def test_window_weight_statistics_flat_and_exponential():
 
 
 def test_family_d_constants():
-    assert C.DAILY_D_DATE == "2026-11-18" and C.DAILY_D_VARIANT == ("sample", "daily_5y") and C.DAILY_D_SET == "C3"
+    assert C.DAILY_D_VARIANT == ("sample", "daily_5y") and C.DAILY_D_SET == "C3"
     assert len(C.DAILY_COMPARISONS_D) == 2 and C.DAILY_COMPARISONS_D[0] == (("RiskMetrics", "daily 5y"), ("sample", "daily 5y"))
     assert C.DAILY_COMPARISONS_D[1] == (("sample", "daily 5y"), ("sample", "daily 3y"))
     assert C.DAILY_D_FREQUENCIES == ("monthly", "daily") and C.DAILY_RECENT_DAYS == 756

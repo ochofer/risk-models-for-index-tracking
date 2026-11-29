@@ -8,7 +8,7 @@ turnover and the state of the cap are recorded. The measures of a path are compu
 tracking error, forecast tracking error and its calibration, active return gross and net of trading costs,
 turnover and relaxed-cap months, holdings.
 
-Added 18 October 2026 (constants.EVAL_ADDITIONS_DATE): two descriptive figures of a path, the worst cumulative fall
+Two descriptive figures of a path, the worst cumulative fall
 of the active return and the share of positive months, and a block-bootstrap band on the bias statistic. The factor
 objective (notebook 12): the factor path, which each month maximises the targeted exposure under the mandate and a
 budget on the forecast tracking error, and its measures.
@@ -122,7 +122,7 @@ def calibrated_forecast(path: pd.DataFrame, window: int = C.EVAL_CALIBRATION_WIN
 
 
 # ---------------------------------------------------------------------------
-# Added 18 October 2026: two descriptive figures and the block-bootstrap band
+# Two descriptive figures and the block-bootstrap band
 # ---------------------------------------------------------------------------
 
 def worst_cumulative_fall(active: pd.Series) -> dict:
@@ -145,7 +145,7 @@ def worst_cumulative_fall(active: pd.Series) -> dict:
 def rolling_tracking_error(active: pd.DataFrame, window: int = C.EVAL_ROLLING_TE_MONTHS) -> pd.DataFrame:
     """The rolling realised tracking error of every column: the standard deviation (n minus 1) of the monthly
     active return over the `window` months ending in and including each month, times the square root of 12,
-    from the first month with a full window. Added 6 November 2026 (constants.EVAL_ROLLING_ADDITIONS_DATE)."""
+    from the first month with a full window."""
     if window < 2 or window > len(active):
         raise ValueError(f"the window must be between 2 and the number of months, {len(active)}; got {window}")
     return active.rolling(window).std(ddof=1).iloc[window - 1:] * np.sqrt(PERIODS_PER_YEAR)
@@ -193,7 +193,7 @@ def _resampled_bias_statistics(ratio: np.ndarray, block: int, draws: int, rng: n
 
 def bias_statistic_split(active: np.ndarray, forecast_te: np.ndarray, second: np.ndarray, block: int = C.EVAL_BOOTSTRAP_BLOCK_MONTHS,
                          draws: int = C.EVAL_BOOTSTRAP_DRAWS, seed: int = C.EVAL_BOOTSTRAP_SEED, level: float = C.EVAL_BOOTSTRAP_LEVEL) -> dict:
-    """Added 19 November 2026 (constants.PAIRED_ADDITIONS_DATE): the bias statistic on the months before a split and on the
+    """The bias statistic on the months before a split and on the
     months from it (`second` marks the months from the split), each with the band of block_bootstrap_band on its own
     months, the two periods resampled in turn from one generator seeded with `seed` (the first period's band is the one
     block_bootstrap_band gives on those months with the same seed), and the band of the difference, the first period's

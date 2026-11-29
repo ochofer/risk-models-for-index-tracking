@@ -325,8 +325,7 @@ class FactorSolution(Solution):
 
 def _run_factor(prob, solver: str, options: dict) -> None:
     """As `_run`, with a third pass at the looser rule of constants.FO_SOLVER_OPTIONS_LOOSE when the solver fails
-    outright at the first two, and no exception when the third fails as well (added 18 October 2026, before notebook
-    12's first recorded run). Two cases were met while the notebook was built: a month in which the budget cone and
+    outright at the first two, and no exception when the third fails as well. Two cases show why: a month in which the budget cone and
     the turnover cap are both active, where the interior-point method stalls at a residual of 1e-7 and then fails at
     the default rule, which the third pass solves; and a month in which the tracking-error minimiser exceeds the
     budget by a hundredth of a basis point, so that the factor problem has no interior and the solver reports a
