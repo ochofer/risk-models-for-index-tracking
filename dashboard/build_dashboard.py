@@ -769,7 +769,7 @@ fig.tight_layout(rect=(0, 0.13, 1, 1))
 fig.savefig(os.path.join(FIG_DIR, "fig_attribution.svg"), metadata={"Creator": None, "Date": None})
 plt.close(fig)
 
-# Figure 3: the factor tilt. Left: the factor tilt bought against the realised tracking error it cost, by estimator
+# Figure 3: the factor tilt. Left: the forecast exposure bought against the realised tracking error it cost, by estimator
 # and budget. Right: the attribution of the nineteen paths' active return, contributions and residual.
 fig, (axl, axr) = plt.subplots(1, 2, figsize=(8.2, 5.2), gridspec_kw={"width_ratios": [1, 1.25]})
 for v in VARIANTS[:5]:
@@ -783,7 +783,7 @@ for b in BUDGETS:
     axl.annotate(f"{b} bp", (FO[left]["realised"], FO[left]["objective"]), xytext=(-3, 5), textcoords="offset points", fontsize=7.2, color=INK2, ha="right")
 axl.set_xlim(left=min(FO[p]["realised"] for p in FO_MAIN) - 10)   # room for the budget labels left of the leftmost markers
 axl.set_xlabel("realised tracking error, basis points a year")
-axl.set_ylabel("mean factor tilt, beta units")
+axl.set_ylabel("mean forecast exposure, beta units")
 axl.set_title("The exposure bought, against what it cost", loc="left", fontsize=9.5, color=INK)
 axl.legend(frameon=False, fontsize=7.5, loc="lower right")
 axl.grid(axis="both", lw=0.6, color=GRID)

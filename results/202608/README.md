@@ -88,13 +88,13 @@ The Notebook column gives the numbers of this repository. Files written before t
 
 | File | Notebook | What it holds |
 |---|---|---|
-| `factor_objective_curves` | 11 | The factor tilt against the risk budget at three months |
-| `factor_objective_feasibility` | 11 | For each month, the smallest forecast tracking error the mandate allows on the sample covariance, and the objective at each risk budget |
+| `factor_objective_curves` | 11 | The forecast exposure against the risk budget at three months |
+| `factor_objective_feasibility` | 11 | For each month, the smallest forecast tracking error the mandate allows on the sample covariance, and the forecast exposure at each risk budget |
 | `factor_objective_capped_step` | 11 | One rebalance at the turnover cap, against the solution without the cap |
-| `factor_objective_worked_2026-08` | 11 | August 2026 industry by industry: weights, betas and each industry's contribution to the objective |
+| `factor_objective_worked_2026-08` | 11 | August 2026 industry by industry: weights, betas and each industry's contribution to the forecast exposure |
 | `factor_objective_evaluation` | 12 | Table 2's figures for the nineteen paths |
 | `factor_objective_budget_months` | 12 | The months the mandate alone cannot meet, the months each path misses, and the months the risk budget binds |
-| `factor_objective_by_decade` | 12 | Realised and forecast tracking error and the objective by decade |
+| `factor_objective_by_decade` | 12 | Realised and forecast tracking error and the forecast exposure by decade |
 | `factor_objective_monthly` | 12 | Every path's monthly record |
 | `factor_objective_weights_2026-08` | 12 | Every path's weights in August 2026 |
 | `factor_objective_incidental` | 12 | The exposures the mandate's portfolios carry with no factor tilt |

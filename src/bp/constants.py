@@ -560,8 +560,8 @@ TIMEZONE = "Europe/Amsterdam"
 # direction of each is the literature's, and each of the four enters the sum with
 # a weight of one in beta units. Nothing estimates a premium or times a factor.
 # Naming: "tilt" is the mandate's industry reduction; the objective is the
-# factor tilt, the four are the targeted factors,
-# the limit is the budget.
+# forecast exposure, the setting is the factor tilt, the four are the targeted
+# factors, the limit is the budget.
 FO_TARGET_FACTORS = ("HML", "RMW", "CMA", "Mom")              # value, profitability, investment, momentum
 FO_TARGET_SIGN = {"Mkt-RF": 0.0, "SMB": 0.0, "HML": 1.0, "RMW": 1.0, "CMA": 1.0, "Mom": 1.0}   # s, on ATTRIBUTION_FACTORS; +1 is the direction of the documented premium
 FO_CONSTRAINT_SET = "C3"                                       # the mandate: every constraint of C3, unchanged
@@ -711,7 +711,7 @@ FO_NOTEBOOK_16_JUDGES = ("E4",)
 # each targeted factor divided by the realised tracking error in basis points
 # a year, the per-factor form of notebook 12's exposure per basis point; and
 # the gap per unit of exposure bought, the path's mean absolute gap divided by
-# its mean factor tilt, a reported measure with no expectation attached.
+# its mean forecast exposure, a reported measure with no expectation attached.
 FO_ATTRIBUTION_REFERENCE_TE = {                  # notebook 12's realised tracking errors, per year, for the reproduction check
     "sample, daily 3y | 75": 0.01002117, "sample, daily 3y | 100": 0.01205713, "sample, daily 3y | 150": 0.01731365,
     "ledoit_wolf, daily 3y | 75": 0.00985564, "ledoit_wolf, daily 3y | 100": 0.01185552, "ledoit_wolf, daily 3y | 150": 0.01713197,
@@ -722,7 +722,7 @@ FO_ATTRIBUTION_REFERENCE_TE = {                  # notebook 12's realised tracki
     "sample, daily 3y, value alone | 100": 0.01227800, "sample, daily 3y, momentum alone | 100": 0.01230211,
 }
 FO_EXPOSURE_BOUGHT_PER_FACTOR = "mean active exposure to the factor over the realised tracking error in basis points a year"
-FO_GAP_PER_UNIT = "mean absolute gap over the mean factor tilt"
+FO_GAP_PER_UNIT = "mean absolute gap over the mean forecast exposure"
 # Notebook 05, in no claim, for the dashboard's figure of
 # the forecasts' miss by decade in one measure for both of its states: the bias
 # statistic by decade under the 21 rule and after calibration, for every path under C3 and the tilt alone,
