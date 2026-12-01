@@ -1,4 +1,4 @@
-"""Tests of the factor objective under the mandate (notebooks 11 to 13) on made-up markets whose answers are
+"""Tests of the factor tilt under the mandate (notebooks 11 to 13) on made-up markets whose answers are
 known by hand or by an independent solver: feasibility, the budget binding within one basis point, the exposure rising
 with the budget in a fixed month, and the attribution identity on a path the objective built."""
 from __future__ import annotations

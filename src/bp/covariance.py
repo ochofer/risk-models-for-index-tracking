@@ -346,9 +346,9 @@ def estimate(name: str, freq: str, month: pd.Period, P: Panels) -> tuple[np.ndar
     return S * scale, intensity, len(X)
 
 
-# The five estimator variants of the rolling evaluation (notebook 05): the four estimators on three years of daily
+# The five estimator variants of the backtest (notebook 05): the four estimators on three years of daily
 # returns and the paper's convention, the sample covariance of 120 monthly returns.
 EVALUATION_VARIANTS = tuple((e, "daily_3y") for e in C.COV_ESTIMATORS) + (("sample", "monthly_120"),)
 # The robust portfolio (constants.ROBUST_VARIANT) is built from all five covariances at once, and RiskMetrics
-# (constants.EWMA_VARIANT) is the recency-weighted sample covariance; the seven together are the variants the rolling evaluation reports.
+# (constants.EWMA_VARIANT) is the recency-weighted sample covariance; the seven together are the variants the backtest reports.
 ALL_VARIANTS = EVALUATION_VARIANTS + (C.ROBUST_VARIANT, C.EWMA_VARIANT)

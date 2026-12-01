@@ -423,7 +423,7 @@ OPT_D3_EXCLUDE = ("Smoke",)            # D3: the hedge's tobacco purchase refuse
 # and the exclusions join C3 (above), and a robust portfolio, the weights whose
 # largest forecast active variance across the estimators' covariances is
 # smallest (Goldfarb and Iyengar 2003; Tutuncu and Koenig 2004), joins the
-# rolling evaluation as a variant. Its beta neutrality holds under the average
+# backtest as a variant. Its beta neutrality holds under the average
 # of the five beta vectors, because one equality per covariance was infeasible
 # at 1979-07 under the mandate's bounds.
 OPT_FIX_RISE_MAX = 0.0015              # F2: the mandate's C3 costs less than 15 basis points a year more than the tilt alone
@@ -436,7 +436,7 @@ ROBUST_VARIANT = ("robust", "all_five")   # the robust portfolio: minimax over t
 # still checked.
 OPT_D5_MONTH = "1984-07"
 
-# Notebook 05, the rolling evaluation, fixed before its code: one
+# Notebook 05, the backtest, fixed before its code: one
 # path per specification, each portfolio built on the data before its month,
 # judged on realised tracking error, calibration of the forecasts, active
 # return net of costs, turnover and holdings. The expectations are in the
@@ -543,12 +543,12 @@ PROVENANCE_FILE = "outputs/provenance_french.json"   # download date, URL, SHA-2
 TIMEZONE = "Europe/Amsterdam"
 
 # ---------------------------------------------------------------------------
-# 7. The factor objective under the mandate
+# 7. The factor tilt under the mandate
 # ---------------------------------------------------------------------------
-# Fixed before any of the factor objective's code was written. Notebook 06
+# Fixed before any of the factor tilt's code was written. Notebook 06
 # (attribution_summary) finds that the mandate's tilt leaves incidental exposures
 # of 0.004 to 0.018 in absolute value to the six factors, costing 9 to 13 basis
-# points a year. The factor objective makes the exposures the objective: each month, with the data available before the
+# points a year. The factor tilt makes the exposures the objective: each month, with the data available before the
 # month, the optimiser maximises the sum of the active exposures to the four
 # targeted factors, s' B' (w - b), where B holds the industries' betas to the
 # six factors estimated as in notebook 06 (three years of daily returns before
@@ -560,7 +560,7 @@ TIMEZONE = "Europe/Amsterdam"
 # direction of each is the literature's, and each of the four enters the sum with
 # a weight of one in beta units. Nothing estimates a premium or times a factor.
 # Naming: "tilt" is the mandate's industry reduction; the objective is the
-# factor objective, the four are the targeted factors,
+# factor tilt, the four are the targeted factors,
 # the limit is the budget.
 FO_TARGET_FACTORS = ("HML", "RMW", "CMA", "Mom")              # value, profitability, investment, momentum
 FO_TARGET_SIGN = {"Mkt-RF": 0.0, "SMB": 0.0, "HML": 1.0, "RMW": 1.0, "CMA": 1.0, "Mom": 1.0}   # s, on ATTRIBUTION_FACTORS; +1 is the direction of the documented premium
@@ -581,7 +581,7 @@ FO_INFEASIBLE_RULE = "tracking-error minimiser"
 # and are not rerun.
 FO_SINGLE_FACTOR_PATHS = (("HML",), ("Mom",))
 FO_PATH_COUNT = 19
-# The two measures new to the factor objective. The exposure the budget bought: the mean
+# The two measures new to the factor tilt. The exposure the budget bought: the mean
 # over the months of the sum of the four targeted active exposures, divided by
 # the realised tracking error in basis points a year. The gap: for each month,
 # the targeted exposure the optimiser chose ex ante, s' B_t' a_t with B_t the
@@ -711,7 +711,7 @@ FO_NOTEBOOK_16_JUDGES = ("E4",)
 # each targeted factor divided by the realised tracking error in basis points
 # a year, the per-factor form of notebook 12's exposure per basis point; and
 # the gap per unit of exposure bought, the path's mean absolute gap divided by
-# its mean factor objective, a reported measure with no expectation attached.
+# its mean factor tilt, a reported measure with no expectation attached.
 FO_ATTRIBUTION_REFERENCE_TE = {                  # notebook 12's realised tracking errors, per year, for the reproduction check
     "sample, daily 3y | 75": 0.01002117, "sample, daily 3y | 100": 0.01205713, "sample, daily 3y | 150": 0.01731365,
     "ledoit_wolf, daily 3y | 75": 0.00985564, "ledoit_wolf, daily 3y | 100": 0.01185552, "ledoit_wolf, daily 3y | 150": 0.01713197,
@@ -722,7 +722,7 @@ FO_ATTRIBUTION_REFERENCE_TE = {                  # notebook 12's realised tracki
     "sample, daily 3y, value alone | 100": 0.01227800, "sample, daily 3y, momentum alone | 100": 0.01230211,
 }
 FO_EXPOSURE_BOUGHT_PER_FACTOR = "mean active exposure to the factor over the realised tracking error in basis points a year"
-FO_GAP_PER_UNIT = "mean absolute gap over the mean factor objective"
+FO_GAP_PER_UNIT = "mean absolute gap over the mean factor tilt"
 # Notebook 05, in no claim, for the dashboard's figure of
 # the forecasts' miss by decade in one measure for both of its states: the bias
 # statistic by decade under the 21 rule and after calibration, for every path under C3 and the tilt alone,
@@ -776,7 +776,7 @@ PAIRED_COMPARISONS_C = (                          # C: notebook 03's minimum-var
 PAIRED_C_REPRODUCTION_TOL = 0.001                 # C: the rebuilt portfolios' realised volatilities within this of the committed table, in percentage points a year
 PAIRED_PERIODS = 12                               # months a year, the annualisation
 PAIRED_SIZE_PAIRS = 1000
-PAIRED_SIZE_MONTHS = 566                          # the months of the rolling evaluation, 1979-07 to 2026-08
+PAIRED_SIZE_MONTHS = 566                          # the months of the backtest, 1979-07 to 2026-08
 PAIRED_SIZE_SD = 0.0025                           # the monthly standard deviation of the simulated pairs, about 85 basis points a year
 PAIRED_SIZE_CORRELATION = 0.99
 PAIRED_SIZE_T_DOF = 5

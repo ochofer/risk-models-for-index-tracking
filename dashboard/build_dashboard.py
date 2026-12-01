@@ -143,7 +143,7 @@ VCOLOUR = dict(zip(VARIANTS, PALETTE[:7]))
 VSHORT = {"sample, daily 3y": "Sample, daily", "ledoit_wolf, daily 3y": "Ledoit-Wolf", "factor, daily 3y": "Six-factor", "pca, daily 3y": "Principal comp.",
           "sample, monthly 120": "Sample, monthly", "robust, all five": "Robust", "RiskMetrics, daily 5y": "RiskMetrics"}
 SETS = ["C0", "C1", "C2", "C3 tilt only", "C3"]
-SET_LABEL = {"C0": "long-only", "C1": "+ bound", "C2": "+ turnover limit", "C3 tilt only": "+ tilt", "C3": "+ exclusions and a beta of one"}
+SET_LABEL = {"C0": "long-only", "C1": "+ bound", "C2": "+ turnover limit", "C3 tilt only": "+ industry tilt", "C3": "+ exclusions and a beta of one"}
 FACTORS = ["Mkt-RF", "SMB", "HML", "RMW", "CMA", "Mom"]
 FLABEL = {"Mkt-RF": "market", "SMB": "size", "HML": "value", "RMW": "profitability", "CMA": "investment", "Mom": "momentum"}
 FCOLOUR = dict(zip(FACTORS, PALETTE[:6]))
@@ -273,7 +273,7 @@ D["weights"] = {"industries": INDUSTRIES, "benchmark": [r(x * 100, 4) for x in r
 for s in BSETS:
     D["weights"][s] = {v: [r(x * 100, 4) for x in roll_w.loc[f"{v} | {s}"]] for v in VARIANTS}
 
-# 14. the nineteen paths of the factor objective (notebooks 12 and 13)
+# 14. the nineteen paths of the factor tilt (notebooks 12 and 13)
 FO_PATHS = list(fo_eval.index)
 assert FO_PATHS == list(fo_att.index) == list(fo_bought.index) == list(fo_gap.index) and len(FO_PATHS) == 19
 BUDGETS = sorted(set(int(b) for b in fo_eval["budget (bp)"]))
@@ -425,7 +425,7 @@ tilted_in_top = [{"Util": "Utilities"}.get(i, i) for i in top_ind if i in D["til
 P["tilted_in_top"] = (", ".join(tilted_in_top[:-1]) + " and " + tilted_in_top[-1] if len(tilted_in_top) > 1 else tilted_in_top[0]) + " are " + \
                      {1: "one", 2: "two", 3: "three"}[len(tilted_in_top)] + " of the three industries" if tilted_in_top else "none of the three industries"
 
-# the prose numbers of the mandate's further analyses and of the factor objective
+# the prose numbers of the mandate's further analyses and of the factor tilt
 WORDS = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 def word(n, of=None):
     """A count under ten as a word; a count equal to its total as 'all <total>'."""
@@ -517,7 +517,7 @@ P["w_oil_sample"] = f"{roll_w.loc['sample, daily 3y | C3', 'Oil'] * 100:.1f}"
 P["w_util_bench"] = f"{roll_w.loc['benchmark', 'Util'] * 100:.1f}"
 P["w_util_sample"] = f"{roll_w.loc['sample, daily 3y | C3', 'Util'] * 100:.1f}"
 
-# the factor objective
+# the factor tilt
 main100 = [p for p in FO_MAIN if FO[p]["budget"] == 100]
 main150 = [p for p in FO_MAIN if FO[p]["budget"] == 150]
 main75 = [p for p in FO_MAIN if FO[p]["budget"] == 75]
@@ -723,7 +723,7 @@ for v in VARIANTS:
     ax.plot(x, ys, "-o", color=VCOLOUR[v], label=VLABEL[v], lw=1.4, ms=4.5)
     ax.plot(x, fs, "o", mfc="white", mec=VCOLOUR[v], ms=4.5, lw=0)
 ax.set_xticks(x)
-ax.set_xticklabels(["long-only", "+ bound", "+ turnover limit", "+ tilt", "+ exclusions,\na beta of one"])
+ax.set_xticklabels(["long-only", "+ bound", "+ turnover limit", "+ industry tilt", "+ exclusions,\na beta of one"])
 ax.set_ylabel("tracking error, basis points a year")
 ax.set_title(f"Realised (filled) and forecast (hollow) tracking error by constraint set, {words(FIRST)} to {words(LAST)}", loc="left", fontsize=9.5, color=INK)
 ax.legend(frameon=False, fontsize=8, ncol=2, loc="upper left")
@@ -736,7 +736,7 @@ plt.close(fig)
 
 # Figure 2: the attribution of the active return, tilt alone and mandate, contributions and residual
 fig, axes = plt.subplots(1, 2, figsize=(8.2, 4.6), sharey=True)
-for ax, s, title in zip(axes, ["C3 tilt only", "C3"], ["Under the tilt alone", "Under the mandate"]):
+for ax, s, title in zip(axes, ["C3 tilt only", "C3"], ["Under the industry tilt alone", "Under the mandate"]):
     y = np.arange(len(VARIANTS))
     left_pos = np.zeros(len(VARIANTS))
     left_neg = np.zeros(len(VARIANTS))
@@ -769,7 +769,7 @@ fig.tight_layout(rect=(0, 0.13, 1, 1))
 fig.savefig(os.path.join(FIG_DIR, "fig_attribution.svg"), metadata={"Creator": None, "Date": None})
 plt.close(fig)
 
-# Figure 3: the factor objective. Left: the factor objective bought against the realised tracking error it cost, by estimator
+# Figure 3: the factor tilt. Left: the factor tilt bought against the realised tracking error it cost, by estimator
 # and budget. Right: the attribution of the nineteen paths' active return, contributions and residual.
 fig, (axl, axr) = plt.subplots(1, 2, figsize=(8.2, 5.2), gridspec_kw={"width_ratios": [1, 1.25]})
 for v in VARIANTS[:5]:
@@ -783,7 +783,7 @@ for b in BUDGETS:
     axl.annotate(f"{b} bp", (FO[left]["realised"], FO[left]["objective"]), xytext=(-3, 5), textcoords="offset points", fontsize=7.2, color=INK2, ha="right")
 axl.set_xlim(left=min(FO[p]["realised"] for p in FO_MAIN) - 10)   # room for the budget labels left of the leftmost markers
 axl.set_xlabel("realised tracking error, basis points a year")
-axl.set_ylabel("mean factor objective, beta units")
+axl.set_ylabel("mean factor tilt, beta units")
 axl.set_title("The exposure bought, against what it cost", loc="left", fontsize=9.5, color=INK)
 axl.legend(frameon=False, fontsize=7.5, loc="lower right")
 axl.grid(axis="both", lw=0.6, color=GRID)

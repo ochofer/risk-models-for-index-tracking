@@ -1,5 +1,5 @@
-"""Tests of the rolling evaluation on a made-up market with a known covariance and a benchmark that drifts; and
-of the two descriptive figures, the block-bootstrap band and the factor path of the factor objective."""
+"""Tests of the backtest on a made-up market with a known covariance and a benchmark that drifts; and
+of the two descriptive figures, the block-bootstrap band and the factor path of the factor tilt."""
 from __future__ import annotations
 
 import pathlib

@@ -26,21 +26,21 @@ The Notebook column gives the numbers of this repository. Files written before t
 | File | Notebook | What it holds |
 |---|---|---|
 | `optimiser_report` | 04 | The optimiser's portfolio at three months, by estimator and constraint set: tracking error, turnover, holdings and the constraints that bind |
-| `optimiser_fixes` | 04 | The forecast tracking error of the tilt alone and of the mandate at those months |
+| `optimiser_fixes` | 04 | The forecast tracking error of the industry tilt alone and of the mandate at those months |
 | `optimiser_robust` | 04 | The robust portfolio's worst-case forecast against each single estimator's |
 | `optimiser_speed_limit` | 04 | The forecast tracking error after each rebalance at the turnover cap, starting from 1/N |
 | `rolling_evaluation` | 05 | Table 1's figures for every path: realised and forecast tracking error, bias statistic, active return, turnover, holdings and cost |
 | `rolling_evaluation_by_decade` | 05 | Realised and forecast tracking error by decade |
 | `rolling_evaluation_calibration` | 05 | The bias statistic of the forecast as made and of the calibrated forecast, overall and by decade |
-| `rolling_evaluation_bias_by_decade` | 05 | The bias statistic by decade, under the mandate and under the tilt alone |
+| `rolling_evaluation_bias_by_decade` | 05 | The bias statistic by decade, under the mandate and under the industry tilt alone |
 | `rolling_evaluation_descriptives` | 05 | The largest cumulative fall of the active return, the share of positive months, and the 95 per cent band of the bias statistic from the block bootstrap |
 | `rolling_tracking_error` | 05 | The tracking error over the 36 months ending in each month, for every path |
 | `active_returns`, `forecast_tracking_errors` | 05 | Each path's monthly active return and forecast tracking error |
 | `rolling_weights_2026-08` | 05 | Each path's weights and the benchmark's in August 2026 |
 | `attribution_summary` | 06 | Each path's mean active exposures and the six factor contributions with their standard errors, the residual and the factor share |
 | `attribution_by_decade` | 06 | The contributions and the residual by decade |
-| `attribution_mandate_cost` | 06 | The cost of the mandate against the tilt alone, split into the factors and the residual |
-| `attribution_newey_west`, `attribution_mandate_cost_newey_west` | 06 | The contributions, the factor total, the residual and the active return of each path, and the cost of the mandate against the tilt alone, each per year with the standard error that takes the months as independent, the Newey-West standard error with six lags and the first-order autocorrelation of the monthly series |
+| `attribution_mandate_cost` | 06 | The cost of the mandate against the industry tilt alone, split into the factors and the residual |
+| `attribution_newey_west`, `attribution_mandate_cost_newey_west` | 06 | The contributions, the factor total, the residual and the active return of each path, and the cost of the mandate against the industry tilt alone, each per year with the standard error that takes the months as independent, the Newey-West standard error with six lags and the first-order autocorrelation of the monthly series |
 | `attribution_monthly` | 06 | The monthly contributions, factor total, residual and active return of all fourteen paths |
 | `attribution_monthly_sample_C3` | 06 | The monthly exposures and contributions of the sample covariance under the mandate |
 | `attribution_betas_mean`, `attribution_betas_2026-08`, `attribution_benchmark_weights` | 06 | The industries' betas to the six factors and their benchmark weights, averaged and in August 2026 |
@@ -84,20 +84,20 @@ The Notebook column gives the numbers of this repository. Files written before t
 | `minimum_variance_monthly_returns`, `minimum_variance_daily_returns` | 10 | The twelve portfolios' monthly excess returns and daily total returns |
 | `minimum_variance_variance_ratio` | 10 | Each portfolio's volatility on monthly and on daily total returns, its variance on months over its variance on days, and the correlation of its daily returns from one day to the next |
 
-## The factor objective
+## The factor tilt
 
 | File | Notebook | What it holds |
 |---|---|---|
-| `factor_objective_curves` | 11 | The factor objective against the budget at three months |
-| `factor_objective_feasibility` | 11 | For each month, the smallest forecast tracking error the mandate allows on the sample covariance, and the objective at each budget |
+| `factor_objective_curves` | 11 | The factor tilt against the risk budget at three months |
+| `factor_objective_feasibility` | 11 | For each month, the smallest forecast tracking error the mandate allows on the sample covariance, and the objective at each risk budget |
 | `factor_objective_capped_step` | 11 | One rebalance at the turnover cap, against the solution without the cap |
 | `factor_objective_worked_2026-08` | 11 | August 2026 industry by industry: weights, betas and each industry's contribution to the objective |
 | `factor_objective_evaluation` | 12 | Table 2's figures for the nineteen paths |
-| `factor_objective_budget_months` | 12 | The months the mandate alone cannot meet, the months each path misses, and the months the budget binds |
+| `factor_objective_budget_months` | 12 | The months the mandate alone cannot meet, the months each path misses, and the months the risk budget binds |
 | `factor_objective_by_decade` | 12 | Realised and forecast tracking error and the objective by decade |
 | `factor_objective_monthly` | 12 | Every path's monthly record |
 | `factor_objective_weights_2026-08` | 12 | Every path's weights in August 2026 |
-| `factor_objective_incidental` | 12 | The exposures the mandate's portfolios carry with no factor objective |
+| `factor_objective_incidental` | 12 | The exposures the mandate's portfolios carry with no factor tilt |
 | `factor_objective_verdicts` | 12 | E1 to E3 and E5 to E7 with their verdicts |
 | `factor_objective_attribution` | 13 | Each path's exposures, the six contributions with their standard errors, the residual, the factor share and the targeted total |
 | `factor_objective_attribution_by_decade` | 13 | The contributions and the targeted total by decade, at 100 basis points |

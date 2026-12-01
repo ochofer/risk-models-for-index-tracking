@@ -298,7 +298,7 @@ def masks(columns, tilt=C.TILT_INDUSTRIES, exclude=()) -> tuple[np.ndarray, np.n
 
 
 # ---------------------------------------------------------------------------
-# The factor objective under the mandate (notebook 11)
+# The factor tilt under the mandate (notebook 11)
 # ---------------------------------------------------------------------------
 # A second problem beside the first, which stays as it is. For a month with
 # benchmark weights b, a monthly covariance Sigma, the industries' betas B to
@@ -353,7 +353,7 @@ def targeted_exposure(B: np.ndarray, s: np.ndarray, w: np.ndarray, b: np.ndarray
 
 def _build_factor(Ls: list, b: np.ndarray, g: np.ndarray, tau_m: float, lower: np.ndarray, upper: np.ndarray,
                   w0: np.ndarray | None, cap: float | None, betas: list | None):
-    """The cvxpy problem of the factor objective: maximise g' (w - b) with g = B s, under the bounds, the beta
+    """The cvxpy problem of the factor tilt: maximise g' (w - b) with g = B s, under the bounds, the beta
     equalities, the turnover cap written as buys and sells, and one budget cone per covariance factor in `Ls`
     (one for the single-covariance problem, five for the robust one). Written in percent, as the robust problem is."""
     N = len(b)
@@ -381,7 +381,7 @@ def solve_factor_objective(Sigma, b: np.ndarray, B: np.ndarray, s: np.ndarray, b
                            w_prev: np.ndarray | None = None, tilt_mask: np.ndarray | None = None, exclude_mask: np.ndarray | None = None,
                            turnover_cap: float = C.TURNOVER_CAP_MONTHLY_ONE_WAY, active_bound: float = C.ACTIVE_WEIGHT_BOUND,
                            tilt_share: float = C.TILT_MAX_SHARE_OF_BENCHMARK, solver: str = C.OPT_SOLVER, tol: float = C.OPT_TOL) -> FactorSolution:
-    """The factor objective under the mandate for one month.
+    """The factor tilt under the mandate for one month.
 
     `Sigma` is one monthly covariance, or a list of them for the robust version, in which the budget holds under
     every covariance at once and beta neutrality under the average of their beta vectors. `B` is N by K, `s` the

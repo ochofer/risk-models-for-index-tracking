@@ -213,22 +213,22 @@ dl.terms dd { margin: 0; }
 <p class="eyebrow">Factor attribution, worked through</p>
 <h1>From industry tilts to factor exposures</h1>
 <p class="dek">A portfolio that holds less oil and utilities than its <span class="term">benchmark</span> ends up long size and short value and investment. This page shows why, industry by industry, with the betas of Kenneth French's 49 industries to the five Fama-French factors and momentum.</p>
-<div class="tiles" aria-label="Case (a), the tilt in the first month of the study, at average betas">
+<div class="tiles" aria-label="Case (a), the industry tilt in the first month of the study, at average betas">
 <div class="tile"><div class="k">Size exposure</div><div class="v">{{a_e_SMB}}</div></div>
 <div class="tile"><div class="k">Value exposure</div><div class="v">{{a_e_HML}}</div></div>
 <div class="tile"><div class="k">Investment exposure</div><div class="v">{{a_e_CMA}}</div></div>
 <div class="tile"><div class="k">Cost at mean factor returns</div><div class="v">{{a_ctot}} bp a year</div></div>
 </div>
-<p class="small">The oil and utilities tilt as it stood in {{first_month_text}}, the first month of the study (case (a) below), at the betas averaged over {{first_month_text}} to {{last_month_text}}.</p>
+<p class="small">The industry tilt on Oil and Utilities as it stood in {{first_month_text}}, the first month of the study (case (a) below), at the betas averaged over {{first_month_text}} to {{last_month_text}}.</p>
 </header>
 
 <section id="portfolio">
 <h2>The portfolio</h2>
-<p class="sub">The benchmark is the cap-weighted combination of the 49 industries. The portfolio tracks it under three rules, the tilt, the exclusions and the bound. The <span class="term">optimiser</span> gives the freed weight to the industries whose returns move closest to the ones removed.</p>
+<p class="sub">The benchmark is the cap-weighted combination of the 49 industries. The portfolio tracks it under three rules, the industry tilt, the exclusions and the bound. The <span class="term">optimiser</span> gives the freed weight to the industries whose returns move closest to the ones removed.</p>
 <div class="tw"><div class="tblwrap"><table class="tbl">
 <thead><tr><th>Rule</th><th>Industries</th><th>Constraint</th></tr></thead>
 <tbody>
-<tr><td><span class="term">Tilt</span></td><td>{{tilt_list}}</td><td>At most {{tilt_share_text}} the benchmark weight. In {{first_month_text}} this removed {{t_oil}} points (pts) of Oil, {{t_util}} pts of Util and {{t_coal}} pts of Coal.</td></tr>
+<tr><td><span class="term">Industry tilt</span></td><td>{{tilt_list}}</td><td>At most {{tilt_share_text}} the benchmark weight. In {{first_month_text}} this removed {{t_oil}} points (pts) of Oil, {{t_util}} pts of Util and {{t_coal}} pts of Coal.</td></tr>
 <tr><td>Exclusions</td><td>{{excl_list}}</td><td>Zero weight. On average they are {{w_smoke}}% and {{w_guns}}% of the benchmark.</td></tr>
 <tr><td>Bound</td><td>All others</td><td>Within {{bound_pts}} pts of the benchmark weight. Food, Telcm, Other, Soda and Agric are among the industries the optimiser overweights in {{last_month_text}}.</td></tr>
 </tbody></table></div></div>
@@ -325,11 +325,11 @@ dl.terms dd { margin: 0; }
 <div class="cases">
 
 <article class="card case">
-<h3>(a) The tilt in {{first_month_text}}</h3>
+<h3>(a) The industry tilt in {{first_month_text}}</h3>
 <p class="setup">The study's sales in its first month, Oil &minus;{{t_oil}} pts, Util &minus;{{t_util}} pts and Coal &minus;{{t_coal}} pts. The purchases are a stylised choice, {{bound_pts}} pts (the bound) to each of Food, Telcm and Other, three of the industries the optimiser overweighted, and the remaining {{a_rest}} pts spread pro rata over the other {{a_nrest}} industries.</p>
 <div class="tw"><div class="tblwrap"><table class="tbl" id="tbl-a"></table></div></div>
 <p class="take">Oil and Util behave like large, cheap, low-investment firms, so selling them makes the portfolio long size and short value and investment. Oil alone accounts for {{a_x_Oil_HML}} = {{a_g_Oil_HML}} of the value exposure.</p>
-<p class="small">Last column: the study's portfolio under the tilt alone, averaged over {{months}} months. Same signs on size, value, profitability and investment, smaller on size, value and investment: Oil fell to {{wa_oil}}% of the benchmark by 2026, and the industries the optimiser overweights in their place (Food, Soda, Telcm, with investment betas of {{b_Telcm_CMA}} to {{b_Food_CMA}}) offset part of the investment exposure.</p>
+<p class="small">Last column: the study's portfolio under the industry tilt alone, averaged over {{months}} months. Same signs on size, value, profitability and investment, smaller on size, value and investment: Oil fell to {{wa_oil}}% of the benchmark by 2026, and the industries the optimiser overweights in their place (Food, Soda, Telcm, with investment betas of {{b_Telcm_CMA}} to {{b_Food_CMA}}) offset part of the investment exposure.</p>
 <button type="button" class="act no-print loadcase" data-case="a">Open in the calculator</button>
 </article>
 
@@ -354,9 +354,9 @@ dl.terms dd { margin: 0; }
 <section id="closing">
 <h2>Reading the attribution</h2>
 <ul class="tight">
-<li><b>Identity.</b> <span class="term">Active return</span> = the six contributions + the <span class="term">residual</span>, the industries' own returns beyond their betas. In the study's portfolio under the tilt alone, built with the sample covariance: {{st_factor}} + {{st_resid_u}} = {{st_active}} bp a year.</li>
-<li><b>Factor share.</b> The six factors explain {{fshare_lo}}% to {{fshare_hi}}% of the variance of the monthly active return across the study's fourteen optimised portfolios, the seven under the mandate and the seven under the tilt alone. A three-industry tilt is mostly an industry bet.</li>
-<li><b>Unintended.</b> The tilt sets a lower weight for Oil and no limit on value. The short value position comes with Oil, because Oil behaves like cheap firms.</li>
+<li><b>Identity.</b> <span class="term">Active return</span> = the six contributions + the <span class="term">residual</span>, the industries' own returns beyond their betas. In the study's portfolio under the industry tilt alone, built with the sample covariance: {{st_factor}} + {{st_resid_u}} = {{st_active}} bp a year.</li>
+<li><b>Factor share.</b> The six factors explain {{fshare_lo}}% to {{fshare_hi}}% of the variance of the monthly active return across the study's fourteen optimised portfolios, the seven under the mandate and the seven under the industry tilt alone. A three-industry tilt is mostly an industry bet.</li>
+<li><b>Unintended.</b> The industry tilt sets a lower weight for Oil and no limit on value. The short value position comes with Oil, because Oil behaves like cheap firms.</li>
 <li><b>Uncompensated.</b> The study's average value exposure, {{st_e_HML}}, has an expected contribution of {{unc_exp}}% a year ({{unc_exp_bp}} bp of cost) against a standard deviation of {{st_hml}} &times; {{vol_HML}}% = {{unc_sd_bp}} bp a year: risk with an expected return close to zero.</li>
 </ul>
 </section>
@@ -380,7 +380,7 @@ dl.terms dd { margin: 0; }
 <dt>Optimised portfolio</dt><dd>The portfolios the optimiser builds month by month with one covariance estimator, or the robust portfolio.</dd> <dt>Optimiser</dt><dd>The routine that chooses the weights closest to the benchmark, in forecast tracking error, under the rules.</dd>
 <dt>Percentage point</dt><dd>The unit of a difference between two weights in per cent (pts).</dd>
 <dt>Residual</dt><dd>The active return minus the factor contributions: the industries' own returns.</dd>
-<dt>Tilt</dt><dd>Holding {{tilt_list}} at no more than {{tilt_share_text}} their benchmark weight.</dd>
+<dt>Industry tilt</dt><dd>Holding {{tilt_list}} at no more than {{tilt_share_text}} their benchmark weight.</dd>
 <dt>Tracking error</dt><dd>The standard deviation of the active return, per year.</dd>
 <dt>Uncompensated</dt><dd>Said of an exposure that adds risk without an expected return that pays for it.</dd>
 <dt>Unintended</dt><dd>Said of an exposure that nobody chose and that arrives as a side effect of another rule.</dd>
@@ -736,7 +736,7 @@ dl.terms dd { margin: 0; }
       var h = ['<thead><tr><th>Factor</th><th class="num">Benchmark beta</th>'];
       cols.forEach(function (c) { h.push('<th class="num">' + c + " beta</th>"); });
       h.push('<th class="num">Exposure</th><th></th><th class="num">bp a year</th>');
-      if (extra) { h.push('<th class="num">Study, tilt only</th>'); }
+      if (extra) { h.push('<th class="num">Study, industry tilt alone</th>'); }
       h.push("</tr></thead><tbody>");
       var tot = 0;
       F.forEach(function (f, k) {

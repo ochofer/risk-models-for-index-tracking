@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which risk model for an index mandate? The results</title>
-<meta name="description" content="Six covariance estimators and a robust portfolio under an index-tracking mandate on Kenneth R. French's 49 US industries, {{first_w}} to {{last_w}}: the tracking error each forecast and realised on monthly returns and on daily returns, the same estimators judged on minimum-variance portfolios, and the factor exposure sought with a budget of tracking error.">
+<meta name="description" content="Six covariance estimators and a robust portfolio under an index-tracking mandate on Kenneth R. French's 49 US industries, {{first_w}} to {{last_w}}: the tracking error each forecast and realised on monthly returns and on daily returns, the same estimators judged on minimum-variance portfolios, and the factor exposure sought with a risk budget of tracking error.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Which risk model for an index mandate? The results">
-<meta property="og:description" content="Six covariance estimators and a robust portfolio under an index-tracking mandate on Kenneth R. French&#x27;s 49 US industries, {{first_w}} to {{last_w}}: the tracking error each forecast and realised on monthly returns and on daily returns, the same estimators judged on minimum-variance portfolios, and the factor exposure sought with a budget of tracking error.">
+<meta property="og:description" content="Six covariance estimators and a robust portfolio under an index-tracking mandate on Kenneth R. French&#x27;s 49 US industries, {{first_w}} to {{last_w}}: the tracking error each forecast and realised on monthly returns and on daily returns, the same estimators judged on minimum-variance portfolios, and the factor exposure sought with a risk budget of tracking error.">
 <meta property="og:url" content="https://www.carlohofer.com/risk-models-for-index-tracking/dashboard/">
 <meta property="og:image" content="https://www.carlohofer.com/risk-models-for-index-tracking/og-risk-models.png">
 <meta property="og:image:width" content="2400">
@@ -204,7 +204,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <p class="ch-back"><a href="https://www.carlohofer.com/projects/risk-models-for-index-tracking/">&larr; Which risk model for an index mandate?</a></p>
 <p class="ch-over">Investment research</p>
 <h1>Which risk model for an index mandate? The results</h1>
-<p class="ch-lead">Six covariance estimators and a robust portfolio under an index-tracking mandate on Kenneth R. French's 49 US industries: the tracking error each forecast and realised, on monthly returns and on daily returns, the same estimators judged on minimum-variance portfolios, and the factor exposure sought by spending a budget of tracking error. The portfolios are simulated, and every figure is drawn from the tables committed with the code.</p>
+<p class="ch-lead">Six covariance estimators and a robust portfolio under an index-tracking mandate on Kenneth R. French's 49 US industries: the tracking error each forecast and realised, on monthly returns and on daily returns, the same estimators judged on minimum-variance portfolios, and the factor exposure sought by spending a risk budget of tracking error. The portfolios are simulated, and every figure is drawn from the tables committed with the code.</p>
 <div class="ch-meta"><span>Simulated on Kenneth R. French's data, vintage {{vintage}}</span><span>Last build: {{build_date}}</span></div>
 <div class="ch-docs"><a href="../note/risk-models-for-index-tracking_note_2026-11.pdf">Note (PDF)</a><a href="https://github.com/ochofer/risk-models-for-index-tracking">Code on GitHub</a></div>
 </div></section>
@@ -226,13 +226,13 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <nav class="ch-map ch-map--summary" aria-label="The study in three parts">
 <a class="ch-map__piece" href="#mandate"><span class="ch-map__n">1</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">Forecast and realised, by covariance estimator, on monthly returns and on daily returns</span></a>
 <a class="ch-map__piece" href="#minvar"><span class="ch-map__n">2</span><span class="ch-map__name">Minimum variance</span><span class="ch-map__sub">The same estimators on minimum-variance portfolios</span></a>
-<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The exposure to four factors sought by spending a budget of tracking error</span></a>
+<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The exposure to four factors sought by spending a risk budget of tracking error</span></a>
 </nav>
 <ul class="kp">
 <li>Under the mandate the four estimators built from three years of daily returns realise {{te_lo}} to {{te_hi}} basis points a year of tracking error, and the monthly sample covariance {{te_monthly}}. On monthly returns the six-factor and principal-component models realise 7 to 9 basis points a year more than the sample covariance and than shrinkage. Each of these four differences is statistically significant at the 5 per cent level on a paired test after Holm's correction. On daily returns the principal-component model realises 3.4 and the six-factor model 4.1 basis points a year more than the sample covariance, and the monthly sample covariance 12.7 more. On daily returns, against the sample covariance on the same five years, the data rule out a gain from RiskMetrics, i.e., a lower tracking error, as large as the one Dom, Howard, Jansen and Lohre (2025) report. Both structured models set the covariance between the residuals of different industries to zero. When they include half of that covariance, the six-factor model realises {{sm_f5}} and the principal-component model {{sm_pc5}} basis points a year on daily returns, against {{sm_f0}} and {{sm_pc0}} without it and the sample covariance's {{sm_s}} (Figure {{n:pt}}). On monthly returns, with half, the six-factor model realises 2.1 and the principal-component model 1.6 basis points a year more than the sample covariance, neither statistically significant at the 5 per cent level after Holm's correction. When the four estimators built from daily returns use only the last three months of them, the six-factor model realises 2.2 and the principal-component model 2.3 basis points a year less than the sample covariance of the same three months on daily returns, each statistically significant at the 5 per cent level after Holm's correction.</li>
 <li>Every estimator's forecast of the tracking error is too low: over 1979 to 2026 the realised active return is {{bias5_pct_lo}} to {{bias5_pct_hi}} per cent more volatile than forecast for the five estimators built from daily returns and {{bias_monthly_pct}} per cent for the sample covariance of 120 monthly returns, whose forecasts are too low in every period. For the five built from daily returns the forecasts are too low mostly before 2000, and from 2000 their bias statistics are {{split5_from_lo}} to {{split5_from_hi}}, none differing from 1 by a margin that is statistically significant at the 5 per cent level, and the data rule out a bias statistic above {{split5_from_rule}} from 2000 (Figure {{n:bias}}). Scaling each forecast by the same optimised portfolio's ratio of realised to forecast tracking error over the previous 60 months brings the five estimators built from daily returns to {{cal5_lo}} to {{cal5_hi}}.</li>
 <li>Dom, Howard, Jansen and Lohre judge estimators by the volatility of the minimum-variance portfolio built from each. Judged that way, the two structured models realise {{mv_struct_lo}} to {{mv_struct_hi}} percentage points a year more than the sample covariance when weights may be negative, on monthly returns and on daily returns, each difference statistically significant at the 5 per cent level after Holm's correction. Long-only, none of the five differences from the sample covariance is statistically significant at that level on monthly returns, and the data rule out a difference of more than about {{mv_lo_rule_d}} percentage points a year for the four estimators built from daily returns and about {{mv_lo_rule_m}} for the monthly sample covariance (Figure {{n:mvt}}).</li>
-<li>The factor objective spends a budget of forecast tracking error on exposure to four factors under the same mandate. At a budget of 100 basis points the combined exposure as the betas of the three years before each month forecast it, which is the quantity the optimiser maximises, is {{fo7_obj_lo}} to {{fo7_obj_hi}} in beta units across the seven optimised portfolios. Measured on the returns, the portfolios realise {{fo7_real_lo}} to {{fo7_real_hi}} of it. Their realised tracking error is {{fo7_te_lo}} to {{fo7_te_hi}} basis points a year. The six factors contributed {{fo7_factor_lo}} to {{fo7_factor_hi}} basis points a year, and the residual, i.e., the part of the active return the factors do not explain, −{{fo7_resid_back_lo}} to −{{fo7_resid_back_hi}}. No optimised portfolio's active return, {{fo7_gross_lo}} to {{fo7_gross_hi}} basis points a year, is statistically significant at the 5 per cent level.</li>
+<li>The factor tilt spends a risk budget of forecast tracking error on exposure to four factors under the same mandate. At a risk budget of 100 basis points the combined exposure as the betas of the three years before each month forecast it, which is the quantity the optimiser maximises, is {{fo7_obj_lo}} to {{fo7_obj_hi}} in beta units across the seven optimised portfolios. Measured on the returns, the portfolios realise {{fo7_real_lo}} to {{fo7_real_hi}} of it. Their realised tracking error is {{fo7_te_lo}} to {{fo7_te_hi}} basis points a year. The six factors contributed {{fo7_factor_lo}} to {{fo7_factor_hi}} basis points a year, and the residual, i.e., the part of the active return the factors do not explain, −{{fo7_resid_back_lo}} to −{{fo7_resid_back_hi}}. No optimised portfolio's active return, {{fo7_gross_lo}} to {{fo7_gross_hi}} basis points a year, is statistically significant at the 5 per cent level.</li>
 </ul>
 </div>
 <aside class="ch-facts"><h3>Key facts</h3><dl>
@@ -240,12 +240,12 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <div class="ch-fact"><dt>Period</dt><dd>{{first_w}} to {{last_w}}, {{months}} months</dd></div>
 <div class="ch-fact"><dt>Universe</dt><dd>French's 49 value-weighted US industry portfolios</dd></div>
 <div class="ch-fact"><dt>Benchmark</dt><dd>The cap-weighted combination of the 49</dd></div>
-<div class="ch-fact"><dt>Mandate</dt><dd>Long-only, every industry outside the tilt within 2 percentage points of its benchmark weight, one-way turnover at most 2 per cent a month, Coal, Oil and Utilities at no more than half their benchmark weight, tobacco and weapons excluded, a beta of one to the benchmark</dd></div>
+<div class="ch-fact"><dt>Mandate</dt><dd>Long-only, every industry outside the industry tilt within 2 percentage points of its benchmark weight, one-way turnover at most 2 per cent a month, Coal, Oil and Utilities at no more than half their benchmark weight, tobacco and weapons excluded, a beta of one to the benchmark</dd></div>
 <div class="ch-fact"><dt>Estimators compared</dt><dd>Sample, Ledoit-Wolf, six-factor and principal-component covariances from three years of daily returns, the sample covariance from 120 monthly returns and RiskMetrics from five years of daily returns, and a robust portfolio built from the first five</dd></div>
 <div class="ch-fact"><dt>Rebalancing</dt><dd>Monthly, from the previous month's weights after the month's returns</dd></div>
 <div class="ch-fact"><dt>Costs</dt><dd>Gross of fees, trading cost at 50 basis points per unit of one-way turnover where stated</dd></div>
 <div class="ch-fact"><dt>Minimum variance</dt><dd>The unconstrained and the long-only minimum-variance portfolios of the daily sample covariance, RiskMetrics, shrinkage, the principal-component and six-factor models and the monthly sample covariance, each tested against the daily sample covariance's on monthly returns and on daily returns</dd></div>
-<div class="ch-fact"><dt>Factor exposure</dt><dd>The factor objective at a budget of 75, 100 or 150 bp of forecast tracking error, four targeted factors</dd></div>
+<div class="ch-fact"><dt>Factor exposure</dt><dd>The factor tilt at a risk budget of 75, 100 or 150 bp of forecast tracking error, four targeted factors</dd></div>
 <div class="ch-fact"><dt>Settings</dt><dd>Every setting is in the <a href="https://github.com/ochofer/risk-models-for-index-tracking">code</a> with its source</dd></div>
 </dl></aside>
 </div>
@@ -275,10 +275,10 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <nav class="ch-map" aria-label="The study in three parts">
 <a class="ch-map__piece" href="#mandate" aria-current="step"><span class="ch-map__n">1</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">Forecast and realised, by covariance estimator, on monthly returns and on daily returns</span></a>
 <a class="ch-map__piece" href="#minvar"><span class="ch-map__n">2</span><span class="ch-map__name">Minimum variance</span><span class="ch-map__sub">The same estimators on minimum-variance portfolios</span></a>
-<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The exposure to four factors sought by spending a budget of tracking error</span></a>
+<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The exposure to four factors sought by spending a risk budget of tracking error</span></a>
 </nav>
 <p class="ch-view-lead">How much tracking error each estimator forecast and realised under the mandate, and what the active return was.</p>
-<p class="lead">A portfolio of French's 49 industries tracks their cap-weighted combination under a mandate of the kind an enhanced index fund runs (long-only, every industry outside the tilt within 2 percentage points of its benchmark weight, one-way turnover of at most 2 per cent a month, Coal, Oil and Utilities at no more than half their benchmark weight, tobacco and weapons excluded, a beta of one), with the forecast from one of six covariance estimators or a robust portfolio built from five of them. Each month's weights are formed from data available before the month, over {{months}} months from {{first_w}} to {{last_w}}.</p>
+<p class="lead">A portfolio of French's 49 industries tracks their cap-weighted combination under a mandate of the kind an enhanced index fund runs (long-only, every industry outside the industry tilt within 2 percentage points of its benchmark weight, one-way turnover of at most 2 per cent a month, Coal, Oil and Utilities at no more than half their benchmark weight, tobacco and weapons excluded, a beta of one), with the forecast from one of six covariance estimators or a robust portfolio built from five of them. Each month's weights are formed from data available before the month, over {{months}} months from {{first_w}} to {{last_w}}.</p>
 
 <figure class="fig" data-key="pt" data-kind="figure" id="{{id:pt}}">
 <h2>Figure {{n:pt}} | Each estimator against the sample covariance under the mandate, on monthly returns and on daily returns, {{first_w}} to {{last_w}}</h2>
@@ -295,10 +295,10 @@ dl.terms dd { margin: 0 0 0 1rem; }
 
 <figure class="fig" data-key="bias" data-kind="figure" id="{{id:bias}}">
 <h2>Figure {{n:bias}} | Forecast bias by decade under the mandate, {{first_w}} to {{last_w}}</h2>
-<p class="cap">The bias statistic of the forecast as made and of the calibrated forecast, over the whole period and by decade, under the mandate or under the tilt alone. It is 1 for an accurate forecast and above 1 when the forecast is too low. Below the heat map, the whole-period statistic with its 95 per cent band, i.e., the interval between the 2.5th and 97.5th percentiles of a block bootstrap.</p>
+<p class="cap">The bias statistic of the forecast as made and of the calibrated forecast, over the whole period and by decade, under the mandate or under the industry tilt alone. It is 1 for an accurate forecast and above 1 when the forecast is too low. Below the heat map, the whole-period statistic with its 95 per cent band, i.e., the interval between the 2.5th and 97.5th percentiles of a block bootstrap.</p>
 <p class="text">Over the whole period the bias statistic is {{bias5_lo}} to {{bias5_hi}} for the five estimators built from daily returns and {{bias_monthly}} for the monthly sample covariance. The underestimate is largest in 1979 to 1989, {{bias5_dec_first_lo}} to {{bias5_dec_first_hi}} on the five estimators built from daily returns, when the oil shock fell on a portfolio tilted away from Oil. Scaling each month's forecast by the same optimised portfolio's ratio of realised to forecast tracking error over the previous 60 months, with nothing from the future, brings the five estimators built from daily returns to {{cal5_lo}} to {{cal5_hi}} over the whole period. Six of the seven 95 per cent bands of the forecast as made lie above 1, and the robust portfolio's ({{robust_band_lo}} to {{robust_band_hi}}) contains 1. Of the calibrated forecast's seven bands, {{bands_cal_with_one_w}} contain 1.</p>
 <div class="ctl" role="group" aria-label="Forecast"><span class="lab">Forecast:</span><button type="button" data-bias="raw" aria-pressed="true">As made</button><button type="button" data-bias="cal" aria-pressed="false">Calibrated on the previous 60 months</button></div>
-<div class="ctl" role="group" aria-label="Constraint set"><span class="lab">Rules:</span><button type="button" data-bset="C3" aria-pressed="true">The mandate</button><button type="button" data-bset="C3 tilt only" aria-pressed="false">The tilt alone</button></div>
+<div class="ctl" role="group" aria-label="Constraint set"><span class="lab">Rules:</span><button type="button" data-bset="C3" aria-pressed="true">The mandate</button><button type="button" data-bset="C3 tilt only" aria-pressed="false">The industry tilt alone</button></div>
 <div class="panels stack">
 <div class="panel"><h4>Bias statistic, whole period and by decade</h4><div id="f2" class="chart"></div></div>
 <div class="panel"><h4>Whole period, with the 95 per cent band from the block bootstrap</h4><div id="f2b" class="chart short"></div></div>
@@ -311,20 +311,20 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <figure class="fig" data-key="frontier" data-kind="figure" id="{{id:frontier}}">
 <h2>Figure {{n:frontier}} | Realised tracking error as the constraints accumulate, {{first_w}} to {{last_w}}</h2>
 <p class="cap">Five constraint sets from long-only to the mandate, one dot per estimator at each step, in basis points a year.</p>
-<p class="text">Nearly all of the realised tracking error comes from the tilt. Long-only and the bound leave the portfolio at the benchmark. The turnover limit adds {{c2_lo}} to {{c2_hi}} basis points a year, and the tilt brings the tracking error to {{tilt_te_lo}} to {{tilt_te_hi}}. The exclusions with the beta constraint add {{c3_add_lo}} to {{c3_add_hi}} more.</p>
+<p class="text">Nearly all of the realised tracking error comes from the industry tilt. Long-only and the bound leave the portfolio at the benchmark. The turnover limit adds {{c2_lo}} to {{c2_hi}} basis points a year, and the industry tilt brings the tracking error to {{tilt_te_lo}} to {{tilt_te_hi}}. The exclusions with the beta constraint add {{c3_add_lo}} to {{c3_add_hi}} more.</p>
 <div id="f3" class="chart"></div>
 <button type="button" class="tbtn" data-table="f3" aria-pressed="false">Table</button><div class="tbl tw" id="t-f3" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees.</p>
 <p class="src">Source: Kenneth R. French Data Library and author's calculations. Monthly, {{first_w}} to {{last_w}}, US industries, USD.</p>
 </figure>
 
-<div class="ctl pairctl" role="group" aria-label="Constraint set, figures {{n:cum}} and {{n:roll}}"><span class="lab">Rules, figures {{n:cum}} and {{n:roll}}:</span><button type="button" data-set="C3" aria-pressed="true">The mandate</button><button type="button" data-set="C3 tilt only" aria-pressed="false">The tilt alone</button></div>
+<div class="ctl pairctl" role="group" aria-label="Constraint set, figures {{n:cum}} and {{n:roll}}"><span class="lab">Rules, figures {{n:cum}} and {{n:roll}}:</span><button type="button" data-set="C3" aria-pressed="true">The mandate</button><button type="button" data-set="C3 tilt only" aria-pressed="false">The industry tilt alone</button></div>
 <div class="ctl hlbox" role="group" aria-label="Highlighted portfolio, figures {{n:cum}} and {{n:roll}}"><span class="lab">Highlight, figures {{n:cum}} and {{n:roll}}:</span></div>
 <div class="ch-pair">
 <figure class="fig" data-key="cum" data-kind="figure" id="{{id:cum}}">
 <h2>Figure {{n:cum}} | Cumulative active return of one optimised portfolio, {{first_w}} to {{last_w}}</h2>
-<p class="cap">The highlighted portfolio's cumulative active return (portfolio minus benchmark) in percentage points, the other six in grey, under the mandate or under the tilt alone.</p>
-<p class="text">The tilt alone is associated with an active return of {{tilt_lo}} to {{tilt_hi}} basis points a year against a standard error of {{tilt_se_lo}} to {{tilt_se_hi}}. The exclusions and the beta constraint cost {{mandate_lo}} to {{mandate_hi}} basis points a year against the tilt alone, so under the mandate the mean active return is {{gross_lo}} to {{gross_hi}} basis points a year. No optimised portfolio's active return is statistically significant at the 5 per cent level. The data rule out a cost of the tilt alone of more than about 21 basis points a year. Under the mandate the largest cumulative fall of the active return was {{fall_lo}} to {{fall_hi}} basis points, with {{trough_count_w}} of the seven troughs in {{trough_common}}. Under the mandate 49 to 52 per cent of months had a positive active return.</p>
+<p class="cap">The highlighted portfolio's cumulative active return (portfolio minus benchmark) in percentage points, the other six in grey, under the mandate or under the industry tilt alone.</p>
+<p class="text">The industry tilt alone is associated with an active return of {{tilt_lo}} to {{tilt_hi}} basis points a year against a standard error of {{tilt_se_lo}} to {{tilt_se_hi}}. The exclusions and the beta constraint cost {{mandate_lo}} to {{mandate_hi}} basis points a year against the industry tilt alone, so under the mandate the mean active return is {{gross_lo}} to {{gross_hi}} basis points a year. No optimised portfolio's active return is statistically significant at the 5 per cent level. The data rule out a cost of the industry tilt alone of more than about 21 basis points a year. Under the mandate the largest cumulative fall of the active return was {{fall_lo}} to {{fall_hi}} basis points, with {{trough_count_w}} of the seven troughs in {{trough_common}}. Under the mandate 49 to 52 per cent of months had a positive active return.</p>
 <div id="f4" class="chart"></div>
 <button type="button" class="tbtn" data-table="f4" aria-pressed="false">Table</button><div class="tbl tw" id="t-f4" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees and trading costs.</p>
@@ -333,8 +333,8 @@ dl.terms dd { margin: 0 0 0 1rem; }
 
 <figure class="fig" data-key="roll" data-kind="figure" id="{{id:roll}}">
 <h2>Figure {{n:roll}} | Realised against forecast tracking error over rolling {{window}}-month windows, {{roll_first_w}} to {{last_w}}</h2>
-<p class="cap">For the highlighted portfolio, the tracking error realised over the {{window}} months ending in each month (navy) beside the mean forecast over the same months (grey), in basis points a year, under the mandate or under the tilt alone. The dotted line is the median of the seven realised values.</p>
-<p class="text">The realised value lies above the mean forecast in {{roll_below_lo}} to {{roll_below_hi}} per cent of the windows, by optimised portfolio, under the mandate. The median across the seven optimised portfolios peaks at {{roll_max}} basis points in {{roll_max_w}}, falls to {{roll_min}} in {{roll_min_w}} and ends at {{roll_last}} in {{last_w}}. Under the tilt alone it peaks at {{roll_tilt_max}} and ends at {{roll_tilt_last}}. The whole-period figures of Table {{n:kf}} are averages over windows that differ this much.</p>
+<p class="cap">For the highlighted portfolio, the tracking error realised over the {{window}} months ending in each month (navy) beside the mean forecast over the same months (grey), in basis points a year, under the mandate or under the industry tilt alone. The dotted line is the median of the seven realised values.</p>
+<p class="text">The realised value lies above the mean forecast in {{roll_below_lo}} to {{roll_below_hi}} per cent of the windows, by optimised portfolio, under the mandate. The median across the seven optimised portfolios peaks at {{roll_max}} basis points in {{roll_max_w}}, falls to {{roll_min}} in {{roll_min_w}} and ends at {{roll_last}} in {{last_w}}. Under the industry tilt alone it peaks at {{roll_tilt_max}} and ends at {{roll_tilt_last}}. The whole-period figures of Table {{n:kf}} are averages over windows that differ this much.</p>
 <div id="f-roll" class="chart legendy"></div>
 <button type="button" class="tbtn" data-table="f-roll" aria-pressed="false">Table</button><div class="tbl tw" id="t-f-roll" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees. Each window's realised tracking error is the standard deviation of its {{window}} monthly active returns times the square root of twelve, and its forecast the mean of the {{window}} monthly forecasts.</p>
@@ -344,9 +344,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
 
 <figure class="fig" data-key="weights" data-kind="figure" id="{{id:weights}}">
 <h2>Figure {{n:weights}} | The active weights of one optimised portfolio in {{last_w}}, industry by industry</h2>
-<p class="cap">Each of the 49 industries as a bar: the highlighted portfolio's weight minus the benchmark's, in percentage points, from the largest overweight to the largest underweight, under the mandate or under the tilt alone. The dotted lines are the bound of 2 percentage points. The tilted industries are in orange and the excluded ones in red.</p>
-<p class="text">For the sample covariance under the mandate in {{last_w}}, {{w_sample_held}} of the 49 industries are held, {{w_sample_bound}} sit at the bound, and the largest overweight is {{w_sample_over}} at {{w_sample_over_pp}} percentage points above its benchmark weight. Oil is held at {{w_oil_sample}} per cent against the benchmark's {{w_oil_bench}} and Utilities at {{w_util_sample}} against {{w_util_bench}}, the tilt's half.</p>
-<div class="ctl" role="group" aria-label="Constraint set"><span class="lab">Rules:</span><button type="button" data-set="C3" aria-pressed="true">The mandate</button><button type="button" data-set="C3 tilt only" aria-pressed="false">The tilt alone</button></div>
+<p class="cap">Each of the 49 industries as a bar: the highlighted portfolio's weight minus the benchmark's, in percentage points, from the largest overweight to the largest underweight, under the mandate or under the industry tilt alone. The dotted lines are the bound of 2 percentage points. The tilted industries are in orange and the excluded ones in red.</p>
+<p class="text">For the sample covariance under the mandate in {{last_w}}, {{w_sample_held}} of the 49 industries are held, {{w_sample_bound}} sit at the bound, and the largest overweight is {{w_sample_over}} at {{w_sample_over_pp}} percentage points above its benchmark weight. Oil is held at {{w_oil_sample}} per cent against the benchmark's {{w_oil_bench}} and Utilities at {{w_util_sample}} against {{w_util_bench}}, the industry tilt's half.</p>
+<div class="ctl" role="group" aria-label="Constraint set"><span class="lab">Rules:</span><button type="button" data-set="C3" aria-pressed="true">The mandate</button><button type="button" data-set="C3 tilt only" aria-pressed="false">The industry tilt alone</button></div>
 <div class="ctl hlbox" role="group" aria-label="Highlighted portfolio"><span class="lab">Highlight:</span></div>
 <div id="f-weights" class="chart legendy"></div>
 <button type="button" class="tbtn" data-table="f-weights" aria-pressed="false">Table</button><div class="tbl tw" id="t-f-weights" hidden></div>
@@ -369,9 +369,9 @@ dl.terms dd { margin: 0 0 0 1rem; }
 
 <figure class="fig" data-key="att" data-kind="figure" id="{{id:att}}">
 <h2>Figure {{n:att}} | Where the active return came from, {{first_w}} to {{last_w}}</h2>
-<p class="cap">First panel: the mean active exposure of each optimised portfolio to the six factors (the beta of one to the benchmark shows in the market column). Second panel: the six factor contributions and the residual, in basis points a year, with the active return as the black mark, under the mandate or under the tilt alone.</p>
-<p class="text">The attribution splits each optimised portfolio's active return into six factor contributions and a residual, i.e., the part the factors do not explain. The factors explain {{share_lo}} to {{share_hi}} per cent of the variance of the active return across the fourteen optimised portfolios, the seven under the mandate and the seven under the tilt alone. Under the tilt alone the factor contributions are −{{factor_hi}} to −{{factor_lo}} basis points a year and the residual +{{resid_lo}} to +{{resid_hi}}: the industries bought in place of Oil and Utilities returned more than Oil and Utilities did, beyond what their factor exposures explain, a combination that need not recur.</p>
-<div class="ctl" role="group" aria-label="Constraint set"><span class="lab">Rules:</span><button type="button" data-aset="C3" aria-pressed="true">The mandate</button><button type="button" data-aset="C3 tilt only" aria-pressed="false">The tilt alone</button></div>
+<p class="cap">First panel: the mean active exposure of each optimised portfolio to the six factors (the beta of one to the benchmark shows in the market column). Second panel: the six factor contributions and the residual, in basis points a year, with the active return as the black mark, under the mandate or under the industry tilt alone.</p>
+<p class="text">The attribution splits each optimised portfolio's active return into six factor contributions and a residual, i.e., the part the factors do not explain. The factors explain {{share_lo}} to {{share_hi}} per cent of the variance of the active return across the fourteen optimised portfolios, the seven under the mandate and the seven under the industry tilt alone. Under the industry tilt alone the factor contributions are −{{factor_hi}} to −{{factor_lo}} basis points a year and the residual +{{resid_lo}} to +{{resid_hi}}: the industries bought in place of Oil and Utilities returned more than Oil and Utilities did, beyond what their factor exposures explain, a combination that need not recur.</p>
+<div class="ctl" role="group" aria-label="Constraint set"><span class="lab">Rules:</span><button type="button" data-aset="C3" aria-pressed="true">The mandate</button><button type="button" data-aset="C3 tilt only" aria-pressed="false">The industry tilt alone</button></div>
 <div class="panels stack">
 <div class="panel"><h4>Mean active exposure, beta units</h4><div id="f6a" class="chart short"></div></div>
 <div class="panel"><h4>Contributions, residual and active return, bp a year</h4><div id="f6b" class="chart"></div></div>
@@ -384,7 +384,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <figure class="fig" data-key="attdec" data-kind="figure" id="{{id:attdec}}">
 <h2>Figure {{n:attdec}} | The attribution by decade, sample covariance under the mandate, {{first_w}} to {{last_w}}</h2>
 <p class="cap">The six factor contributions and the residual per decade, in basis points a year, with the active return as the black mark.</p>
-<p class="text">The factor part was largest in 1979 to 1989, the decade in which the tilt away from Oil was largest and the oil price doubled and then collapsed. In the later decades the contributions are small and of either sign.</p>
+<p class="text">The factor part was largest in 1979 to 1989, the decade in which the industry tilt away from Oil was largest and the oil price doubled and then collapsed. In the later decades the contributions are small and of either sign.</p>
 <div id="f7" class="chart"></div>
 <button type="button" class="tbtn" data-table="f7" aria-pressed="false">Table</button><div class="tbl tw" id="t-f7" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees and trading costs.</p>
@@ -392,11 +392,11 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </figure>
 
 <figure class="fig" data-key="opt" data-kind="figure" id="{{id:opt}}">
-<h2>Figure {{n:opt}} | The optimiser: the tilt's forecast cost at three dates, and the turnover limit from 1/N</h2>
-<p class="cap">First panel: the forecast tracking error of the tilt alone (hollow) and of the mandate (filled) at {{opt_months_w}}, by estimator. Second panel: from 1/N, the forecast tracking error after each monthly rebalance at the turnover limit, with the distance left to the benchmark written at five points.</p>
-<p class="text">The tilt costs {{tilt_cost_last}} basis points a year of forecast tracking error at {{last_opt_month_w}} and up to {{tilt_cost_first}} at {{first_opt_month_w}}, when Oil held 15 per cent of the benchmark. Starting from 1/N, which is {{speed_start}} of one-way turnover away from the benchmark, {{speed_months}} rebalances at the limit of {{speed_cap}} per cent bring the forecast tracking error from {{speed_te_first}} to {{speed_te_last}} basis points a year, with {{speed_left}} of one-way turnover still to trade to reach the benchmark: the optimiser first trades the industries that reduce the tracking error most, which is a different order from the one that closes the distance to the benchmark.</p>
+<h2>Figure {{n:opt}} | The optimiser: the industry tilt's forecast cost at three dates, and the turnover limit from 1/N</h2>
+<p class="cap">First panel: the forecast tracking error of the industry tilt alone (hollow) and of the mandate (filled) at {{opt_months_w}}, by estimator. Second panel: from 1/N, the forecast tracking error after each monthly rebalance at the turnover limit, with the distance left to the benchmark written at five points.</p>
+<p class="text">The industry tilt costs {{tilt_cost_last}} basis points a year of forecast tracking error at {{last_opt_month_w}} and up to {{tilt_cost_first}} at {{first_opt_month_w}}, when Oil held 15 per cent of the benchmark. Starting from 1/N, which is {{speed_start}} of one-way turnover away from the benchmark, {{speed_months}} rebalances at the limit of {{speed_cap}} per cent bring the forecast tracking error from {{speed_te_first}} to {{speed_te_last}} basis points a year, with {{speed_left}} of one-way turnover still to trade to reach the benchmark: the optimiser first trades the industries that reduce the tracking error most, which is a different order from the one that closes the distance to the benchmark.</p>
 <div class="panels">
-<div class="panel"><h4>The tilt's cost by estimator, bp a year</h4><div id="f8a" class="chart"></div></div>
+<div class="panel"><h4>The industry tilt's cost by estimator, bp a year</h4><div id="f8a" class="chart"></div></div>
 <div class="panel"><h4>The turnover limit from 1/N, bp a year</h4><div id="f8b" class="chart"></div></div>
 </div>
 <button type="button" class="tbtn" data-table="f8" aria-pressed="false">Table</button><div class="tbl tw" id="t-f8" hidden></div>
@@ -415,8 +415,8 @@ dl.terms dd { margin: 0 0 0 1rem; }
 
 <figure class="fig" data-key="comp" data-kind="figure" id="{{id:comp}}">
 <h2>Figure {{n:comp}} | The benchmark's composition: the eight largest industries, {{bench_first_w}} to {{last_w}}</h2>
-<p class="cap">The share of each of the eight largest industries on average ({{top_ind}}), every third month, on one scale, with the industries the tilt holds at half their weight in orange.</p>
-<p class="text">The benchmark's own composition moved: {{tilted_in_top}} the tilt holds at half their weight, and Oil's share fell from {{oil_first}} per cent at {{first_w}} to {{oil_last}} per cent at {{last_w}}, so the tilt's size moved with it.</p>
+<p class="cap">The share of each of the eight largest industries on average ({{top_ind}}), every third month, on one scale, with the industries the industry tilt holds at half their weight in orange.</p>
+<p class="text">The benchmark's own composition moved: {{tilted_in_top}} the industry tilt holds at half their weight, and Oil's share fell from {{oil_first}} per cent at {{first_w}} to {{oil_last}} per cent at {{last_w}}, so the industry tilt's size moved with it.</p>
 <div id="f10" class="chart tall"></div>
 <button type="button" class="tbtn" data-table="f10" aria-pressed="false">Table</button><div class="tbl tw" id="t-f10" hidden></div>
 <p class="src">Source: Kenneth R. French Data Library and author's calculations. Monthly, {{bench_first_w}} to {{last_w}}, US industries.</p>
@@ -427,7 +427,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <nav class="ch-map" aria-label="The study in three parts">
 <a class="ch-map__piece" href="#mandate"><span class="ch-map__n">1</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">Forecast and realised, by covariance estimator, on monthly returns and on daily returns</span></a>
 <a class="ch-map__piece" href="#minvar" aria-current="step"><span class="ch-map__n">2</span><span class="ch-map__name">Minimum variance</span><span class="ch-map__sub">The same estimators on minimum-variance portfolios</span></a>
-<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The exposure to four factors sought by spending a budget of tracking error</span></a>
+<a class="ch-map__piece" href="#factor"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The exposure to four factors sought by spending a risk budget of tracking error</span></a>
 </nav>
 <p class="ch-view-lead">The same estimators judged as Dom, Howard, Jansen and Lohre (2025) judge theirs, by the volatility of the minimum-variance portfolio built from each.</p>
 <p class="lead">Dom, Howard, Jansen and Lohre (2025) judge covariance estimators by the realised volatility of the minimum-variance portfolio built from each, on the 500 largest US stocks. Here, each month, six estimates build an unconstrained and a long-only minimum-variance portfolio of the 49 industries from the data before the month, and each portfolio is held for the month, over {{months}} months from {{first_w}} to {{last_w}}. The six are the daily sample covariance, RiskMetrics, shrinkage, the principal-component and six-factor models and the monthly sample covariance. Each portfolio is compared with the daily sample covariance's with the paired variance test, on the monthly return less the one-month Treasury bill rate, called the excess return, and on daily total returns. Holm's correction runs across the five comparisons of each panel.</p>
@@ -464,27 +464,27 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <nav class="ch-map" aria-label="The study in three parts">
 <a class="ch-map__piece" href="#mandate"><span class="ch-map__n">1</span><span class="ch-map__name">Tracking error</span><span class="ch-map__sub">Forecast and realised, by covariance estimator, on monthly returns and on daily returns</span></a>
 <a class="ch-map__piece" href="#minvar"><span class="ch-map__n">2</span><span class="ch-map__name">Minimum variance</span><span class="ch-map__sub">The same estimators on minimum-variance portfolios</span></a>
-<a class="ch-map__piece" href="#factor" aria-current="step"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The exposure to four factors sought by spending a budget of tracking error</span></a>
+<a class="ch-map__piece" href="#factor" aria-current="step"><span class="ch-map__n">3</span><span class="ch-map__name">Factor exposure</span><span class="ch-map__sub">The exposure to four factors sought by spending a risk budget of tracking error</span></a>
 </nav>
-<p class="ch-view-lead">The exposure to four factors sought by spending a budget of forecast tracking error, and the tracking error and return that followed.</p>
-<p class="lead">The same mandate, with the question the other way round. Each month the optimiser spends a budget of forecast tracking error, {{fo_budgets}} basis points a year, on the <i>factor objective</i>, i.e., the sum of the portfolio's active exposures to value, profitability, investment and momentum, under every rule of the mandate. Nineteen optimised portfolios run over the {{months}} months from {{first_w}} to {{last_w}}, fifteen <i>main portfolios</i> (five of the covariance estimators at the three budgets, all but RiskMetrics) and four more at 100 basis points (the robust portfolio, RiskMetrics, and the sample covariance targeting value alone and momentum alone). The targeted factors' contributions are their realised returns over these months times the forecast exposures, and the study estimates no premium.</p>
+<p class="ch-view-lead">The exposure to four factors sought by spending a risk budget of forecast tracking error, and the tracking error and return that followed.</p>
+<p class="lead">The same mandate, with the question the other way round. Each month the optimiser spends a risk budget of forecast tracking error, {{fo_budgets}} basis points a year, on the <i>factor tilt</i>, i.e., the sum of the portfolio's active exposures to value, profitability, investment and momentum, under every rule of the mandate. Nineteen optimised portfolios run over the {{months}} months from {{first_w}} to {{last_w}}, fifteen <i>main portfolios</i> (five of the covariance estimators at the three risk budgets, all but RiskMetrics) and four more at 100 basis points (the robust portfolio, RiskMetrics, and the sample covariance targeting value alone and momentum alone). The targeted factors' contributions are their realised returns over these months times the forecast exposures, and the study estimates no premium.</p>
 
 <div class="fig" data-key="fokf" data-kind="table" id="{{id:fokf}}-block">
-<h2 id="{{id:fokf}}">Table {{n:fokf}} | Key figures of the factor objective's optimised portfolios, {{first_w}} to {{last_w}}</h2>
-<p class="cap">One row per optimised portfolio, {{months}} months. Tracking error, active return, its standard error and cost in basis points a year. The factor objective in beta units and the exposure per basis point of realised tracking error. The attribution of each optimised portfolio, its factor share and its gap per unit are in the table under Figure {{n:foatt}}.</p>
+<h2 id="{{id:fokf}}">Table {{n:fokf}} | Key figures of the factor tilt's optimised portfolios, {{first_w}} to {{last_w}}</h2>
+<p class="cap">One row per optimised portfolio, {{months}} months. Tracking error, active return, its standard error and cost in basis points a year. The factor tilt in beta units and the exposure per basis point of realised tracking error. The attribution of each optimised portfolio, its factor share and its gap per unit are in the table under Figure {{n:foatt}}.</p>
 <div class="tw"><div class="tscroll" id="table2"></div></div>
-<p class="basis">Simulated. Monthly rebalancing. Before fees. Trading cost at 50 basis points per unit of one-way turnover, and the net active return is the gross less the mean cost, so it carries the gross return's standard error. The main portfolios are five of the estimators at the three budgets, the four others sensitivities at 100 basis points.</p>
+<p class="basis">Simulated. Monthly rebalancing. Before fees. Trading cost at 50 basis points per unit of one-way turnover, and the net active return is the gross less the mean cost, so it carries the gross return's standard error. The main portfolios are five of the estimators at the three risk budgets, the four others sensitivities at 100 basis points.</p>
 <p class="src">Source: Kenneth R. French Data Library and author's calculations. Monthly, {{first_w}} to {{last_w}}, US industries, USD.</p>
 </div>
 
 <figure class="fig" data-key="obj" data-kind="figure" id="{{id:obj}}">
-<h2>Figure {{n:obj}} | The factor objective against the budget, by estimator</h2>
-<p class="cap">First panel: the mean factor objective, the four exposures together in beta units, at each budget, one line per estimator, with the robust portfolio and RiskMetrics at 100 basis points as single marks. Second panel: the four exposures at the chosen budget, stacked, with the two single-factor portfolios beside the five estimators run at every budget, at 100.</p>
-<p class="text">At a budget of 100 basis points the combined exposure to the four factors as the betas of the three years before each month forecast it, which is the quantity the optimiser maximises, is {{fo7_obj_lo}} to {{fo7_obj_hi}} across the seven optimised portfolios. On the five estimators run at every budget it is {{fo_obj150_lo}} to {{fo_obj150_hi}} at 150 and {{fo_obj75_lo}} to {{fo_obj75_hi}} at 75. Each targeted exposure is positive in all seven optimised portfolios at 100, and their average rises with the budget on every estimator. The forecast tracking error is within one basis point of the budget in {{fo_e1_lo}} to {{fo_e1_hi}} per cent of the months in which the mandate's tracking-error-minimising portfolio is within the budget. The exposure at 100 is uneven across the factors: profitability {{fo7_prof_lo}} to {{fo7_prof_hi}}, investment {{fo7_inv_lo}} to {{fo7_inv_hi}}, value {{fo7_value_lo}} to {{fo7_value_hi}} and momentum {{fo7_mom_lo}} to {{fo7_mom_hi}}, because the optimiser raises the betas it can raise at the least tracking error within the bounds, and momentum's industry betas are the smallest and change fastest. The exposure per basis point of realised tracking error is {{fo7_perbp_lo}} to {{fo7_perbp_hi}} across the seven optimised portfolios. On the four estimators built from three years of daily returns, the exposures per basis point lie within {{fo_perbp_pct}} per cent of one another.</p>
-<div class="ctl" role="group" aria-label="Budget"><span class="lab">Budget, second panel:</span><button type="button" data-budget="75" aria-pressed="false">75 bp</button><button type="button" data-budget="100" aria-pressed="true">100 bp</button><button type="button" data-budget="150" aria-pressed="false">150 bp</button></div>
+<h2>Figure {{n:obj}} | The factor tilt against the risk budget, by estimator</h2>
+<p class="cap">First panel: the mean factor tilt, the four exposures together in beta units, at each risk budget, one line per estimator, with the robust portfolio and RiskMetrics at 100 basis points as single marks. Second panel: the four exposures at the chosen risk budget, stacked, with the two single-factor portfolios beside the five estimators run at every risk budget, at 100.</p>
+<p class="text">At a risk budget of 100 basis points the combined exposure to the four factors as the betas of the three years before each month forecast it, which is the quantity the optimiser maximises, is {{fo7_obj_lo}} to {{fo7_obj_hi}} across the seven optimised portfolios. On the five estimators run at every risk budget it is {{fo_obj150_lo}} to {{fo_obj150_hi}} at 150 and {{fo_obj75_lo}} to {{fo_obj75_hi}} at 75. Each targeted exposure is positive in all seven optimised portfolios at 100, and their average rises with the risk budget on every estimator. The forecast tracking error is within one basis point of the risk budget in {{fo_e1_lo}} to {{fo_e1_hi}} per cent of the months in which the mandate's tracking-error-minimising portfolio is within the risk budget. The exposure at 100 is uneven across the factors: profitability {{fo7_prof_lo}} to {{fo7_prof_hi}}, investment {{fo7_inv_lo}} to {{fo7_inv_hi}}, value {{fo7_value_lo}} to {{fo7_value_hi}} and momentum {{fo7_mom_lo}} to {{fo7_mom_hi}}, because the optimiser raises the betas it can raise at the least tracking error within the bounds, and momentum's industry betas are the smallest and change fastest. The exposure per basis point of realised tracking error is {{fo7_perbp_lo}} to {{fo7_perbp_hi}} across the seven optimised portfolios. On the four estimators built from three years of daily returns, the exposures per basis point lie within {{fo_perbp_pct}} per cent of one another.</p>
+<div class="ctl" role="group" aria-label="Risk budget"><span class="lab">Risk budget, second panel:</span><button type="button" data-budget="75" aria-pressed="false">75 bp</button><button type="button" data-budget="100" aria-pressed="true">100 bp</button><button type="button" data-budget="150" aria-pressed="false">150 bp</button></div>
 <div class="panels">
-<div class="panel"><h4>Mean factor objective against the budget, beta units</h4><div id="f-obj-a" class="chart legendy"></div></div>
-<div class="panel"><h4>The four exposures at the chosen budget, beta units</h4><div id="f-obj-b" class="chart legendy"></div></div>
+<div class="panel"><h4>Mean factor tilt against the risk budget, beta units</h4><div id="f-obj-a" class="chart legendy"></div></div>
+<div class="panel"><h4>The four exposures at the chosen risk budget, beta units</h4><div id="f-obj-b" class="chart legendy"></div></div>
 </div>
 <button type="button" class="tbtn" data-table="f-obj" aria-pressed="false">Table</button><div class="tbl tw" id="t-f-obj" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. The exposures are means over the {{months}} months, in beta units: the portfolio's beta to the factor minus the benchmark's, with the betas of the three years before each month.</p>
@@ -492,20 +492,20 @@ dl.terms dd { margin: 0 0 0 1rem; }
 </figure>
 
 <figure class="fig" data-key="fote" data-kind="figure" id="{{id:fote}}">
-<h2>Figure {{n:fote}} | Realised tracking error against the budget, by estimator</h2>
-<p class="cap">The tracking error each optimised portfolio realised, in basis points a year, against its budget, one line per estimator. The dotted diagonal marks a realised tracking error equal to the budget.</p>
-<p class="text">At 100 basis points the seven optimised portfolios realise {{fo7_te_lo}} to {{fo7_te_hi}} basis points a year, {{fo7_over_lo}} to {{fo7_over_hi}} per cent above the budget, and the monthly sample covariance realises the most. Across the three budgets the four estimators built from three years of daily returns realise {{fo_ratio_daily_lo}} to {{fo_ratio_daily_hi}} times the budget. The mandate's tracking-error-minimising portfolio minimises the forecast, so it favours the directions in which the noisy covariance understates risk, and its forecast is too low. A portfolio held at a budget plausibly depends less on that minimum, so its forecast misses by less: at 100 basis points the bias statistics are {{fo_bias_daily_lo}} to {{fo_bias_daily_hi}} on the four estimators built from three years of daily returns, {{fo_monthly_bias}} on the monthly sample covariance and {{fo_robust_bias}} on the robust portfolio. The realised tracking errors of those four estimators span {{fo_spread}} basis points on a level near 130, and the monthly sample covariance's bias statistic is the furthest from 1.</p>
+<h2>Figure {{n:fote}} | Realised tracking error against the risk budget, by estimator</h2>
+<p class="cap">The tracking error each optimised portfolio realised, in basis points a year, against its risk budget, one line per estimator. The dotted diagonal marks a realised tracking error equal to the risk budget.</p>
+<p class="text">At 100 basis points the seven optimised portfolios realise {{fo7_te_lo}} to {{fo7_te_hi}} basis points a year, {{fo7_over_lo}} to {{fo7_over_hi}} per cent above the risk budget, and the monthly sample covariance realises the most. Across the three risk budgets the four estimators built from three years of daily returns realise {{fo_ratio_daily_lo}} to {{fo_ratio_daily_hi}} times the risk budget. The mandate's tracking-error-minimising portfolio minimises the forecast, so it favours the directions in which the noisy covariance understates risk, and its forecast is too low. A portfolio held at a risk budget plausibly depends less on that minimum, so its forecast misses by less: at 100 basis points the bias statistics are {{fo_bias_daily_lo}} to {{fo_bias_daily_hi}} on the four estimators built from three years of daily returns, {{fo_monthly_bias}} on the monthly sample covariance and {{fo_robust_bias}} on the robust portfolio. The realised tracking errors of those four estimators span {{fo_spread}} basis points on a level near 130, and the monthly sample covariance's bias statistic is the furthest from 1.</p>
 <div id="f-te" class="chart legendy"></div>
 <button type="button" class="tbtn" data-table="f-te" aria-pressed="false">Table</button><div class="tbl tw" id="t-f-te" hidden></div>
-<p class="basis">Simulated. Monthly rebalancing. Before fees. A month in which the mandate's tracking-error-minimising portfolio already exceeds the budget takes that portfolio and is counted.</p>
+<p class="basis">Simulated. Monthly rebalancing. Before fees. A month in which the mandate's tracking-error-minimising portfolio already exceeds the risk budget takes that portfolio and is counted.</p>
 <p class="src">Source: Kenneth R. French Data Library and author's calculations. Monthly, {{first_w}} to {{last_w}}, US industries, USD.</p>
 </figure>
 
 <figure class="fig" data-key="foatt" data-kind="figure" id="{{id:foatt}}">
 <h2>Figure {{n:foatt}} | Where the active return came from, by optimised portfolio, {{first_w}} to {{last_w}}</h2>
-<p class="cap">For the optimised portfolios at the chosen budget, the six factor contributions and the residual, i.e., the part the factors do not explain, in basis points a year, with the active return as the black mark. The four targeted factors are value, profitability, investment and momentum.</p>
-<p class="text">At 100 basis points the gross active return is {{fo7_gross_lo}} to {{fo7_gross_hi}} basis points a year on standard errors of {{fo7_se_lo}} to {{fo7_se_hi}}, positive in all seven optimised portfolios. The largest ratio of an active return to its standard error across the {{fo_paths}} optimised portfolios is {{fo_largest_ratio}}, so no optimised portfolio's active return is statistically significant at the 5 per cent level. At 100 basis points trading costs at 50 basis points per unit of turnover take {{fo7_cost_lo}} to {{fo7_cost_hi}} basis points a year, so the net active return is {{fo7_net_lo}} to {{fo7_net_hi}}. The four targeted factors contributed {{fo7_tt_lo}} to {{fo7_tt_hi}} basis points a year on the seven optimised portfolios at 100. On five of them, all but the monthly sample covariance and the robust portfolio, the contribution is statistically significant at the 5 per cent level on a Newey-West standard error. On the five estimators run at every budget they contributed {{fo_tt150_lo}} to {{fo_tt150_hi}} at 150, statistically significant on all five, and at 75 on none of the five. At 100 basis points the six factors contributed {{fo7_factor_lo}} to {{fo7_factor_hi}} and the residual −{{fo7_resid_back_lo}} to −{{fo7_resid_back_hi}}. The residual is negative in every optimised portfolio. The six factors explain 14 to 28 per cent of the variance of the active return on the ten main portfolios at 100 and 150. The market factor contributed {{fo_mkt_c_lo}} to {{fo_mkt_c_hi}} on the four estimators built from three years of daily returns, because the beta constraint is to the benchmark and the industries the optimiser buys move more with French's market factor than those it sells. The gap per unit, i.e., the share of the exposure chosen before a month that is lost with the betas estimated after it, is {{fo_gap_lo}} to {{fo_gap_hi}} at 100 basis points. The gap per unit re-measures each month's exposure with the betas estimated a month later, whose three-year window shares all but one month with the first, so it measures how much the betas move in a month, while the realised share in the Summary measures the exposure on the portfolios' own returns, regressed on the factors' returns, which is why the first loses about {{fo_gap_pct}} per cent of the exposure and the second {{fo7_lost_lo}} to {{fo7_lost_hi}}.</p>
-<div class="ctl" role="group" aria-label="Budget"><span class="lab">Budget:</span><button type="button" data-abudget="75" aria-pressed="false">75 bp</button><button type="button" data-abudget="100" aria-pressed="true">100 bp</button><button type="button" data-abudget="150" aria-pressed="false">150 bp</button><button type="button" data-abudget="sens" aria-pressed="false">Sensitivities at 100 bp</button></div>
+<p class="cap">For the optimised portfolios at the chosen risk budget, the six factor contributions and the residual, i.e., the part the factors do not explain, in basis points a year, with the active return as the black mark. The four targeted factors are value, profitability, investment and momentum.</p>
+<p class="text">At 100 basis points the gross active return is {{fo7_gross_lo}} to {{fo7_gross_hi}} basis points a year on standard errors of {{fo7_se_lo}} to {{fo7_se_hi}}, positive in all seven optimised portfolios. The largest ratio of an active return to its standard error across the {{fo_paths}} optimised portfolios is {{fo_largest_ratio}}, so no optimised portfolio's active return is statistically significant at the 5 per cent level. At 100 basis points trading costs at 50 basis points per unit of turnover take {{fo7_cost_lo}} to {{fo7_cost_hi}} basis points a year, so the net active return is {{fo7_net_lo}} to {{fo7_net_hi}}. The four targeted factors contributed {{fo7_tt_lo}} to {{fo7_tt_hi}} basis points a year on the seven optimised portfolios at 100. On five of them, all but the monthly sample covariance and the robust portfolio, the contribution is statistically significant at the 5 per cent level on a Newey-West standard error. On the five estimators run at every risk budget they contributed {{fo_tt150_lo}} to {{fo_tt150_hi}} at 150, statistically significant on all five, and at 75 on none of the five. At 100 basis points the six factors contributed {{fo7_factor_lo}} to {{fo7_factor_hi}} and the residual −{{fo7_resid_back_lo}} to −{{fo7_resid_back_hi}}. The residual is negative in every optimised portfolio. The six factors explain 14 to 28 per cent of the variance of the active return on the ten main portfolios at 100 and 150. The market factor contributed {{fo_mkt_c_lo}} to {{fo_mkt_c_hi}} on the four estimators built from three years of daily returns, because the beta constraint is to the benchmark and the industries the optimiser buys move more with French's market factor than those it sells. The gap per unit, i.e., the share of the exposure chosen before a month that is lost with the betas estimated after it, is {{fo_gap_lo}} to {{fo_gap_hi}} at 100 basis points. The gap per unit re-measures each month's exposure with the betas estimated a month later, whose three-year window shares all but one month with the first, so it measures how much the betas move in a month, while the realised share in the Summary measures the exposure on the portfolios' own returns, regressed on the factors' returns, which is why the first loses about {{fo_gap_pct}} per cent of the exposure and the second {{fo7_lost_lo}} to {{fo7_lost_hi}}.</p>
+<div class="ctl" role="group" aria-label="Risk budget"><span class="lab">Risk budget:</span><button type="button" data-abudget="75" aria-pressed="false">75 bp</button><button type="button" data-abudget="100" aria-pressed="true">100 bp</button><button type="button" data-abudget="150" aria-pressed="false">150 bp</button><button type="button" data-abudget="sens" aria-pressed="false">Sensitivities at 100 bp</button></div>
 <div id="f-att" class="chart legendy"></div>
 <button type="button" class="tbtn" data-table="f-att" aria-pressed="false">Table</button><div class="tbl tw" id="t-f-att" hidden></div>
 <p class="basis">Simulated. Monthly rebalancing. Before fees and trading costs. Contributions with the betas estimated on the three years of daily returns before each month, as the optimiser saw them.</p>
@@ -519,19 +519,19 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <p><strong>Universe and period.</strong> Every part runs on Kenneth R. French's 49 value-weighted industry portfolios and his six factors, downloaded at run time, vintage {{vintage}}. The benchmark is the cap-weighted combination of the 49, rebuilt from French's firm counts and average sizes. Every optimised portfolio runs over the {{months}} months from {{first_w}} to {{last_w}}.</p>
 <p><strong>Rebalancing.</strong> Monthly. The optimiser forms each month's weights from the previous month's weights after the month's returns have moved them, under the constraint set in force. The turnover limit of 2 per cent one-way a month is relaxed only in a month in which no portfolio meets it together with the other rules, {{relax_lo}} to {{relax_hi}} of the {{months}} months under the mandate.</p>
 <p><strong>What is known at each date.</strong> The covariance comes from the window before the month (120 monthly returns, three years of daily returns, or five years of daily returns for RiskMetrics), the industry betas from the previous three years of daily returns, and the calibration of a forecast from the same optimised portfolio's previous 60 months. Nothing from the month itself or later enters a weight. French's files are a single vintage, so every month's returns are as French had revised them at the download date, which a portfolio run in real time would not have had.</p>
-<p><strong>Settings.</strong> Every setting is in the code, in <code>src/bp/constants.py</code>, with its source. The expectations of the mandate and of the factor objective were written before the code that tests them ran. The notebooks judge 35 of the mandate's expectations met or not met: 27 are met and eight are not. Of the factor objective's seven, three are met and four are not.</p>
+<p><strong>Settings.</strong> Every setting is in the code, in <code>src/bp/constants.py</code>, with its source. The expectations of the mandate and of the factor tilt were written before the code that tests them ran. The notebooks judge 35 of the mandate's expectations met or not met: 27 are met and eight are not. Of the factor tilt's seven, three are met and four are not.</p>
 <p><strong>Costs.</strong> Returns are gross of fees. Trading cost is charged at 50 basis points per unit of one-way turnover where stated (notebook 05 also charges 100). The benchmark itself turns over {{bench_turn}} per cent a month, which costs an index fund {{bench_cost}} basis points a year at the same rate.</p>
-<p><strong>Factor exposure.</strong> The factor objective's portfolio maximises the sum of its active exposures to the four targeted factors under every rule of the mandate and a budget on its forecast tracking error. The betas are those of the three years of daily returns before the month, and the forecast comes from the same covariance estimate as under the mandate. A month in which the mandate's tracking-error-minimising portfolio already exceeds the budget takes that portfolio and is counted.</p>
-<p><strong>What the study cannot show.</strong> It is a simulation on industry portfolios, so a stock-level mandate may behave differently. No optimised portfolio's active return is statistically significant at the 5 per cent level, under the mandate or under the factor objective. The data rule out a cost of the tilt in return of more than about 21 basis points a year, the factor objective's return at 100 basis points would need about {{fo7_thr_lo}} to {{fo7_thr_hi}} basis points a year to be statistically significant, and no claim about skill or a premium follows. The forecasts are those of six covariance estimators and a robust portfolio on one data set, and the tracking errors realised here are what those estimators and this mandate produced over these 47 years. The write-up is the README and the note in the repository, where every number comes from the tables under <code>results/{{vintage}}/</code>.</p>
+<p><strong>Factor exposure.</strong> The factor tilt's portfolio maximises the sum of its active exposures to the four targeted factors under every rule of the mandate and a risk budget on its forecast tracking error. The betas are those of the three years of daily returns before the month, and the forecast comes from the same covariance estimate as under the mandate. A month in which the mandate's tracking-error-minimising portfolio already exceeds the risk budget takes that portfolio and is counted.</p>
+<p><strong>What the study cannot show.</strong> It is a simulation on industry portfolios, so a stock-level mandate may behave differently. No optimised portfolio's active return is statistically significant at the 5 per cent level, under the mandate or under the factor tilt. The data rule out a cost of the industry tilt in return of more than about 21 basis points a year, the factor tilt's return at 100 basis points would need about {{fo7_thr_lo}} to {{fo7_thr_hi}} basis points a year to be statistically significant, and no claim about skill or a premium follows. The forecasts are those of six covariance estimators and a robust portfolio on one data set, and the tracking errors realised here are what those estimators and this mandate produced over these 47 years. The write-up is the README and the note in the repository, where every number comes from the tables under <code>results/{{vintage}}/</code>.</p>
 
 {{exhibit_table}}
 
 <h2 id="terms">Terms</h2>
 <dl class="terms">
 <dt>1/N</dt><dd>the portfolio that holds every industry at the same weight, the optimiser's starting point in Figure {{n:opt}}.</dd>
-<dt>Estimation window</dt><dd>the returns a covariance estimator sees, three or five years of daily returns or 120 monthly returns.</dd>
+<dt>Rolling estimation window</dt><dd>the returns a covariance estimator sees, three or five years of daily returns or 120 monthly returns.</dd>
 <dt>Turnover</dt><dd>the sum of absolute weight changes at a rebalance. One-way turnover is half of it.</dd>
-<dt>Turnover limit</dt><dd>the limit on one-way turnover, 2 per cent a month under the mandate.</dd> <dt>Bound</dt><dd>the limit of 2 percentage points on each industry's active weight outside the tilt.</dd>
+<dt>Turnover limit</dt><dd>the limit on one-way turnover, 2 per cent a month under the mandate.</dd> <dt>Bound</dt><dd>the limit of 2 percentage points on each industry's active weight outside the industry tilt.</dd>
 <dt>Vintage</dt><dd>the version of French's files, named by the CRSP database they were built from.</dd>
 <dt>Cap-weighted</dt><dd>weighted by market capitalisation, i.e., each company's share price times its shares outstanding.</dd>
 <dt>Value-weighted</dt><dd>the same as cap-weighted, French's word for his portfolios.</dd>
@@ -545,10 +545,10 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <dt>Shrinkage</dt><dd>Ledoit and Wolf's estimate, a weighted average of the sample covariance and a scaled identity matrix, with the weight chosen from the data.</dd>
 <dt>Beta</dt><dd>the slope of a return regressed on the benchmark's return or on a factor's.</dd>
 <dt>Minimum-variance portfolio</dt><dd>the portfolio with the smallest forecast variance under its constraints.</dd>
-<dt>Tilt</dt><dd>holding Coal, Oil and Utilities at no more than half their benchmark weight.</dd>
-<dt>Mandate</dt><dd>the rules the portfolio obeys: long-only, each industry outside the tilt within 2 percentage points of its benchmark weight (the bound), one-way turnover of at most 2 per cent a month (the turnover limit), the tilt, tobacco and weapons excluded, and a beta of one to the benchmark.</dd>
-<dt>Constraint set</dt><dd>one of the cumulative sets C0 to C3 of Figure {{n:frontier}}: long-only, then the bound, then the turnover limit, then the mandate. The tilt alone is the set with the turnover limit and the tilt.</dd>
-<dt>Optimiser</dt><dd>the routine that each month chooses the long-only weights with the smallest forecast tracking error under the rules in force, starting from the previous month's weights.</dd> <dt>Optimised portfolio</dt><dd>the portfolios the optimiser builds month by month with one covariance estimator, or the robust portfolio, under one constraint set over the {{months}} months, or, under the factor objective, with one of them at one budget. Each is named by its estimator, so 'the six-factor model realises 93.4' means that the optimised portfolio built with it realises that tracking error.</dd> <dt>Tilt alone</dt><dd>the bound, the turnover limit and the tilt, without the exclusions and the beta of one.</dd>
+<dt>Industry tilt</dt><dd>holding Coal, Oil and Utilities at no more than half their benchmark weight.</dd>
+<dt>Mandate</dt><dd>the rules the portfolio obeys: long-only, each industry outside the industry tilt within 2 percentage points of its benchmark weight (the bound), one-way turnover of at most 2 per cent a month (the turnover limit), the industry tilt, tobacco and weapons excluded, and a beta of one to the benchmark.</dd>
+<dt>Constraint set</dt><dd>one of the cumulative sets C0 to C3 of Figure {{n:frontier}}: long-only, then the bound, then the turnover limit, then the mandate. The industry tilt alone is the set with the turnover limit and the industry tilt.</dd>
+<dt>Optimiser</dt><dd>the routine that each month chooses the long-only weights with the smallest forecast tracking error under the rules in force, starting from the previous month's weights.</dd> <dt>Optimised portfolio</dt><dd>the portfolios the optimiser builds month by month with one covariance estimator, or the robust portfolio, under one constraint set over the {{months}} months, or, under the factor tilt, with one of them at one risk budget. Each is named by its estimator, so 'the six-factor model realises 93.4' means that the optimised portfolio built with it realises that tracking error.</dd> <dt>Industry tilt alone</dt><dd>the bound, the turnover limit and the industry tilt, without the exclusions and the beta of one.</dd>
 <dt>Structured models</dt><dd>the six-factor model and the principal-component model, which build the covariance from six or five common sources of movement plus each industry's own variance, and set the covariance between the residuals of different industries to zero.</dd>
 <dt>Paired variance test</dt><dd>the test of Ledoit and Wolf (2011) of whether two portfolios measured on the same months or days have the same variance.</dd>
 <dt>p-value</dt><dd>the probability of a difference at least this large if the two variances were equal.</dd>
@@ -561,13 +561,13 @@ dl.terms dd { margin: 0 0 0 1rem; }
 <dt>Residual</dt><dd>the part of the active return the six factors do not explain, i.e., the active return minus the six contributions.</dd>
 <dt>Factor share</dt><dd>the share of the variance of the active return that the six contributions explain.</dd>
 <dt>Standard error</dt><dd>the standard deviation of an estimate. For a mean active return over 47 years, it is the realised tracking error over the square root of 47.</dd>
-<dt>Factor objective</dt><dd>the sum of the portfolio's active exposures to the targeted factors, which the optimiser maximises in the Factor exposure view.</dd>
+<dt>Factor tilt</dt><dd>the sum of the portfolio's active exposures to the targeted factors, which the optimiser maximises in the Factor exposure view.</dd>
 <dt>Targeted factors</dt><dd>value, profitability, investment and momentum. The study estimates no premium.</dd>
-<dt>Budget</dt><dd>the limit on the forecast tracking error of the factor objective's portfolio, 75, 100 or 150 basis points a year.</dd>
-<dt>Main portfolio</dt><dd>one of the fifteen optimised portfolios of five of the covariance estimators, all but RiskMetrics, at the three budgets.</dd>
+<dt>Risk budget</dt><dd>the limit on the forecast tracking error of the factor tilt's portfolio, 75, 100 or 150 basis points a year.</dd>
+<dt>Main portfolio</dt><dd>one of the fifteen optimised portfolios of five of the covariance estimators, all but RiskMetrics, at the three risk budgets.</dd>
 <dt>Targeted total</dt><dd>the sum of the four targeted factors' contributions to an optimised portfolio's active return, per year.</dd>
 <dt>Exposure per basis point</dt><dd>an optimised portfolio's mean active exposure divided by its realised tracking error in basis points a year.</dd>
-<dt>Gap</dt><dd>the factor objective chosen with the betas estimated before a month minus the value the same weights carry with the betas estimated after it. The gap per unit divides an optimised portfolio's mean absolute gap by its mean factor objective.</dd>
+<dt>Gap</dt><dd>the factor tilt chosen with the betas estimated before a month minus the value the same weights carry with the betas estimated after it. The gap per unit divides an optimised portfolio's mean absolute gap by its mean factor tilt.</dd>
 </dl>
 </section>
 
@@ -705,7 +705,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
 
   // frontier: the frontier as dots joined by steps, on its side on a phone
   function f3() {
-    var n = narrow(), labels = pick(n, ["long-only", "+ bound", "+ turnover limit", "+ tilt", "+ exclusions,<br>a beta of one"], ["long-only", "+ bound", "+ turnover limit", "+ tilt", "+ exclusions,<br>a beta of one"]), traces = [];
+    var n = narrow(), labels = pick(n, ["long-only", "+ bound", "+ turnover limit", "+ industry tilt", "+ exclusions,<br>a beta of one"], ["long-only", "+ bound", "+ turnover limit", "+ industry tilt", "+ exclusions,<br>a beta of one"]), traces = [];
     D.variants.forEach(function (v) {
       var re = D.sets.map(function (s) { return D.frontier[v][s].realised; });
       traces.push({ x: pick(n, re, labels), y: pick(n, labels, re), mode: "lines+markers", name: vname(v), line: { color: vcol(v), width: 1.2, shape: pick(n, "vh", "hv") }, marker: { color: vcol(v), size: 9 }, hovertemplate: pick(n, "%{x:.1f}", "%{y:.1f}") + " bp a year<extra>" + D.vlabel[v] + "</extra>" });
@@ -874,13 +874,13 @@ dl.terms dd { margin: 0 0 0 1rem; }
       var xt = [], yt = [], ym = [], ht = [], hm = [];
       months.forEach(function (m, j) {
         var r = D.opt_fixes.filter(function (q) { return q.month === m && q.variant === v; })[0];
-        if (r) { xt.push(j + offs[i]); yt.push(r.tilt); ym.push(r.mandate); ht.push(m + ", tilt alone: " + r.tilt.toFixed(1) + " bp a year"); hm.push(m + ", mandate: " + r.mandate.toFixed(1) + " bp a year"); }
+        if (r) { xt.push(j + offs[i]); yt.push(r.tilt); ym.push(r.mandate); ht.push(m + ", industry tilt alone: " + r.tilt.toFixed(1) + " bp a year"); hm.push(m + ", mandate: " + r.mandate.toFixed(1) + " bp a year"); }
       });
       xt.forEach(function (x, k) { traces.push({ x: [x, x], y: [yt[k], ym[k]], mode: "lines", line: { color: CH.greyLight, width: 2 }, hoverinfo: "skip", showlegend: false }); });
       traces.push({ x: xt, y: yt, mode: "markers", marker: hollow(vcol(v)), showlegend: false, text: ht, hoverinfo: "text" });
       traces.push({ x: xt, y: ym, mode: "markers", marker: filled(vcol(v)), name: vname(v), text: hm, hoverinfo: "text" });
     });
-    traces.push({ x: [null], y: [null], mode: "markers", marker: hollow(CH.ink), name: "tilt alone (hollow)" });
+    traces.push({ x: [null], y: [null], mode: "markers", marker: hollow(CH.ink), name: "industry tilt alone (hollow)" });
     traces.push({ x: [null], y: [null], mode: "markers", marker: filled(CH.ink), name: "mandate (filled)" });
     var l1 = base({ margin: { l: 56, r: 16, t: 8, b: 110 } });
     l1.xaxis = axis({ tickvals: months.map(function (m, j) { return j; }), ticktext: months.map(mon), range: [-0.5, months.length - 0.5], tickfont: { size: 11, color: CH.meta } });
@@ -898,7 +898,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
     var rows = [];
     ests.forEach(function (v) { months.forEach(function (m) { var r = D.opt_fixes.filter(function (q) { return q.month === m && q.variant === v; })[0]; if (r) { rows.push([vname(v), mon(m), fmt(r.tilt, 1), fmt(r.mandate, 1)]); } }); });
     s.rebalance.forEach(function (rb, k) { if (marks.indexOf(rb) >= 0) { rows.push(["turnover limit from 1/N", "rebalance " + rb, fmt(s.te[k], 0), fmt(s.distance[k], 1) + "% away"]); } });
-    setTable("f8", ["Optimised portfolio", "Month", "Tilt alone, bp a year", "Mandate, bp a year"], rows);
+    setTable("f8", ["Optimised portfolio", "Month", "Industry tilt alone, bp a year", "Mandate, bp a year"], rows);
   }
 
   // bench: the benchmark's gap to the market
@@ -935,7 +935,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
       layout.annotations.push({ text: i, x: x0, xanchor: "left", y: y1, yanchor: "bottom", xref: "paper", yref: "paper", showarrow: false, font: { size: 12, color: pick(tilted, CH.cat[1], CH.ink) } });
     });
     traces.push({ x: [w.month[0]], y: [null], mode: "lines", line: { color: CH.cat[0], width: 2 }, name: "an industry's share of the benchmark", hoverinfo: "skip" });
-    traces.push({ x: [w.month[0]], y: [null], mode: "lines", line: { color: CH.cat[1], width: 2 }, name: "an industry the tilt holds at half its weight", hoverinfo: "skip" });
+    traces.push({ x: [w.month[0]], y: [null], mode: "lines", line: { color: CH.cat[1], width: 2 }, name: "an industry held at half its weight by the industry tilt", hoverinfo: "skip" });
     layout.legend = legendAt(-0.06);
     layout.showlegend = true;
     plot("f10", traces, layout);
@@ -1002,11 +1002,11 @@ dl.terms dd { margin: 0 0 0 1rem; }
     setTable("f13", ["Estimator", "Data", "Unconstrained, % a year", "Long-only, % a year"], rowsT);
   }
 
-  // part 3: the factor objective
+  // part 3: the factor tilt
   function fname(q) { return pick(narrow(), D.fo.vshort[q.variant], D.fo.vlabel[q.variant]) + " | " + q.budget; }
   function fpaths(group) { return D.fo.paths.filter(function (q) { return pick(group === "sens", !q.main, q.main && String(q.budget) === String(group)); }); }
   function table2() {
-    var cols = ["Optimised portfolio | budget, bp", "Mean forecast tracking error", "Realised tracking error", "Realised over budget", "Active return, gross", "Standard error", "Trading cost at 50 bp", "Active return, net at 50 bp", "One-way turnover, % a month", "Mean factor objective", "Exposure per bp"];
+    var cols = ["Optimised portfolio | risk budget, bp", "Mean forecast tracking error", "Realised tracking error", "Realised over risk budget", "Active return, gross", "Standard error", "Trading cost at 50 bp", "Active return, net at 50 bp", "One-way turnover, % a month", "Mean factor tilt", "Exposure per bp"];
     var h = ["<table><thead><tr>"];
     cols.forEach(function (c) { h.push("<th>" + c + "</th>"); });
     h.push("</tr></thead><tbody>");
@@ -1017,7 +1017,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
     h.push("</tbody></table>");
     document.getElementById("table2").innerHTML = h.join("");
   }
-  // obj: the factor objective against the budget, and the four exposures at one budget
+  // obj: the factor tilt against the budget, and the four exposures at one budget
   function fObj() {
     var traces = [], ests = D.variants.slice(0, 5);
     ests.forEach(function (v) {
@@ -1029,8 +1029,8 @@ dl.terms dd { margin: 0 0 0 1rem; }
       traces.push({ x: [q.budget], y: [q.objective], mode: "markers", name: vname(v), marker: { size: 11, color: vcol(v), symbol: "diamond" }, hovertemplate: "%{x} bp: %{y:.3f}<extra>" + D.vlabel[v] + "</extra>" });
     });
     var l1 = base({ margin: { l: 56, r: 16, t: 8, b: 96 } });
-    l1.xaxis = axis({ tickvals: D.fo.budgets, ticktext: D.fo.budgets.map(function (b) { return b + " bp"; }), range: [60, 165], title: "budget, bp a year of forecast tracking error" });
-    l1.yaxis = axis({ value: true, title: "mean factor objective, beta units", rangemode: "tozero" });
+    l1.xaxis = axis({ tickvals: D.fo.budgets, ticktext: D.fo.budgets.map(function (b) { return b + " bp"; }), range: [60, 165], title: "risk budget, bp a year of forecast tracking error" });
+    l1.yaxis = axis({ value: true, title: "mean factor tilt, beta units", rangemode: "tozero" });
     l1.legend = legendAt(pick(narrow(), -0.32, -0.2));
     plot("f-obj-a", traces, l1);
     var ps = fpaths(state.budget).concat(pick(String(state.budget) === "100", fpaths("sens"), [])), labels = ps.map(fname), t2 = [];
@@ -1043,29 +1043,29 @@ dl.terms dd { margin: 0 0 0 1rem; }
     l2.yaxis = axis({ autorange: "reversed", tickfont: { size: 11, color: CH.ink } });
     l2.legend = legendAt(pick(narrow(), -0.32, -0.2));
     plot("f-obj-b", t2, l2);
-    setTable("f-obj", ["Optimised portfolio | budget, bp"].concat(D.fo.targeted.map(function (f) { return "Exposure to " + D.flabel[f]; })).concat(["The four together", "Mean factor objective", "Budget binds, months", "Budget not met, months"]),
+    setTable("f-obj", ["Optimised portfolio | risk budget, bp"].concat(D.fo.targeted.map(function (f) { return "Exposure to " + D.flabel[f]; })).concat(["The four together", "Mean factor tilt", "Risk budget binds, months", "Risk budget not met, months"]),
       D.fo.paths.map(function (q) { return [fname(q)].concat(D.fo.targeted.map(function (f) { return fmt(q.exposure[f], 4, true); })).concat([fmt(q.four, 4, true), fmt(q.objective, 4), String(q.budget_binds), String(q.not_met)]); }));
   }
 
   // fote: realised tracking error against the budget
   function fTe() {
     var traces = [], ests = D.variants.slice(0, 5), lo = 60, hi = 165;
-    traces.push({ x: [lo, hi], y: [lo, hi], mode: "lines", line: { color: CH.ink2, width: 1, dash: "dot" }, name: "realised equal to the budget", hoverinfo: "skip" });
+    traces.push({ x: [lo, hi], y: [lo, hi], mode: "lines", line: { color: CH.ink2, width: 1, dash: "dot" }, name: "realised equal to the risk budget", hoverinfo: "skip" });
     ests.forEach(function (v) {
       var ps = D.fo.paths.filter(function (q) { return q.variant === v; });
       traces.push({ x: ps.map(function (q) { return q.budget; }), y: ps.map(function (q) { return q.realised; }), mode: "lines+markers", name: vname(v), line: { color: vcol(v), width: 2 }, marker: { size: 8, color: vcol(v) },
-        customdata: ps.map(function (q) { return q.ratio; }), hovertemplate: "%{x} bp: realised %{y:.1f}, %{customdata:.2f} times the budget<extra>" + D.vlabel[v] + "</extra>" });
+        customdata: ps.map(function (q) { return q.ratio; }), hovertemplate: "%{x} bp: realised %{y:.1f}, %{customdata:.2f} times the risk budget<extra>" + D.vlabel[v] + "</extra>" });
     });
     D.variants.slice(5).forEach(function (v) {
       var q = D.fo.paths.filter(function (p) { return p.variant === v; })[0];
-      traces.push({ x: [q.budget], y: [q.realised], mode: "markers", name: vname(v), marker: { size: 11, color: vcol(v), symbol: "diamond" }, hovertemplate: "%{x} bp: realised %{y:.1f}, " + q.ratio.toFixed(2) + " times the budget<extra>" + D.vlabel[v] + "</extra>" });
+      traces.push({ x: [q.budget], y: [q.realised], mode: "markers", name: vname(v), marker: { size: 11, color: vcol(v), symbol: "diamond" }, hovertemplate: "%{x} bp: realised %{y:.1f}, " + q.ratio.toFixed(2) + " times the risk budget<extra>" + D.vlabel[v] + "</extra>" });
     });
     var layout = base({ margin: { l: 56, r: 16, t: 8, b: 110 } });
-    layout.xaxis = axis({ tickvals: D.fo.budgets, ticktext: D.fo.budgets.map(function (b) { return b + " bp"; }), range: [lo, hi], title: "budget, bp a year of forecast tracking error" });
+    layout.xaxis = axis({ tickvals: D.fo.budgets, ticktext: D.fo.budgets.map(function (b) { return b + " bp"; }), range: [lo, hi], title: "risk budget, bp a year of forecast tracking error" });
     layout.yaxis = axis({ value: true, range: [lo, 215], title: "realised tracking error, bp a year" });
     layout.legend = legendAt(pick(narrow(), -0.32, -0.2));
     plot("f-te", traces, layout);
-    setTable("f-te", ["Optimised portfolio | budget, bp", "Mean forecast, bp a year", "Realised, bp a year", "Realised over budget", "Bias statistic", "Budget binds, months", "Turnover limit binds, months"],
+    setTable("f-te", ["Optimised portfolio | risk budget, bp", "Mean forecast, bp a year", "Realised, bp a year", "Realised over risk budget", "Bias statistic", "Risk budget binds, months", "Turnover limit binds, months"],
       D.fo.paths.map(function (q) { return [fname(q), fmt(q.forecast, 1), fmt(q.realised, 1), fmt(q.ratio, 2), fmt(q.bias, 2), String(q.budget_binds), String(q.cap_binds)]; }));
   }
 
@@ -1083,7 +1083,7 @@ dl.terms dd { margin: 0 0 0 1rem; }
     layout.yaxis = axis({ autorange: "reversed", tickfont: { size: 11, color: CH.ink } });
     layout.legend = legendAt(pick(narrow(), -0.32, -0.2));
     plot("f-att", traces, layout);
-    var cols = ["Optimised portfolio | budget, bp"].concat(D.factors.map(function (f) { return D.flabel[f] + ", bp a year"; })).concat(["Residual, bp a year", "Active return, bp a year", "Standard error", "Targeted total, bp a year", "Its Newey-West standard error", "Factor share", "Exposure bought per bp, total", "Gap per unit"]);
+    var cols = ["Optimised portfolio | risk budget, bp"].concat(D.factors.map(function (f) { return D.flabel[f] + ", bp a year"; })).concat(["Residual, bp a year", "Active return, bp a year", "Standard error", "Targeted total, bp a year", "Its Newey-West standard error", "Factor share", "Exposure bought per bp, total", "Gap per unit"]);
     setTable("f-att", cols, D.fo.paths.map(function (q) { return [fname(q)].concat(D.factors.map(function (f) { return fmt(q.contribution[f], 1, true); })).concat([fmt(q.residual, 1, true), fmt(q.active, 1, true), fmt(q.active_se, 1), fmt(q.targeted_total, 1, true), fmt(q.targeted_se, 1), fmt(q.share, 2), fmt(q.bought_total, 5), fmt(q.gap_per_unit, 3)]); }));
   }
 
