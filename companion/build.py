@@ -321,6 +321,16 @@ P["st_resid_u"] = n(row_t["residual (per year)"] * 1e4, 2)
 P["st_active_u"] = n(row_t["active return (per year)"] * 1e4, 2)
 P["st_active"] = n(row_t["active return (per year)"] * 1e4, 2, True)
 assert abs(row_t["factor total (per year)"] + row_t["residual (per year)"] - row_t["active return (per year)"]) < 1e-12
+# the tests the page states beside the study's figures (notebook 06): the three parts under the industry tilt
+# alone, and the cost of the exclusions and the beta constraint, each on a Newey-West standard error
+nw = pd.read_csv(need(f"attribution_newey_west_{VINTAGE}.csv", "06"))
+nw_t = nw[(nw["variant"] == "sample, daily 3y") & (nw["set"] == "C3 tilt only")].iloc[0]
+assert all(abs(nw_t[f"{c} (t, Newey-West)"]) < 1.96 for c in ("factor total", "residual", "active return"))
+mcn = pd.read_csv(need(f"attribution_mandate_cost_newey_west_{VINTAGE}.csv", "06")).set_index("variant")
+csig = mcn[mcn["active return (t, Newey-West)"].abs() >= 1.96]
+assert len(csig) == 6 and len(mcn) == 7
+P["cost6_lo"] = n(-csig["active return (per year)"].max() * 1e4, 1)
+P["cost6_hi"] = n(-csig["active return (per year)"].min() * 1e4, 1)
 st_hml = row_t["exposure HML"]
 P["st_hml"] = n(abs(st_hml), 3)
 P["unc_exp"] = n(st_hml * mean_ret["HML"] * 100, 3, True)

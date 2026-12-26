@@ -352,6 +352,8 @@ assert min(c3_add) > 0
 P["c2_lo"], P["c2_hi"] = f"{min(c2):.1f}", f"{max(c2):.1f}"
 P["tilt_te_lo"], P["tilt_te_hi"] = f"{min(tilt_te):.1f}", f"{max(tilt_te):.1f}"
 P["c3_add_lo"], P["c3_add_hi"] = f"{min(c3_add):.1f}", f"{max(c3_add):.1f}"
+tilt_share = [100 * roll[(roll.variant == v) & (roll.set == "C3 tilt only")]["realised TE"].iloc[0] * 1e4 / te_c3[v] for v in VARIANTS]
+P["tilt_share_lo"], P["tilt_share_hi"] = f"{min(tilt_share):.0f}", f"{max(tilt_share):.0f}"
 gross_c3 = [c3.loc[v, "active return (gross)"] * 1e4 for v in VARIANTS]
 P["gross_lo"], P["gross_hi"] = signed(min(gross_c3), 1), signed(max(gross_c3), 1)
 bias_c3 = [roll[(roll.variant == v) & (roll.set == "C3")]["bias"].iloc[0] for v in VARIANTS[:4]]
@@ -699,6 +701,72 @@ P["mv_m_lo_m"] = f"{mvd('long-only', 'months', 'M'):.2f}"
 assert all(MV["unconstrained"][fq]["rows"][s]["holm"] < 0.05 for fq in ("months", "days") for s in ("PC", "F", "M"))
 assert all(MV["long-only"]["months"]["rows"][s]["holm"] >= 0.05 for s in MV["order"])
 assert all(MV["long-only"]["days"]["rows"][s]["holm"] < 0.05 for s in ("RM", "M")) and all(MV["long-only"]["days"]["rows"][s]["holm"] >= 0.05 for s in ("LW", "PC", "F"))
+
+# The test beside each statement of a difference or an estimate in the text: each figure below is read from
+# the committed table the sentence rests on, and each assert checks that the sentence's reading of it holds.
+Z = 1.96   # the 5 per cent level, two-sided
+# the six estimators' bias statistics under the mandate, and the robust portfolio's, against 1 (block bootstrap)
+_bd = roll_desc[roll_desc.set == "C3"].set_index("variant")
+assert all(_bd.loc[v, "bias band low"] > 1 for v in VARIANTS if v != "robust, all five")
+assert _bd.loc["robust, all five", "bias band low"] <= 1 <= _bd.loc["robust, all five", "bias band high"]
+assert all(_bd.loc[v, "calibrated band low"] <= 1 <= _bd.loc[v, "calibrated band high"] for v in VARIANTS)
+# the key figure: how many optimised portfolios have a mean active return under the mandate statistically
+# significant at the 5 per cent level, on the standard error that takes the months as independent
+_c3a = att[att.set == "C3"].set_index("variant")
+assert all(abs(_c3a.loc[v, "active return (per year)"] * 1e4 - c3.loc[v, "active return (gross)"] * 1e4) < 1e-6 for v in VARIANTS)
+_ar_t = [_c3a.loc[v, "active return (per year)"] / _c3a.loc[v, "active return (standard error)"] for v in VARIANTS]
+P["ar_sig"], P["ar_n"] = str(sum(abs(t) >= Z for t in _ar_t)), str(len(VARIANTS))
+assert all(abs(att_tilt.loc[v, "active return (per year)"] / att_tilt.loc[v, "active return (standard error)"]) < Z for v in VARIANTS)
+# the net active return under the mandate at 50 basis points, which carries the gross return's standard error
+_net = [c3.loc[v, "net active return at 50 bp"] * 1e4 for v in VARIANTS]
+P["net_lo"], P["net_hi"] = lohi(_net, 1, sign=True)
+assert all(abs(c3.loc[v, "net active return at 50 bp"] / _c3a.loc[v, "active return (standard error)"]) < Z for v in VARIANTS)
+# the residual share of the two structured models against the sample covariance on daily returns (notebook 09)
+smt = pd.read_csv(need(f"structured_models_paired_tests_{V}.csv", "09"))
+_sm = smt[(smt.comparison == "residual share") & (smt.frequency == "daily")].set_index("series 1")
+_smm = smt[(smt.comparison == "residual share") & (smt.frequency == "monthly")].set_index("series 1")
+_smd = lambda est, share: _sm.loc[f"{est}, daily 3y, share {share} | C3"]
+P["sm_f5_diff"], P["sm_pc5_diff"] = signed(_smd("factor", "0.5")["difference"], 2), signed(_smd("pca", "0.5")["difference"], 2)
+P["sm_f0_diff"], P["sm_pc0_diff"] = f"{_smd('factor', '0')['difference']:.1f}", f"{_smd('pca', '0')['difference']:.1f}"
+assert all(_smd(e, "0.5")["Holm p-value"] >= 0.05 and _smd(e, "0")["Holm p-value"] < 0.05 for e in ("factor", "pca"))
+assert all(_smm.loc[f"{e}, daily 3y, share 0.5 | C3", "Holm p-value"] >= 0.05 for e in ("factor", "pca"))
+# the mandate against the industry tilt alone, in tracking error (notebooks 07 and 08, comparison B)
+_bm = pt_m[pt_m.comparison == "B"].set_index("series 1")
+_bdy = pt_d[pt_d.comparison == "B"].set_index("series 1")
+_bsig = [v for v in VARIANTS if _bm.loc[f"{v} | C3", "Holm p-value"] < 0.05]
+assert _bsig == ["factor, daily 3y"]
+P["b_f_m"] = f"{_bm.loc['factor, daily 3y | C3', 'difference']:.1f}"
+P["b_oth_lo"], P["b_oth_hi"] = lohi([_bm.loc[f"{v} | C3", "difference"] for v in VARIANTS if v not in _bsig], 1)
+P["b_d_lo"], P["b_d_hi"] = lohi([_bdy.loc[f"{v} | C3", "difference"] for v in VARIANTS], 1)
+assert all(_bdy.loc[f"{v} | C3", "p-value"] * len(VARIANTS) < 0.05 for v in VARIANTS)   # significant after Holm's correction across the seven
+# the cost of the exclusions and the beta constraint in active return, on a Newey-West standard error (notebook 06)
+_mcn = pd.read_csv(need(f"attribution_mandate_cost_newey_west_{V}.csv", "06")).set_index("variant")
+_csig = [v for v in VARIANTS if abs(_mcn.loc[v, "active return (t, Newey-West)"]) >= Z]
+assert [v for v in VARIANTS if v not in _csig] == ["sample, monthly 120"]
+P["cost6_lo"], P["cost6_hi"] = lohi([-_mcn.loc[v, "active return (per year)"] * 1e4 for v in _csig], 1)
+P["cost_m"] = f"{-_mcn.loc['sample, monthly 120', 'active return (per year)'] * 1e4:.1f}"
+# the minimum-variance portfolios: the Holm p-values of RiskMetrics and shrinkage, unconstrained, on monthly returns
+assert all(MV["unconstrained"]["months"]["rows"][s]["holm"] >= 0.05 for s in ("RM", "LW"))
+P["mv_rm_m_holm"], P["mv_lw_m_holm"] = (f"{MV['unconstrained']['months']['rows'][s]['holm']:.2f}" for s in ("RM", "LW"))
+assert all(MV["unconstrained"]["days"]["rows"][s]["holm"] < 0.05 for s in MV["order"])
+# the factor tilt at 100 basis points: which contributions are statistically significant on a Newey-West standard error
+_tt = lambda p: fo_nw.loc[p, "targeted total (t, Newey-West)"]
+_fs = lambda p: fo_nw.loc[p, "factor total (t, Newey-West)"]
+_rs = lambda p: fo_nw.loc[p, "residual (t, Newey-West)"]
+_tt_sig = [p for p in seven100 if abs(_tt(p)) >= Z]
+assert sorted(set(seven100) - set(_tt_sig)) == sorted([monthly[100], "robust, all five | 100"])
+P["fo5_tt_lo"], P["fo5_tt_hi"] = lohi([fo_nw.loc[p, "targeted total (per year)"] * 1e4 for p in _tt_sig], 1, sign=True)
+P["fo_tt_m"], P["fo_tt_rob"] = (signed(fo_nw.loc[p, "targeted total (per year)"] * 1e4, 1) for p in (monthly[100], "robust, all five | 100"))
+_f_sig = [p for p in seven100 if abs(_fs(p)) >= Z]
+assert sorted(set(seven100) - set(_f_sig)) == [monthly[100]]
+P["fo6_factor_lo"], P["fo6_factor_hi"] = lohi([fo_nw.loc[p, "factor total (per year)"] * 1e4 for p in _f_sig], 0, sign=True)
+P["fo_factor_m"] = signed(fo_nw.loc[monthly[100], "factor total (per year)"] * 1e4, 1)
+_r_sig = [p for p in seven100 if abs(_rs(p)) >= Z]
+assert sorted(FO[p]["variant"] for p in _r_sig) == sorted(["sample, daily 3y", "ledoit_wolf, daily 3y", "pca, daily 3y"])
+P["fo3_resid_lo"], P["fo3_resid_hi"] = lohi([-fo_nw.loc[p, "residual (per year)"] * 1e4 for p in _r_sig], 0)
+P["fo4_resid_lo"], P["fo4_resid_hi"] = lohi([-fo_nw.loc[p, "residual (per year)"] * 1e4 for p in seven100 if p not in _r_sig], 0)
+assert all(abs(fo_nw.loc[p, "active return (t, Newey-West)"]) < Z for p in FO_PATHS)
+assert all(abs(fo_nw.loc[p, "contribution Mkt-RF (t, Newey-West)"]) >= Z for p in daily100)
 
 # --- the static figures ---
 import matplotlib  # noqa: E402

@@ -337,7 +337,7 @@ dl.terms dd { margin: 0; }
 <h3>(b) The exclusions</h3>
 <p class="setup">Smoke &minus;1.0 pts and Guns &minus;0.3 pts, their average weights, with the 1.3 pts spread pro rata over the other 47 industries.</p>
 <div class="tw"><div class="tblwrap"><table class="tbl" id="tbl-b"></table></div></div>
-<p class="take">Tobacco behaves like profitable firms that invest little, so excluding it leaves the portfolio short profitability (−0.0043) and investment (−0.0064), −1.7 bp a year each. The market part (+0.0022) is what the study's rule of a beta of one to the benchmark removes. The five other factors sum to −3.0 bp a year. Across the study's seven optimised portfolios the cost is 1.3 to 2.9 bp, from the same calculation made month by month in notebook 06 with each month's weights and betas. This page uses the averages over the months, so its figure differs in the last digit.</p>
+<p class="take">Tobacco behaves like profitable firms that invest little, so excluding it leaves the portfolio short profitability (−0.0043) and investment (−0.0064), −1.7 bp a year each. The market part (+0.0022) is what the study's rule of a beta of one to the benchmark removes. The five other factors sum to −3.0 bp a year. Across the study's seven optimised portfolios the same calculation, made month by month in notebook 06 with each month's weights and betas, gives 1.3 to 2.9 bp a year, a part of the attribution that carries no test of its own. The cost of the exclusions and the beta constraint together, 7.9 to 10.4 bp a year, is statistically significant at the 5 per cent level on a Newey-West standard error (a measure of a mean's uncertainty that allows neighbouring months to be correlated) in six of the seven. This page uses the averages over the months, so its figure differs in the last digit.</p>
 <button type="button" class="act no-print loadcase" data-case="b">Open in the calculator</button>
 </article>
 
@@ -354,7 +354,7 @@ dl.terms dd { margin: 0; }
 <section id="closing">
 <h2>Reading the attribution</h2>
 <ul class="tight">
-<li><b>Identity.</b> <span class="term">Active return</span> = the six contributions + the <span class="term">residual</span>, the industries' own returns beyond their betas. In the study's portfolio under the industry tilt alone, built with the sample covariance: −10.46 + 12.21 = +1.75 bp a year.</li>
+<li><b>Identity.</b> <span class="term">Active return</span> = the six contributions + the <span class="term">residual</span>, the industries' own returns beyond their betas. In the study's portfolio under the industry tilt alone, built with the sample covariance: −10.46 + 12.21 = +1.75 bp a year, and none of the three is statistically significant at the 5 per cent level on a Newey-West standard error.</li>
 <li><b>Factor share.</b> The six factors explain 14% to 28% of the variance of the monthly active return across the study's fourteen optimised portfolios, the seven under the mandate and the seven under the industry tilt alone. A three-industry tilt is mostly an industry bet.</li>
 <li><b>Unintended.</b> The industry tilt sets a lower weight for Oil and no limit on value. The short value position comes with Oil, because Oil behaves like cheap firms.</li>
 <li><b>Uncompensated.</b> The study's average value exposure, −0.014, has an expected contribution of −0.036% a year (3.6 bp of cost) against a standard deviation of 0.014 &times; 10.83% = 15 bp a year: risk with an expected return close to zero.</li>
@@ -393,11 +393,11 @@ dl.terms dd { margin: 0; }
 <section id="data">
 <h2>Data</h2>
 <p class="small">Returns: Kenneth R. French Data Library, <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html</a>, 49 industry portfolios, Fama-French five factors and momentum, daily and monthly, built from the CRSP files of August 2026, vintage 202608. Betas, benchmark weights, factor returns and the study's results: notebook 06 of <a href="https://github.com/ochofer/risk-models-for-index-tracking">github.com/ochofer/risk-models-for-index-tracking</a>. Factors: Fama and French (2015), Journal of Financial Economics 116(1), 1-22, and Carhart (1997), Journal of Finance 52(1), 57-82. Industry names follow French's 49-industry definitions.</p>
-<p class="small">Built by <code>companion/build.py</code> from the output files of notebook 06 (betas, benchmark weights, factor returns, the attribution summary and the mandate's cost) and notebook 04 (the optimiser's report), vintage 202608, on 1 December 2026, and the page is rebuilt whenever those notebooks are rerun.</p>
+<p class="small">Built by <code>companion/build.py</code> from the output files of notebook 06 (betas, benchmark weights, factor returns, the attribution summary and the mandate's cost) and notebook 04 (the optimiser's report), vintage 202608, on 26 December 2026, and the page is rebuilt whenever those notebooks are rerun.</p>
 </section>
 
 </main>
-<footer class="ch-foot"><div>Carlo Hofer &middot; Data: Kenneth R. French Data Library &middot; <a href="https://github.com/ochofer/risk-models-for-index-tracking">Code on GitHub</a> &middot; Last build: 1 December 2026</div></footer>
+<footer class="ch-foot"><div>Carlo Hofer &middot; Data: Kenneth R. French Data Library &middot; <a href="https://github.com/ochofer/risk-models-for-index-tracking">Code on GitHub</a> &middot; Last build: 26 December 2026</div></footer>
 <div class="tip" id="tip" role="tooltip"></div>
 
 <script>

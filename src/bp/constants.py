@@ -547,8 +547,9 @@ TIMEZONE = "Europe/Amsterdam"
 # ---------------------------------------------------------------------------
 # Fixed before any of the factor tilt's code was written. Notebook 06
 # (attribution_summary) finds that the mandate's tilt leaves incidental exposures
-# of 0.004 to 0.018 in absolute value to the six factors, costing 9 to 13 basis
-# points a year. The factor tilt makes the exposures the objective: each month, with the data available before the
+# of 0.004 to 0.018 in absolute value to the six factors, whose contributions, -9
+# to -13 basis points a year, are not statistically significant at the 5 per cent
+# level on a Newey-West standard error. The factor tilt makes the exposures the objective: each month, with the data available before the
 # month, the optimiser maximises the sum of the active exposures to the four
 # targeted factors, s' B' (w - b), where B holds the industries' betas to the
 # six factors estimated as in notebook 06 (three years of daily returns before
